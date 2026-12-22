@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Credit Card Record">
@@ -2155,6 +2155,85 @@
     color: var(--text);
     word-break: break-word;
   }
+
+  /* === v1.2 Fixes: No iOS auto-zoom, Docked Nav (Delivery Record), Audit Date Centering, Trash Warning Pill === */
+  @media (max-width: 768px) {
+    input.input, select.select, textarea.input, textarea.textarea, input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="month"] {
+      font-size: 16px !important;
+    }
+  }
+  .bottom-nav {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    z-index: 45 !important;
+    display: flex !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 12px max(20px, calc(env(safe-area-inset-bottom, 0px) - 10px)) !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+  }
+  .bottom-nav-inner {
+    pointer-events: auto !important;
+    width: 100% !important;
+    max-width: 532px !important;
+    height: 60px !important;
+    padding: 4px !important;
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    align-items: center !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
+  }
+  .app-shell {
+    padding-bottom: calc(var(--nav-h, 60px) + max(20px, calc(env(safe-area-inset-bottom, 0px) - 10px)) + 26px) !important;
+  }
+  .audit-date-row .input,
+  .audit-date-row .select {
+    height: 40px !important;
+    line-height: 40px !important;
+    padding: 0 10px !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .audit-date-row input[type="date"] {
+    display: block !important;
+    line-height: 40px !important;
+    text-align: center !important;
+    padding: 0 10px !important;
+  }
+  input[type="date"], input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 40px;
+    line-height: 1.3;
+  }
+  .btn.trash-has-items {
+    background: rgba(245, 158, 11, 0.14) !important;
+    border-color: rgba(245, 158, 11, 0.55) !important;
+    color: #B45309 !important;
+    font-weight: 800 !important;
+  }
+  [data-theme="dark"] .btn.trash-has-items {
+    background: rgba(245, 158, 11, 0.18) !important;
+    border-color: rgba(251, 191, 36, 0.55) !important;
+    color: #FCD34D !important;
+  }
+  #syncLockBanner {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 </style>
 </head>
 <body>
@@ -2291,13 +2370,13 @@
       </button>
     </div>
   </div>
-  <div class="sync-lock-banner" id="syncLockBanner">
-    <span>🔒 หลุดซิงค์ Google • ดูได้อย่างเดียวจนกว่าจะซิงค์</span>
-    <button type="button" class="btn btn-danger btn-xs" id="btnReloginSync">ซิงค์เลย</button>
-  </div>
 </header>
 
 <main class="app-shell">
+  <div class="sync-lock-banner" id="syncLockBanner" style="margin:0 0 12px;">
+    <span>🔒 รอเชื่อมต่อ Google ใหม่ • ดูได้อย่างเดียวจนกว่าจะซิงค์</span>
+    <button type="button" class="btn btn-danger btn-xs" id="btnReloginSync" style="white-space:nowrap;">ซิงค์เลย</button>
+  </div>
 
   <!-- ============ VIEW 1: HOME ============ -->
   <section class="view active" id="view-home">
@@ -2713,10 +2792,14 @@
           <span id="cloudStatusText">พร้อมซิงค์ข้อมูล</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnGoogleSyncNow">🔄 ซิงค์ตอนนี้</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="btnGooglePull">⬇ ดึงข้อมูลล่าสุด</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnGoogleSyncNow">ซิงค์เดี๋ยวนี้</button>
+          <a class="btn btn-secondary btn-sm" id="btnOpenSheet" href="#" target="_blank" rel="noopener" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">เปิด Google Sheet</a>
         </div>
-        <button type="button" class="btn btn-danger btn-block btn-sm" id="btnGoogleDisconnect">ออกจากระบบ</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnGooglePull">ดึงข้อมูลล่าสุดจาก Sheet</button>
+          <button type="button" class="btn btn-soft-danger btn-sm" id="btnGoogleDisconnect">ออกจากระบบ</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-block btn-sm" id="btnChooseModeAgainSigned">กลับไปหน้าเลือกโหมดใช้งาน</button>
       </div>
     </section>
 
@@ -2838,7 +2921,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.1</span>
+        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.2</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
@@ -2911,6 +2994,10 @@
       <div class="field">
         <label>สีประจำตัว</label>
         <div class="color-dot-grid" id="pColorGrid"></div>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+          <input type="color" id="pColorCustom" class="theme-color-picker" value="#0F766E" aria-label="เลือกสีประจำตัวเอง">
+          <span style="font-size:12px; color:var(--text-muted); font-weight:600;" id="pColorHexLabel">เลือกเฉดสีเองได้ไม่จำกัด</span>
+        </div>
       </div>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn btn-secondary" style="flex:1;" data-close="personModal">ยกเลิก</button>
@@ -2947,6 +3034,10 @@
       <div class="field">
         <label>สีป้ายหมวดหมู่</label>
         <div class="color-dot-grid" id="catColorGrid"></div>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+          <input type="color" id="catColorCustom" class="theme-color-picker" value="#F97316" aria-label="เลือกสีหมวดหมู่เอง">
+          <span style="font-size:12px; color:var(--text-muted); font-weight:600;" id="catColorHexLabel">เลือกเฉดสีเองได้ไม่จำกัด</span>
+        </div>
       </div>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn btn-secondary" style="flex:1;" data-close="catModal">ยกเลิก</button>
@@ -3026,7 +3117,7 @@
       <div class="form-row" id="cCreditOnlyRow">
         <div class="field">
           <label for="cExpiry"><span>วันหมดอายุ (MM/YY) <span class="req">*</span></span></label>
-          <input type="text" class="input" id="cExpiry" maxlength="5" placeholder="08/29">
+          <input type="text" class="input" id="cExpiry" inputmode="numeric" autocomplete="off" placeholder="เช่น 03/29 หรือ 329">
         </div>
         <div class="field">
           <label for="cNetwork">เครือข่าย</label>
@@ -3336,6 +3427,7 @@
     if (isPayLater(c)) return `${getPayLater(c.providerId || c.bankId).emoji || '🛍️'} ${c.type || getCardVisual(c).name}`;
     return `${getBank(c.bankId).name}${c.type ? ' — ' + c.type : ''}${c.last4 ? ' ••' + c.last4 : ''}`;
   };
+  const getPerson = (id) => state.people.find(p => p.id === id) || null;
   const getCat = (id) => state.categories.find(c => c.id === id) || state.categories[state.categories.length - 1] || { id: 'other', name: 'อื่นๆ', icon: '📦', color: '#64748B' };
   const uid = (p) => p + '_' + Math.random().toString(36).slice(2, 7) + Date.now().toString(36).slice(-4);
   const parseNum = (v) => {
@@ -3490,21 +3582,33 @@
       if (cloud.picture) av.innerHTML = `<img src="${esc(cloud.picture)}" alt="avatar">`;
       else av.textContent = (cloud.name || cloud.email || 'G').charAt(0).toUpperCase();
 
+      const openSheetBtn = document.getElementById('btnOpenSheet');
+      if (openSheetBtn) {
+        if (state.settings.googleSheetId) {
+          openSheetBtn.href = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(state.settings.googleSheetId)}`;
+          openSheetBtn.style.opacity = '1';
+          openSheetBtn.style.pointerEvents = 'auto';
+        } else {
+          openSheetBtn.href = '#';
+          openSheetBtn.style.opacity = '0.5';
+          openSheetBtn.style.pointerEvents = 'none';
+        }
+      }
       if (isGoogleTokenExpired()) {
         dot.className = 'status-dot error';
-        txt.textContent = `Token หมดอายุ • ${cloud.email || 'Google'}`;
+        txt.textContent = 'รอเชื่อมต่อ Google ใหม่';
         badge.className = 'tx-tag danger';
         badge.textContent = 'ต้องซิงค์ใหม่';
         if (cDot) cDot.className = 'status-dot error';
-        if (cTxt) cTxt.textContent = 'Token หมดอายุ • กรุณากดซิงค์ตอนนี้เพื่อยืนยันตัวตนใหม่';
+        if (cTxt) cTxt.textContent = 'เซสชันหมดอายุ • กด "ซิงค์เดี๋ยวนี้" เพื่อเชื่อมต่อใหม่';
         lock.classList.add('show');
       } else {
         dot.className = 'status-dot';
-        txt.textContent = `ซิงค์ Google แล้ว • ${cloud.lastSync || 'พร้อม'}`;
+        txt.textContent = 'ซิงค์ Google Sheet แล้ว';
         badge.className = 'tx-tag ok';
         badge.textContent = 'ซิงค์แล้ว';
         if (cDot) cDot.className = 'status-dot';
-        if (cTxt) cTxt.textContent = cloud.lastSync ? `ซิงค์ล่าสุด ${cloud.lastSync} น. • Credit Card Record DB` : 'พร้อมซิงค์ไฟล์ Credit Card Record DB';
+        if (cTxt) cTxt.textContent = cloud.lastSync ? `ซิงค์ล่าสุด: ${cloud.lastSync} น.` : 'พร้อมซิงค์ไฟล์ Credit Card Record DB';
         lock.classList.remove('show');
       }
     }
@@ -3685,14 +3789,30 @@
 
   function applyTheme() {
     const root = document.documentElement;
-    if (state.settings.darkMode) {
+    const isDarkNow = !!state.settings.darkMode;
+    const statusBg = isDarkNow ? '#111827' : '#FFFFFF';
+    const pageBgNow = isDarkNow ? '#0B1220' : '#F4F6F9';
+    root.style.colorScheme = isDarkNow ? 'dark' : 'light';
+    root.style.backgroundColor = pageBgNow;
+    document.body.style.backgroundColor = pageBgNow;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(el => el.remove());
+    const freshMeta = document.createElement('meta');
+    freshMeta.name = 'theme-color';
+    freshMeta.id = 'metaThemeColor';
+    freshMeta.content = statusBg;
+    document.head.appendChild(freshMeta);
+    const tbEl = document.querySelector('.topbar');
+    if (tbEl) {
+      tbEl.style.backgroundColor = statusBg;
+      tbEl.style.backgroundImage = 'none';
+      void tbEl.offsetHeight;
+    }
+    if (isDarkNow) {
       root.setAttribute('data-theme', 'dark');
-      document.getElementById('metaThemeColor').setAttribute('content', '#111827');
       document.getElementById('themeToggleBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
       const wTb = document.getElementById('welcomeThemeBtn'); if (wTb) wTb.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
     } else {
       root.removeAttribute('data-theme');
-      document.getElementById('metaThemeColor').setAttribute('content', '#FFFFFF');
       document.getElementById('themeToggleBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
       const wTb = document.getElementById('welcomeThemeBtn'); if (wTb) wTb.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
     }
@@ -3976,9 +4096,18 @@
     document.getElementById('kpiPendingCount').textContent = `${fmtInt(pendingTxs.length)} รายการยังไม่จ่าย`;
 
     if (state.cards.length) {
-      const next = state.cards.map(c => ({ c, days: getDaysUntilDay(Number(c.dueDay) || 1) })).sort((a,b) => a.days - b.days)[0];
-      document.getElementById('kpiNextDue').textContent = next.days === 0 ? 'วันนี้!' : `อีก ${next.days} วัน`;
-      document.getElementById('kpiNextDueCard').textContent = `${getBank(next.c.bankId).short} (วันที่ ${next.c.dueDay})`;
+      const dueCards = state.cards
+        .map(c => ({ c, used: getCardUsed(c.id), days: getDaysUntilDay(Number(c.dueDay) || 1) }))
+        .filter(item => item.used > 0.009)
+        .sort((a, b) => a.days - b.days);
+      if (dueCards.length) {
+        const next = dueCards[0];
+        document.getElementById('kpiNextDue').textContent = next.days === 0 ? 'วันนี้!' : `อีก ${next.days} วัน`;
+        document.getElementById('kpiNextDueCard').textContent = `${getCardChipLabel(next.c)} (วันที่ ${next.c.dueDay})`;
+      } else {
+        document.getElementById('kpiNextDue').textContent = 'ไม่มียอด';
+        document.getElementById('kpiNextDueCard').textContent = 'ยังไม่มียอดค้างจ่าย';
+      }
     } else {
       document.getElementById('kpiNextDue').textContent = '-';
       document.getElementById('kpiNextDueCard').textContent = 'ยังไม่มีบัตร';
@@ -4503,8 +4632,10 @@
 
   // ============ RENDER CARDS & HISTORY ============
   function renderCardsTab() {
+    const cTrashN = (state.deletedCards || []).length;
     const cTrashEl = document.getElementById('cardTrashCount');
-    if (cTrashEl) cTrashEl.textContent = (state.deletedCards || []).length;
+    if (cTrashEl) cTrashEl.textContent = cTrashN;
+    document.getElementById('btnOpenCardTrash')?.classList.toggle('trash-has-items', cTrashN > 0);
     document.getElementById('cardsTotalLabel').textContent = `ทั้งหมด ${state.cards.length} บัตร`;
     document.getElementById('cardsFullList').innerHTML = state.cards.length ? state.cards.map(c => {
       const b = getCardVisual(c);
@@ -4555,8 +4686,10 @@
   }
 
   function renderHistoryTab() {
+    const tTrashN = (state.deletedTransactions || []).length;
     const tTrashEl = document.getElementById('txTrashCount');
-    if (tTrashEl) tTrashEl.textContent = (state.deletedTransactions || []).length;
+    if (tTrashEl) tTrashEl.textContent = tTrashN;
+    document.getElementById('btnOpenTxTrash')?.classList.toggle('trash-has-items', tTrashN > 0);
     const q = ui.histSearch.trim().toLowerCase();
     const hFilterCard = document.getElementById('histFilterCard');
     const hToggleBtn = document.getElementById('btnToggleHistFilters');
@@ -4634,10 +4767,14 @@
     document.getElementById('setDarkMode').checked = !!state.settings.darkMode;
     
     document.getElementById('setMonthlyBudget').value = state.settings.monthlyBudget ? parseNum(state.settings.monthlyBudget).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+    const cTrashN = (state.deletedCards || []).length;
     const cTrashEl = document.getElementById('cardTrashCount');
-    if (cTrashEl) cTrashEl.textContent = (state.deletedCards || []).length;
+    if (cTrashEl) cTrashEl.textContent = cTrashN;
+    document.getElementById('btnOpenCardTrash')?.classList.toggle('trash-has-items', cTrashN > 0);
+    const tTrashN = (state.deletedTransactions || []).length;
     const tTrashEl = document.getElementById('txTrashCount');
-    if (tTrashEl) tTrashEl.textContent = (state.deletedTransactions || []).length;
+    if (tTrashEl) tTrashEl.textContent = tTrashN;
+    document.getElementById('btnOpenTxTrash')?.classList.toggle('trash-has-items', tTrashN > 0);
 
     document.getElementById('settingsPeopleList').innerHTML = state.people.map(p => `
       <div class="setting-row">
@@ -4826,6 +4963,10 @@
     clearErrors(document.getElementById('personForm'));
     buildEmojiPicker('pEmojiTabs', 'pEmojiGrid', 'pEmojiCustom', activePersonEmojiCat, 'p');
     buildColorGrid('pColorGrid', ui.pickPersonColor);
+    const pCust = document.getElementById('pColorCustom');
+    if (pCust) pCust.value = ui.pickPersonColor;
+    const pHex = document.getElementById('pColorHexLabel');
+    if (pHex) pHex.textContent = `เลือกเฉดสีเองได้ไม่จำกัด (${String(ui.pickPersonColor).toUpperCase()})`;
     openModal('personModal');
   }
 
@@ -4840,6 +4981,10 @@
     clearErrors(document.getElementById('catForm'));
     buildEmojiPicker('catEmojiTabs', 'catEmojiGrid', 'catEmojiCustom', activeCatEmojiCat, 'c');
     buildColorGrid('catColorGrid', ui.pickCatColor);
+    const cCust = document.getElementById('catColorCustom');
+    if (cCust) cCust.value = ui.pickCatColor;
+    const cHex = document.getElementById('catColorHexLabel');
+    if (cHex) cHex.textContent = `เลือกเฉดสีเองได้ไม่จำกัด (${String(ui.pickCatColor).toUpperCase()})`;
     openModal('catModal');
   }
 
@@ -5705,7 +5850,13 @@
     const dueEl = document.getElementById('cDue');
     if (!dueEl.value || Number(dueEl.value) < 1 || Number(dueEl.value) > 31) return markError(dueEl, 'กรุณากรอกวันครบกำหนดจ่าย (1–31)');
     const expEl = document.getElementById('cExpiry');
-    if (!pl && !/^\d{2}\/\d{2}$/.test(expEl.value.trim())) return markError(expEl, 'กรุณากรอกวันหมดอายุในรูปแบบ MM/YY เช่น 08/29');
+    let normalizedExp = expEl.value.trim();
+    if (!pl) {
+      const expRes = parseAndFormatExpiry(normalizedExp);
+      if (!expRes.valid) return markError(expEl, expRes.error);
+      normalizedExp = expRes.formatted;
+      expEl.value = normalizedExp;
+    }
 
     const cardData = {
       id: ui.editingCardId || uid('card'),
@@ -5719,7 +5870,7 @@
       hasCutoff,
       cutoffDay: hasCutoff ? Number(cutEl.value) : null,
       dueDay: Number(dueEl.value),
-      expiry: pl ? '' : expEl.value.trim(),
+      expiry: pl ? '' : normalizedExp,
       network: pl ? 'PayLater' : document.getElementById('cNetwork').value,
       note: document.getElementById('cNote').value.trim()
     };
@@ -6257,6 +6408,105 @@
         showWelcomeGate();
       }
     );
+  });
+
+  // === v1.2 Helpers: Smart Expiry (MM/YY+), Auto .00 Decimal Blur, Custom Color Pickers, Mode Switch ===
+  function parseAndFormatExpiry(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return { valid: false, error: 'กรุณากรอกวันหมดอายุ เช่น 03/29 หรือ 329' };
+    let mStr = '', yStr = '';
+    if (s.includes('/')) {
+      const parts = s.split('/');
+      if (parts.length !== 2) return { valid: false, error: 'รูปแบบวันหมดอายุไม่ถูกต้อง (เช่น 03/29)' };
+      mStr = parts[0].replace(/\D/g, '');
+      yStr = parts[1].replace(/\D/g, '');
+    } else {
+      const digits = s.replace(/\D/g, '');
+      if (digits.length < 2) return { valid: false, error: 'กรุณากรอกทั้งเดือนและปี เช่น 39 → 03/09' };
+      if (digits.length === 2) {
+        mStr = digits[0];
+        yStr = digits[1];
+      } else if (digits.length === 3) {
+        const first2 = Number(digits.slice(0, 2));
+        if (first2 >= 1 && first2 <= 12) {
+          mStr = digits.slice(0, 2);
+          yStr = digits.slice(2);
+        } else {
+          mStr = digits.slice(0, 1);
+          yStr = digits.slice(1);
+        }
+      } else {
+        const first2 = Number(digits.slice(0, 2));
+        if (first2 >= 1 && first2 <= 12) {
+          mStr = digits.slice(0, 2);
+          yStr = digits.slice(2);
+        } else {
+          const first1 = Number(digits.slice(0, 1));
+          if (digits.length >= 5 && first1 >= 1 && first1 <= 9) {
+            mStr = digits.slice(0, 1);
+            yStr = digits.slice(1);
+          } else {
+            return { valid: false, error: `เดือน "${digits.slice(0, 2)}" ไม่ถูกต้อง (ต้องอยู่ระหว่าง 01–12)` };
+          }
+        }
+      }
+    }
+    const mNum = Number(mStr);
+    if (!Number.isInteger(mNum) || mNum < 1 || mNum > 12) {
+      return { valid: false, error: `เดือน "${mStr}" ไม่ถูกต้อง (ต้องอยู่ระหว่าง 01–12)` };
+    }
+    if (!yStr) return { valid: false, error: 'กรุณากรอกปีหมดอายุด้วย (เช่น 03/29)' };
+    const mPad = String(mNum).padStart(2, '0');
+    const yPad = yStr.length === 1 ? '0' + yStr : yStr;
+    return { valid: true, formatted: `${mPad}/${yPad}` };
+  }
+
+  const cExpInput = document.getElementById('cExpiry');
+  if (cExpInput) {
+    cExpInput.addEventListener('blur', () => {
+      if (ui.cardModalKind === 'paylater') return;
+      const val = cExpInput.value.trim();
+      if (!val) return;
+      const res = parseAndFormatExpiry(val);
+      if (res.valid) {
+        cExpInput.value = res.formatted;
+        cExpInput.classList.remove('is-invalid');
+        const oldErr = cExpInput.parentElement?.querySelector('.field-error');
+        if (oldErr) oldErr.remove();
+        renderCardPreview();
+      } else {
+        markError(cExpInput, res.error);
+      }
+    });
+  }
+
+  ['txAmount', 'txCashback', 'cLimit', 'setMonthlyBudget'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('blur', () => {
+      const raw = el.value.trim();
+      if (!raw) return;
+      const n = parseNum(raw);
+      if (!Number.isFinite(n)) return;
+      el.value = n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    });
+  });
+
+  document.getElementById('pColorCustom')?.addEventListener('input', (e) => {
+    ui.pickPersonColor = e.target.value;
+    buildColorGrid('pColorGrid', ui.pickPersonColor);
+    const lbl = document.getElementById('pColorHexLabel');
+    if (lbl) lbl.textContent = `เลือกเฉดสีเองได้ไม่จำกัด (${e.target.value.toUpperCase()})`;
+  });
+  document.getElementById('catColorCustom')?.addEventListener('input', (e) => {
+    ui.pickCatColor = e.target.value;
+    buildColorGrid('catColorGrid', ui.pickCatColor);
+    const lbl = document.getElementById('catColorHexLabel');
+    if (lbl) lbl.textContent = `เลือกเฉดสีเองได้ไม่จำกัด (${e.target.value.toUpperCase()})`;
+  });
+
+  document.getElementById('btnChooseModeAgainSigned')?.addEventListener('click', () => {
+    showWelcomeGate();
   });
 
   // Boot
