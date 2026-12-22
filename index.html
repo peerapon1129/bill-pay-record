@@ -2463,9 +2463,19 @@
       </div>
 
       <form id="txForm" novalidate>
-        <div class="field">
+        <div class="seg" id="logChannelSeg" style="margin-bottom:12px;">
+          <button type="button" data-lch="card" class="active" style="padding:7px 8px; font-size:12.5px;">💳 บัตร / PayLater</button>
+          <button type="button" data-lch="cash" style="padding:7px 8px; font-size:12.5px;">💵 เงินสด / โอน</button>
+        </div>
+
+        <div class="field" id="logCashPayerWrap" style="display:none;">
+          <label for="logCashPayer"><span>ใครเป็นคนออกเงินก้อนนี้?</span></label>
+          <select class="select" id="logCashPayer"></select>
+        </div>
+
+        <div class="field" id="logCardFieldWrap">
           <label>
-            <span>เลือกบัตรเครดิต <span class="req">*</span></span>
+            <span>เลือกบัตรเครดิต / PayLater <span class="req">*</span></span>
             <span id="logCardAvailHint" style="font-weight:700; color:var(--primary);"></span>
           </label>
           <div class="chip-group" id="logCardChips"></div>
@@ -2928,7 +2938,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.3</span>
+        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.4</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
@@ -3063,9 +3073,8 @@
     </div>
     <form id="cardForm" novalidate>
       <div class="seg" id="cardKindSeg" style="margin-bottom:10px;">
-        <button type="button" data-ckind="credit" class="active" style="padding:7px 6px; font-size:12px;">💳 บัตรเครดิต</button>
-        <button type="button" data-ckind="paylater" style="padding:7px 6px; font-size:12px;">🛍️ PayLater</button>
-        <button type="button" data-ckind="cash" style="padding:7px 6px; font-size:12px;">💵 เงินสด/โอน</button>
+        <button type="button" data-ckind="credit" class="active" style="padding:7px 8px; font-size:12.5px;">💳 บัตรเครดิต</button>
+        <button type="button" data-ckind="paylater" style="padding:7px 8px; font-size:12.5px;">🛍️ PayLater / วงเงินแอพ</button>
       </div>
 
       <div class="field" id="cCardOwnerWrap" style="margin-bottom:10px;">
@@ -3386,6 +3395,7 @@
     filterStatus: 'all',
     filterSearch: '',
     editingTxId: null,
+    logChannel: 'card',
     editingCardId: null,
     cardModalKind: 'credit',
     editingPersonId: null,
@@ -3440,7 +3450,7 @@
     return { ...b, isPayLater: false, isCash: false };
   };
   const getCardBadgeText = (c) => {
-    if (!c) return 'ไม่ระบุ';
+    if (!c) return '💵 เงินสด/โอน';
     const v = getCardVisual(c);
     const ownerP = getCardOwnerPerson(c);
     const ownerTag = ownerP ? ` (${ownerP.name})` : '';
@@ -4007,6 +4017,13 @@
     return null;
   }
   const getCardUsedMonth = (cardId, ym) => state.transactions.filter(t => t.cardId === cardId && t.date.startsWith(ym)).reduce((s, t) => s + Number(t.amount || 0), 0);
+  const getCardUsed = (cardId) => state.transactions
+    .filter(t => t.cardId === cardId && t.channel !== 'cash')
+    .reduce((s, t) => {
+      const shares = getTxShares(t);
+      const unpaid = shares.filter(sp => !sp.reimbursed).reduce((a, sp) => a + parseNum(sp.amount), 0);
+      return s + unpaid;
+    }, 0);
   const getCardTotalUsedActive = (cardId) => state.transactions.filter(t => t.cardId === cardId && (t.date.startsWith(ui.summaryMonth) || t.payType === 'installment')).reduce((s, t) => s + Number(t.amount || 0), 0);
 
   function txRowHtml(tx, withSwitch = false, opts = {}) {
@@ -4212,7 +4229,9 @@
       const iOwe = {};
       state.transactions.forEach(tx => {
         const card = state.cards.find(x => x.id === tx.cardId);
-        const lenderId = (card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null;
+        const lenderId = (tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
+          ? tx.cashPayerId
+          : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null);
         getTxShares(tx).forEach(sp => {
           if (sp.reimbursed) return;
           if (!lenderId && sp.ownerId && sp.ownerId !== 'me') {
@@ -4288,7 +4307,31 @@
     }
   }
 
+  function syncLogChannelUI() {
+    const isCashMode = ui.logChannel === 'cash';
+    document.querySelectorAll('#logChannelSeg button').forEach(b => b.classList.toggle('active', b.dataset.lch === ui.logChannel));
+    const cardWrap = document.getElementById('logCardFieldWrap');
+    const payerWrap = document.getElementById('logCashPayerWrap');
+    const payTypeRow = document.getElementById('txPayType')?.closest('.form-row');
+    const cashbackWrap = document.getElementById('txCashback')?.closest('.field');
+    if (cardWrap) cardWrap.style.display = isCashMode ? 'none' : 'block';
+    if (payerWrap) payerWrap.style.display = isCashMode ? 'block' : 'none';
+    if (payTypeRow) payTypeRow.style.display = isCashMode ? 'none' : '';
+    if (cashbackWrap && isCashMode) cashbackWrap.style.display = 'none';
+    else if (cashbackWrap && document.getElementById('txPayType')?.value === 'full') cashbackWrap.style.display = '';
+    if (isCashMode) {
+      const sel = document.getElementById('logCashPayer');
+      if (sel) {
+        const prev = sel.value || 'me';
+        sel.innerHTML = `<option value="me">🙋 ตัวเอง (ฉันออกเงินเอง)</option>` +
+          state.people.filter(p => p.id !== 'me').map(p => `<option value="${esc(p.id)}">🤝 ${esc(p.name)} (ยืมเงิน / ต้องจ่ายคืน)</option>`).join('');
+        sel.value = (prev !== 'me' && state.people.some(p => p.id === prev)) ? prev : 'me';
+      }
+    }
+  }
+
   function renderLog() {
+    syncLogChannelUI();
     if (!ui.selectedCardId && state.cards.length) ui.selectedCardId = state.cards[0].id;
     applyLogCardTheme();
     document.getElementById('logCardChips').innerHTML = state.cards.map(c => {
@@ -5353,7 +5396,13 @@
       if (!guardWriteAction()) return;
       closeModal('detailModal');
       ui.editingTxId = tx.id;
-      ui.selectedCardId = tx.cardId;
+      ui.logChannel = tx.channel === 'cash' ? 'cash' : 'card';
+      ui.selectedCardId = tx.channel === 'cash' ? ui.selectedCardId : tx.cardId;
+      syncLogChannelUI();
+      if (tx.channel === 'cash') {
+        const pSel = document.getElementById('logCashPayer');
+        if (pSel) pSel.value = tx.cashPayerId || 'me';
+      }
       if (isTxSplit(tx)) {
         ui.ownerMode = 'split';
         ui.splitType = 'custom';
@@ -5763,7 +5812,8 @@
     const form = e.target;
     clearErrors(form);
 
-    if (!state.cards.length || !ui.selectedCardId) return markError(document.getElementById('logCardChips'), 'กรุณาเลือกหรือเพิ่มบัตรเครดิตก่อนครับ');
+    const isCashTx = ui.logChannel === 'cash';
+    if (!isCashTx && (!state.cards.length || !ui.selectedCardId)) return markError(document.getElementById('logCardChips'), 'กรุณาเลือกหรือเพิ่มบัตรเครดิตก่อนครับ');
     const amtEl = document.getElementById('txAmount');
     if (!amtEl.value || parseNum(amtEl.value) <= 0) return markError(amtEl, 'กรุณากรอกยอดเงินที่มากกว่า 0 บาท');
     const titleEl = document.getElementById('txTitle');
@@ -5804,10 +5854,13 @@
       finalReimb = document.getElementById('txReimbursed').checked;
     }
 
-    const payType = document.getElementById('txPayType').value;
+    const payType = isCashTx ? 'full' : document.getElementById('txPayType').value;
+    const cashPayerVal = isCashTx ? (document.getElementById('logCashPayer')?.value || 'me') : 'me';
     const payload = {
       id: ui.editingTxId || uid('tx'),
-      cardId: ui.selectedCardId,
+      channel: isCashTx ? 'cash' : 'card',
+      cardId: isCashTx ? 'cash' : ui.selectedCardId,
+      cashPayerId: (isCashTx && cashPayerVal !== 'me') ? cashPayerVal : null,
       date: dateEl.value,
       time: timeEl.value,
       title: titleEl.value.trim(),
@@ -5818,7 +5871,7 @@
       splits: finalSplits,
       payType,
       months: payType === 'installment' ? Number(document.getElementById('txMonths').value) : 1,
-      cashback: payType === 'full' ? parseNum(document.getElementById('txCashback').value) : 0,
+      cashback: (payType === 'full' && !isCashTx) ? parseNum(document.getElementById('txCashback').value) : 0,
       note: document.getElementById('txNote').value.trim()
     };
 
@@ -5836,7 +5889,9 @@
       showToast('บันทึกรายจ่ายเรียบร้อย ✅');
     }
     ui.editingTxId = null;
+    ui.logChannel = 'card';
     form.reset();
+    syncLogChannelUI();
     switchTab('home');
   });
 
@@ -6640,6 +6695,14 @@
 
   document.getElementById('btnChooseModeAgainSigned')?.addEventListener('click', () => {
     showWelcomeGate();
+  });
+
+  // Per-transaction channel toggle (Card/PayLater vs Cash/Transfer)
+  document.querySelectorAll('#logChannelSeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.logChannel = btn.dataset.lch || 'card';
+      syncLogChannelUI();
+    });
   });
 
   // Boot
