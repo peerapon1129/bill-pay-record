@@ -2280,7 +2280,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === v1.14: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  /* === v1.16: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
   #syncLockBanner {
     margin: 0 0 12px !important;
     padding: 10px 12px !important;
@@ -2318,7 +2318,7 @@
     background: #B91C1C !important;
   }
 
-  /* === v1.14: Delivery Record 100% Cloud Account Row & Avatar === */
+  /* === v1.16: Delivery Record 100% Cloud Account Row & Avatar === */
   .cloud-account-row {
     display: flex !important;
     align-items: center !important;
@@ -2358,6 +2358,75 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  /* === v1.16: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
+  #themePaletteBtn {
+    position: relative !important;
+  }
+  #themePaletteBtn .palette-active-dot {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--primary);
+    border: 1.5px solid var(--surface);
+    pointer-events: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  /* Frosted pill toast matching Delivery Record 100% */
+  .toast {
+    background: rgba(15, 23, 42, 0.78) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22) !important;
+  }
+  [data-theme="dark"] .toast {
+    background: rgba(30, 41, 59, 0.86) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+  }
+
+  /* Top-right 3 icon buttons tactile animations */
+  .topbar .icon-btn {
+    position: relative;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .topbar .icon-btn:active {
+    transform: scale(0.86) !important;
+  }
+  .topbar .icon-btn svg {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes topSpin360 {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes topThemePop {
+    0%   { transform: scale(1) rotate(0deg); }
+    40%  { transform: scale(0.8) rotate(-25deg); }
+    75%  { transform: scale(1.18) rotate(12deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes topPaletteBounce {
+    0%   { transform: scale(1) rotate(0deg); }
+    35%  { transform: scale(0.84) rotate(-14deg); }
+    70%  { transform: scale(1.14) rotate(8deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .topbar .icon-btn.anim-spin svg {
+    animation: topSpin360 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .topbar .icon-btn.anim-theme svg {
+    animation: topThemePop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .topbar .icon-btn.anim-palette svg {
+    animation: topPaletteBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 </style>
 </head>
@@ -2492,6 +2561,7 @@
       <button type="button" class="icon-btn" id="themeToggleBtn" title="สลับโหมดมืด/สว่าง" aria-label="สลับโหมดมืด/สว่าง"></button>
       <button type="button" class="icon-btn" id="themePaletteBtn" title="เปลี่ยนสีธีมแอป" aria-label="เปลี่ยนสีธีมแอป">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <span class="palette-active-dot" id="themePaletteDot"></span>
       </button>
     </div>
   </div>
@@ -3062,7 +3132,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.14</span>
+        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.16</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -3764,6 +3834,16 @@
     }
     return true;
   }
+  function formatLastSyncTh(val) {
+    if (!val) return '';
+    if (/^\d{1,2}:\d{2}$/.test(val.trim())) return `${val.trim()} น.`;
+    const d = new Date(val);
+    if (isNaN(d.getTime())) return `${val}`;
+    const thDate = d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+    const thTime = d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+    return `${thDate} เวลา ${thTime} น.`;
+  }
+
   function updateSyncUI() {
     const dot = document.getElementById('topbarSyncDot');
     const txt = document.getElementById('topbarSyncText');
@@ -3819,7 +3899,7 @@
         badge.className = 'tx-tag ok';
         badge.textContent = 'ซิงค์แล้ว';
         if (cDot) cDot.className = 'status-dot';
-        if (cTxt) cTxt.textContent = cloud.lastSync ? `ซิงค์ล่าสุด: ${cloud.lastSync} น.` : 'พร้อมซิงค์ไฟล์ Credit Card Record DB';
+        if (cTxt) cTxt.textContent = (cloud.lastSyncAt || cloud.lastSync) ? `ซิงค์ล่าสุด: ${formatLastSyncTh(cloud.lastSyncAt || cloud.lastSync)}` : 'พร้อมซิงค์ไฟล์ Credit Card Record DB';
         lock.classList.remove('show');
       }
     }
@@ -4090,6 +4170,7 @@
     cloudSyncInFlight = true;
     const dot = document.getElementById('topbarSyncDot');
     if (dot) dot.className = 'status-dot syncing';
+    if (!silent) showToast('กำลังบันทึกขึ้น Google Sheet...');
     try {
       const sheetId = await ensureSheetExists();
       const txHeader = ['ID','วันที่','เวลา','บัตร/ช่องทาง','รายการ','หมวดหมู่','ยอดเงิน','เจ้าของยอด','จ่ายแล้ว','รูปแบบ','งวด','แคชแบ็ก','หมายเหตุ'];
@@ -4143,10 +4224,10 @@
       });
       if (!respJson.ok) throw new Error('อัปเดต BackupJSON ไม่สำเร็จ');
 
-      cloud.lastSync = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+      cloud.lastSyncAt = new Date().toISOString(); cloud.lastSync = formatLastSyncTh(cloud.lastSyncAt);
       saveCloud();
       updateSyncUI();
-      if (!silent) showToast('ซิงค์ขึ้น Google Sheet เรียบร้อย ✅');
+      if (!silent) showToast('ซิงค์ขึ้น Google Sheet สำเร็จแล้ว');
     } catch (e) {
       updateSyncUI();
       if (!silent) showToast('ซิงค์ไม่สำเร็จ กรุณาตรวจสอบสิทธิ์หรือ Sheet ID');
@@ -4159,6 +4240,7 @@
     if (!cloud.enabled || isGoogleTokenExpired()) { if (!silent) connectGoogle(); return false; }
     const sheetId = state.settings.googleSheetId || cloud.spreadsheetId || await findExistingDbSheet();
     if (!sheetId) { if (!silent) showToast('ยังไม่มี Sheet ID ให้ดึงข้อมูล'); return false; }
+    if (!silent) showToast('กำลังดึงข้อมูลจาก Google Sheet...');
     try {
       const resp = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent('BackupJSON!A:A')}`, {
         headers: { Authorization: 'Bearer ' + cloud.accessToken }
@@ -4175,12 +4257,12 @@
         suppressCloudSync = true;
         saveState();
         suppressCloudSync = false;
-        cloud.lastSync = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        cloud.lastSyncAt = new Date().toISOString(); cloud.lastSync = formatLastSyncTh(cloud.lastSyncAt);
         saveCloud();
         applyTheme();
         renderAll();
         updateSyncUI();
-        if (!silent) showToast(`ดึงข้อมูลจาก Google Sheet สำเร็จ (${state.transactions.length} รายการ) ✅`);
+        if (!silent) showToast(`ดึงข้อมูลล่าสุดจาก Google Sheet แล้ว (${state.transactions.length} รายการ)`);
         return true;
       }
       return false;
@@ -5962,7 +6044,17 @@
   document.getElementById('btnGoHistory').addEventListener('click', () => { switchTab('history'); });
   document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
+  function triggerIconAnim(id, cls, ms = 680) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(() => el.classList.remove(cls), ms);
+  }
+
   function forceReloadLatestApp() {
+    triggerIconAnim('syncTopBtn', 'anim-spin', 700);
     if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
       showToast('ปุ่มนี้ใช้สำหรับเวอร์ชันที่เปิดผ่านเว็บ (เช่น GitHub Pages)');
       return;
@@ -5971,7 +6063,7 @@
     const base = window.location.origin + window.location.pathname;
     setTimeout(() => {
       window.location.replace(`${base}?v=${Date.now()}`);
-    }, 250);
+    }, 480);
   }
   document.getElementById('syncTopBtn').addEventListener('click', forceReloadLatestApp);
   document.getElementById('btnReloginSync').addEventListener('click', connectGoogle);
@@ -6000,6 +6092,7 @@
   });
 
   document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    triggerIconAnim('themeToggleBtn', 'anim-theme', 440);
     state.settings.darkMode = !state.settings.darkMode;
     addAudit(`สลับโหมดกลางคืน: ${state.settings.darkMode ? 'เปิด' : 'ปิด'}`);
     applyTheme();
@@ -6020,6 +6113,7 @@
     document.getElementById('themeColorPopover')?.classList.remove('open');
   }
   document.getElementById('themePaletteBtn').addEventListener('click', () => {
+    triggerIconAnim('themePaletteBtn', 'anim-palette', 470);
     const cur = (state.settings.themeColor || '#138F2D').toUpperCase();
     document.getElementById('themeSwatchGrid').innerHTML = APP_THEME_COLORS.map(tc => {
       const act = cur === tc.hex.toUpperCase();
