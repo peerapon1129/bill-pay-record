@@ -2429,9 +2429,16 @@
       </div>
     </div>
 
+    <div class="card" id="homeDebtBalanceCard" style="display:none; margin-bottom:12px;">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2 class="card-title">⚖️ สรุปลูกหนี้ / เจ้าหนี้ (ค้างจ่าย)</h2>
+      </div>
+      <div id="homeDebtBalanceBody"></div>
+    </div>
+
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">💳 บัตรเครดิตของคุณ</h2>
+        <h2 class="card-title">💳 บัตร / วงเงิน / เงินสด</h2>
         <button type="button" class="card-link" id="btnGoCardsManage">จัดการบัตร ›</button>
       </div>
       <div class="cards-strip" id="homeCardsStrip"></div>
@@ -2921,7 +2928,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.2</span>
+        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.3</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
@@ -3055,9 +3062,15 @@
       <button type="button" class="modal-close" data-close="cardModal">✕</button>
     </div>
     <form id="cardForm" novalidate>
-      <div class="seg" id="cardKindSeg" style="margin-bottom:12px;">
-        <button type="button" data-ckind="credit" class="active" style="padding:7px 8px; font-size:12.5px;">💳 บัตรเครดิต</button>
-        <button type="button" data-ckind="paylater" style="padding:7px 8px; font-size:12.5px;">🛍️ PayLater / วงเงินแอพ</button>
+      <div class="seg" id="cardKindSeg" style="margin-bottom:10px;">
+        <button type="button" data-ckind="credit" class="active" style="padding:7px 6px; font-size:12px;">💳 บัตรเครดิต</button>
+        <button type="button" data-ckind="paylater" style="padding:7px 6px; font-size:12px;">🛍️ PayLater</button>
+        <button type="button" data-ckind="cash" style="padding:7px 6px; font-size:12px;">💵 เงินสด/โอน</button>
+      </div>
+
+      <div class="field" id="cCardOwnerWrap" style="margin-bottom:10px;">
+        <label for="cCardOwner">เจ้าของบัตร / บัญชีนี้</label>
+        <select class="select" id="cCardOwner"></select>
       </div>
 
       <div class="field" id="cBankWrap">
@@ -3405,21 +3418,36 @@
 
   const getBank = (id) => BANKS.find(b => b.id === id) || BANKS[0];
   const getPayLater = (id) => PAYLATER_PROVIDERS.find(p => p.id === id) || PAYLATER_PROVIDERS[PAYLATER_PROVIDERS.length - 1];
+  const CASH_VISUAL = {
+    id: 'cash', name: 'เงินสด / โอน', short: 'เงินสด', emoji: '💵',
+    color: '#0F766E', dark: '#0D5E57', rgb: '15, 118, 110',
+    grad: 'linear-gradient(135deg, #0D9488 0%, #0F766E 100%)',
+    lightInk: false, inkOnLight: '#0F766E', inkOnDark: '#5EEAD4'
+  };
   const isPayLater = (c) => Boolean(c && c.kind === 'paylater');
+  const isCash = (c) => Boolean(c && c.kind === 'cash');
+  const isBorrowedCard = (c) => Boolean(c && c.cardOwnerId && c.cardOwnerId !== 'me');
+  const getCardOwnerPerson = (c) => (c && c.cardOwnerId && c.cardOwnerId !== 'me') ? (state.people.find(p => p.id === c.cardOwnerId) || null) : null;
   const getCardVisual = (c) => {
+    if (isCash(c)) {
+      return { ...CASH_VISUAL, isCash: true, isPayLater: false, name: c.type || CASH_VISUAL.name, short: c.shortLabel || c.type || CASH_VISUAL.short };
+    }
     if (isPayLater(c)) {
       const p = getPayLater(c.providerId || c.bankId);
-      return { ...p, isPayLater: true, name: c.type || p.name, short: c.shortLabel || (c.providerId === 'custom_pl' ? (c.type || p.short) : p.short) };
+      return { ...p, isPayLater: true, isCash: false, name: c.type || p.name, short: c.shortLabel || (c.providerId === 'custom_pl' ? (c.type || p.short) : p.short) };
     }
     const b = getBank(c?.bankId);
-    return { ...b, isPayLater: false };
+    return { ...b, isPayLater: false, isCash: false };
   };
   const getCardBadgeText = (c) => {
     if (!c) return 'ไม่ระบุ';
     const v = getCardVisual(c);
-    if (isPayLater(c)) return `${v.emoji || '🛍️'} ${c.shortLabel || c.type || v.short}`;
+    const ownerP = getCardOwnerPerson(c);
+    const ownerTag = ownerP ? ` (${ownerP.name})` : '';
+    if (isCash(c)) return `💵 ${c.shortLabel || c.type || v.short}${ownerTag}`;
+    if (isPayLater(c)) return `${v.emoji || '🛍️'} ${c.shortLabel || c.type || v.short}${ownerTag}`;
     const label = c.shortLabel ? ` ${c.shortLabel}` : '';
-    return `${v.short}${label} ••${c.last4}`;
+    return `${v.short}${label} ••${c.last4}${ownerTag}`;
   };
   const getCardChipLabel = (c) => getCardBadgeText(c);
   const getCardFullTitle = (c) => {
@@ -3503,9 +3531,15 @@
   }
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-  function askConfirm(title, desc, onOk) {
+  function askConfirm(title, desc, onOk, okLabel = 'ยืนยัน', okClass = 'btn-danger') {
     document.getElementById('confirmTitle').textContent = title;
     document.getElementById('confirmDesc').textContent = desc;
+    const okBtn = document.getElementById('confirmOkBtn');
+    if (okBtn) {
+      okBtn.textContent = okLabel;
+      okBtn.className = `btn ${okClass}`;
+      okBtn.style.flex = '1';
+    }
     confirmCb = onOk;
     openModal('confirmModal');
   }
@@ -3546,11 +3580,20 @@
   function isGoogleTokenExpired() {
     return !!(cloud.enabled && (!cloud.accessToken || Date.now() > (cloud.expiresAt || 0)));
   }
+  function promptSyncRequired() {
+    askConfirm(
+      '🔒 กรุณาซิงค์ Google ก่อนดำเนินการ',
+      `สิทธิ์การเชื่อมต่อบัญชี ${cloud.email || 'Google'} หมดอายุแล้ว — ตอนนี้คุณสามารถดูข้อมูลแบบพรีวิวได้อย่างเดียว กรุณาซิงค์ใหม่ก่อนเพิ่ม แก้ไข หรือลบข้อมูล`,
+      () => { if (typeof connectGoogle === 'function') connectGoogle(); },
+      '🔄 ซิงค์ Google ตอนนี้',
+      'btn-primary'
+    );
+  }
   function guardWriteAction() {
     if (isGoogleTokenExpired()) {
-      showToast('Token Google หมดอายุ กรุณากดซิงค์ก่อนแก้ไขข้อมูล');
       document.getElementById('syncLockBanner').classList.add('show');
       syncTopbarHeight();
+      promptSyncRequired();
       return false;
     }
     return true;
@@ -4097,6 +4140,7 @@
 
     if (state.cards.length) {
       const dueCards = state.cards
+        .filter(c => !isCash(c) && c.dueDay)
         .map(c => ({ c, used: getCardUsed(c.id), days: getDaysUntilDay(Number(c.dueDay) || 1) }))
         .filter(item => item.used > 0.009)
         .sort((a, b) => a.days - b.days);
@@ -4160,6 +4204,48 @@
     });
     document.getElementById('homeAlerts').innerHTML = alerts.join('');
     dCard.dataset.nextCardId = nextDueCardId;
+
+    const debtCard = document.getElementById('homeDebtBalanceCard');
+    const debtBody = document.getElementById('homeDebtBalanceBody');
+    if (debtCard && debtBody) {
+      const owedToMe = {};
+      const iOwe = {};
+      state.transactions.forEach(tx => {
+        const card = state.cards.find(x => x.id === tx.cardId);
+        const lenderId = (card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null;
+        getTxShares(tx).forEach(sp => {
+          if (sp.reimbursed) return;
+          if (!lenderId && sp.ownerId && sp.ownerId !== 'me') {
+            owedToMe[sp.ownerId] = (owedToMe[sp.ownerId] || 0) + parseNum(sp.amount);
+          } else if (lenderId && sp.ownerId === 'me') {
+            iOwe[lenderId] = (iOwe[lenderId] || 0) + parseNum(sp.amount);
+          }
+        });
+      });
+      const owedRows = Object.entries(owedToMe).filter(([,v]) => v > 0.009);
+      const iOweRows = Object.entries(iOwe).filter(([,v]) => v > 0.009);
+      if (!owedRows.length && !iOweRows.length) {
+        debtCard.style.display = 'none';
+      } else {
+        debtCard.style.display = 'block';
+        let html = '';
+        if (owedRows.length) {
+          html += `<div style="font-size:11.5px; font-weight:800; color:#047857; margin-bottom:4px;">รอรับคืน (ลูกหนี้)</div>` +
+            owedRows.map(([pid, amt]) => {
+              const p = getPerson(pid);
+              return `<div style="display:flex; justify-content:space-between; font-size:13px; padding:5px 8px; border-radius:9px; background:rgba(16,185,129,0.10); margin-bottom:4px;"><span>${p ? `${p.emoji} ${esc(p.name)}` : esc(pid)}</span><strong style="color:#047857;">+${fmtMoneyExact(amt)}</strong></div>`;
+            }).join('');
+        }
+        if (iOweRows.length) {
+          html += `<div style="font-size:11.5px; font-weight:800; color:#B91C1C; margin:${owedRows.length ? '8px' : '0'} 0 4px;">ต้องจ่ายคืน (เจ้าหนี้)</div>` +
+            iOweRows.map(([pid, amt]) => {
+              const p = getPerson(pid);
+              return `<div style="display:flex; justify-content:space-between; font-size:13px; padding:5px 8px; border-radius:9px; background:rgba(239,68,68,0.10); margin-bottom:4px;"><span>${p ? `${p.emoji} ${esc(p.name)}` : esc(pid)}</span><strong style="color:#B91C1C;">-${fmtMoneyExact(amt)}</strong></div>`;
+            }).join('');
+        }
+        debtBody.innerHTML = html;
+      }
+    }
 
     document.getElementById('homeCardsStrip').innerHTML = state.cards.length ? state.cards.map(c => {
       const b = getCardVisual(c);
@@ -4989,17 +5075,36 @@
   }
 
   // ============ CARD MODAL ============
+  function populateCardOwnerSelect(selectedId) {
+    const sel = document.getElementById('cCardOwner');
+    if (!sel) return;
+    sel.innerHTML = `<option value="me">🙋 ของฉันเอง (บัตร/บัญชีตัวเอง)</option>` +
+      state.people.filter(p => p.id !== 'me').map(p => `<option value="${esc(p.id)}">🤝 ของ ${esc(p.name)} (ยืมใช้ / ต้องจ่ายคืน)</option>`).join('');
+    sel.value = (selectedId && selectedId !== 'me' && state.people.some(p => p.id === selectedId)) ? selectedId : 'me';
+  }
   function makeEmptyCardDraft(kind) {
+    if (kind === 'cash') {
+      return { bankId: 'cash', providerId: null, type: '', shortLabel: '', last4: '', limit: '', hasCutoff: false, cutoffDay: '', dueDay: '', expiry: '', network: 'Cash', note: '', cardOwnerId: 'me' };
+    }
     if (kind === 'paylater') {
       const p = getPayLater('spaylater');
       return { providerId: 'spaylater', type: p.short, shortLabel: '', limit: '', hasCutoff: false, cutoffDay: '', dueDay: '', note: '' };
     }
     return { bankId: 'kbank', type: '', shortLabel: '', last4: '', limit: '', hasCutoff: true, cutoffDay: '', dueDay: '', expiry: '', network: 'VISA', note: '' };
   }
-  let cardFormDrafts = { credit: makeEmptyCardDraft('credit'), paylater: makeEmptyCardDraft('paylater') };
+  let cardFormDrafts = { credit: makeEmptyCardDraft('credit'), paylater: makeEmptyCardDraft('paylater'), cash: makeEmptyCardDraft('cash') };
   function saveCurrentCardDraft() {
     const k = ui.cardModalKind;
-    if (k === 'paylater') {
+    const ownerId = document.getElementById('cCardOwner')?.value || 'me';
+    if (k === 'cash') {
+      cardFormDrafts.cash = {
+        type: document.getElementById('cType').value,
+        shortLabel: document.getElementById('cShortLabel').value,
+        limit: document.getElementById('cLimit').value,
+        note: document.getElementById('cNote').value,
+        cardOwnerId: ownerId
+      };
+    } else if (k === 'paylater') {
       cardFormDrafts.paylater = {
         providerId: document.getElementById('cProvider').value || 'spaylater',
         type: document.getElementById('cType').value,
@@ -5028,7 +5133,13 @@
   }
   function loadCardDraft(kind) {
     const d = cardFormDrafts[kind] || makeEmptyCardDraft(kind);
-    if (kind === 'paylater') {
+    populateCardOwnerSelect(d.cardOwnerId || 'me');
+    if (kind === 'cash') {
+      document.getElementById('cType').value = d.type || '';
+      document.getElementById('cShortLabel').value = d.shortLabel || '';
+      document.getElementById('cLimit').value = d.limit || '';
+      document.getElementById('cNote').value = d.note || '';
+    } else if (kind === 'paylater') {
       document.getElementById('cProvider').value = d.providerId || 'spaylater';
       document.getElementById('cType').value = d.type || '';
       document.getElementById('cShortLabel').value = d.shortLabel || '';
@@ -5054,39 +5165,41 @@
 
   function syncCardModalMode() {
     const pl = ui.cardModalKind === 'paylater';
+    const cs = ui.cardModalKind === 'cash';
     document.querySelectorAll('#cardKindSeg button').forEach(b => b.classList.toggle('active', b.dataset.ckind === ui.cardModalKind));
-    document.getElementById('cBankWrap').style.display = pl ? 'none' : 'block';
+    document.getElementById('cBankWrap').style.display = (pl || cs) ? 'none' : 'block';
     document.getElementById('cProviderWrap').style.display = pl ? 'block' : 'none';
-    document.getElementById('cLast4Wrap').style.display = pl ? 'none' : 'block';
-    document.getElementById('cCreditOnlyRow').style.display = pl ? 'none' : 'grid';
+    document.getElementById('cLast4Wrap').style.display = (pl || cs) ? 'none' : 'block';
+    document.getElementById('cCreditOnlyRow').style.display = (pl || cs) ? 'none' : 'grid';
     document.getElementById('cCutoffOptWrap').style.display = pl ? 'block' : 'none';
-    document.getElementById('cTypeLabel').innerHTML = pl
-      ? 'ชื่อวงเงิน / แอพ <span class="req">*</span>'
-      : 'ชื่อหน้าบัตร / รุ่นบัตร <span class="req">*</span>';
-    document.getElementById('cType').placeholder = pl
-      ? 'เช่น SPayLater, TikTok PayLater'
-      : 'เช่น Platinum, Lady Titanium, HomePro';
-    document.getElementById('cLimitLabel').innerHTML = pl
-      ? 'วงเงินทั้งหมด (บาท) <span class="req">*</span>'
-      : 'วงเงินบัตร (บาท) <span class="req">*</span>';
-    document.getElementById('cShortLabel').placeholder = pl
-      ? 'เช่น Shopee, TikTok'
-      : 'เช่น โฮมโปร, เลดี้';
-    const hasCut = pl ? document.getElementById('cHasCutoff').checked : true;
+    const dueRow = document.getElementById('cDue')?.closest('.form-row');
+    if (dueRow) dueRow.style.display = cs ? 'none' : 'grid';
+    document.getElementById('cTypeLabel').innerHTML = cs
+      ? 'ชื่อช่องทางเงินสด / บัญชี <span class="req">*</span>'
+      : (pl ? 'ชื่อวงเงิน / แอพ <span class="req">*</span>' : 'ชื่อหน้าบัตร / รุ่นบัตร <span class="req">*</span>');
+    document.getElementById('cType').placeholder = cs
+      ? 'เช่น เงินสดส่วนตัว, ยืมเงินสดพ่อ, โอนกสิกร'
+      : (pl ? 'เช่น SPayLater, TikTok PayLater' : 'เช่น Platinum, Lady Titanium, HomePro');
+    document.getElementById('cLimitLabel').innerHTML = cs
+      ? 'วงเงิน / งบตั้งต้น (ไม่บังคับ)'
+      : (pl ? 'วงเงินทั้งหมด (บาท) <span class="req">*</span>' : 'วงเงินบัตร (บาท) <span class="req">*</span>');
+    document.getElementById('cShortLabel').placeholder = cs
+      ? 'เช่น เงินสด, ยืมพ่อ'
+      : (pl ? 'เช่น Shopee, TikTok' : 'เช่น โฮมโปร, เลดี้');
+    const hasCut = cs ? false : (pl ? document.getElementById('cHasCutoff').checked : true);
     const cutWrap = document.getElementById('cCutoffWrap');
     const cutEl = document.getElementById('cCutoff');
     const cutReq = document.getElementById('cCutoffReq');
-    cutWrap.style.opacity = hasCut ? '1' : '0.45';
-    cutEl.disabled = !hasCut;
-    cutReq.style.display = hasCut ? 'inline' : 'none';
-    if (!hasCut) cutEl.value = '';
+    if (cutWrap) cutWrap.style.opacity = hasCut ? '1' : '0.45';
+    if (cutEl) { cutEl.disabled = !hasCut; if (!hasCut) cutEl.value = ''; }
+    if (cutReq) cutReq.style.display = hasCut ? 'inline' : 'none';
     renderVariantSuggestions();
     renderCardPreview();
   }
   function renderVariantSuggestions() {
     const wrap = document.getElementById('cVariantSuggestions');
     if (!wrap) return;
-    if (ui.cardModalKind === 'paylater') { wrap.innerHTML = ''; return; }
+    if (ui.cardModalKind === 'paylater' || ui.cardModalKind === 'cash') { wrap.innerHTML = ''; return; }
     const bankId = document.getElementById('cBank').value || 'kbank';
     const list = CARD_VARIANT_SUGGESTIONS[bankId] || [];
     wrap.innerHTML = list.map(v => `<button type="button" class="chip" data-variant-pick="${esc(v)}" style="padding:4px 9px; font-size:11px;">${esc(v)}</button>`).join('');
@@ -5097,6 +5210,22 @@
     const typeVal = document.getElementById('cType').value.trim();
     const cutVal = document.getElementById('cCutoff').value;
     const dueVal = document.getElementById('cDue').value;
+    if (ui.cardModalKind === 'cash') {
+      const ownerSelId = document.getElementById('cCardOwner')?.value || 'me';
+      const ownerObj = ownerSelId !== 'me' ? getPerson(ownerSelId) : null;
+      document.getElementById('cardLivePreview').innerHTML = `
+        <div class="cc-full" style="background:${CASH_VISUAL.grad}; margin:0; padding:14px;">
+          <div class="cc-full-top">
+            <div>
+              <div class="cc-bank">💵 ${esc(typeVal || 'เงินสด / โอน')}</div>
+              <div class="cc-type">${ownerObj ? `ของ ${esc(ownerObj.name)} (ต้องจ่ายคืน)` : 'บัญชีเงินสด / โอนส่วนตัว'}</div>
+            </div>
+            <div class="cc-net">Cash</div>
+          </div>
+          <div style="font-size:12px; opacity:0.9; margin-top:10px;">รองรับการหารหลายคน (แชร์กัน) • ไม่ตัดวงเงินบัตรเครดิต</div>
+        </div>`;
+      return;
+    }
     if (pl) {
       const p = getPayLater(document.getElementById('cProvider').value || 'spaylater');
       document.getElementById('cardLivePreview').innerHTML = `
@@ -5148,7 +5277,7 @@
     if (cardId) {
       const c = state.cards.find(x => x.id === cardId);
       if (!c) return;
-      ui.cardModalKind = isPayLater(c) ? 'paylater' : 'credit';
+      ui.cardModalKind = isCash(c) ? 'cash' : (isPayLater(c) ? 'paylater' : 'credit');
       document.getElementById('cardModalTitle').textContent = isPayLater(c) ? 'แก้ไขวงเงิน PayLater' : 'แก้ไขบัตรเครดิต';
       cBank.value = c.bankId || 'kbank';
       cProv.value = c.providerId || 'spaylater';
@@ -5162,12 +5291,13 @@
       document.getElementById('cExpiry').value = c.expiry || '';
       document.getElementById('cNetwork').value = c.network || 'VISA';
       document.getElementById('cNote').value = c.note || '';
-      cardFormDrafts = { credit: makeEmptyCardDraft('credit'), paylater: makeEmptyCardDraft('paylater') };
+      populateCardOwnerSelect(c.cardOwnerId || 'me');
+      cardFormDrafts = { credit: makeEmptyCardDraft('credit'), paylater: makeEmptyCardDraft('paylater'), cash: makeEmptyCardDraft('cash') };
       saveCurrentCardDraft();
     } else {
       ui.cardModalKind = 'credit';
       document.getElementById('cardModalTitle').textContent = 'เพิ่มบัตร / วงเงิน PayLater';
-      cardFormDrafts = { credit: makeEmptyCardDraft('credit'), paylater: makeEmptyCardDraft('paylater') };
+      cardFormDrafts = { credit: makeEmptyCardDraft('credit'), paylater: makeEmptyCardDraft('paylater'), cash: makeEmptyCardDraft('cash') };
       document.getElementById('cardForm').reset();
       loadCardDraft('credit');
     }
@@ -5828,7 +5958,7 @@
     renderCardPreview();
   });
   document.getElementById('cHasCutoff').addEventListener('change', syncCardModalMode);
-  ['cBank','cProvider','cType','cShortLabel','cLast4','cLimit','cCutoff','cDue','cExpiry','cNetwork'].forEach(id => {
+  ['cBank','cProvider','cCardOwner','cType','cShortLabel','cLast4','cLimit','cCutoff','cDue','cExpiry','cNetwork'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderCardPreview);
     document.getElementById(id).addEventListener('change', renderCardPreview);
   });
@@ -5836,42 +5966,45 @@
     e.preventDefault();
     const form = e.target; clearErrors(form);
     const pl = ui.cardModalKind === 'paylater';
+    const cs = ui.cardModalKind === 'cash';
     const typeEl = document.getElementById('cType');
-    if (!typeEl.value.trim()) return markError(typeEl, pl ? 'กรุณากรอกชื่อวงเงิน/แอพ' : 'กรุณากรอกชื่อรุ่นบัตร');
+    if (!typeEl.value.trim()) return markError(typeEl, cs ? 'กรุณากรอกชื่อช่องทางเงินสด/บัญชี' : (pl ? 'กรุณากรอกชื่อวงเงิน/แอพ' : 'กรุณากรอกชื่อรุ่นบัตร'));
     const l4El = document.getElementById('cLast4');
-    if (!pl && !/^\d{4}$/.test(l4El.value.trim())) return markError(l4El, 'กรุณากรอกเลขท้ายบัตรเป็นตัวเลข 4 หลัก');
+    if (!pl && !cs && !/^\d{4}$/.test(l4El.value.trim())) return markError(l4El, 'กรุณากรอกเลขท้ายบัตรเป็นตัวเลข 4 หลัก');
     const limEl = document.getElementById('cLimit');
-    if (!limEl.value || parseNum(limEl.value) <= 0) return markError(limEl, 'กรุณากรอกวงเงิน');
-    const hasCutoff = pl ? document.getElementById('cHasCutoff').checked : true;
+    if (!cs && (!limEl.value || parseNum(limEl.value) <= 0)) return markError(limEl, 'กรุณากรอกวงเงิน');
+    const hasCutoff = cs ? false : (pl ? document.getElementById('cHasCutoff').checked : true);
     const cutEl = document.getElementById('cCutoff');
     if (hasCutoff && (!cutEl.value || Number(cutEl.value) < 1 || Number(cutEl.value) > 31)) {
       return markError(cutEl, 'กรุณากรอกวันสรุปยอด (1–31)');
     }
     const dueEl = document.getElementById('cDue');
-    if (!dueEl.value || Number(dueEl.value) < 1 || Number(dueEl.value) > 31) return markError(dueEl, 'กรุณากรอกวันครบกำหนดจ่าย (1–31)');
+    if (!cs && (!dueEl.value || Number(dueEl.value) < 1 || Number(dueEl.value) > 31)) return markError(dueEl, 'กรุณากรอกวันครบกำหนดจ่าย (1–31)');
     const expEl = document.getElementById('cExpiry');
     let normalizedExp = expEl.value.trim();
-    if (!pl) {
+    if (!pl && !cs) {
       const expRes = parseAndFormatExpiry(normalizedExp);
       if (!expRes.valid) return markError(expEl, expRes.error);
       normalizedExp = expRes.formatted;
       expEl.value = normalizedExp;
     }
+    const ownerSelVal = document.getElementById('cCardOwner')?.value || 'me';
 
     const cardData = {
       id: ui.editingCardId || uid('card'),
-      kind: pl ? 'paylater' : 'credit',
-      bankId: pl ? document.getElementById('cProvider').value : document.getElementById('cBank').value,
+      kind: cs ? 'cash' : (pl ? 'paylater' : 'credit'),
+      bankId: cs ? 'cash' : (pl ? document.getElementById('cProvider').value : document.getElementById('cBank').value),
       providerId: pl ? document.getElementById('cProvider').value : null,
+      cardOwnerId: ownerSelVal === 'me' ? null : ownerSelVal,
       type: typeEl.value.trim(),
       shortLabel: document.getElementById('cShortLabel').value.trim(),
-      last4: pl ? '' : l4El.value.trim(),
-      limit: parseNum(limEl.value),
+      last4: (pl || cs) ? '' : l4El.value.trim(),
+      limit: parseNum(limEl.value || 0),
       hasCutoff,
       cutoffDay: hasCutoff ? Number(cutEl.value) : null,
-      dueDay: Number(dueEl.value),
-      expiry: pl ? '' : normalizedExp,
-      network: pl ? 'PayLater' : document.getElementById('cNetwork').value,
+      dueDay: cs ? null : Number(dueEl.value),
+      expiry: (pl || cs) ? '' : normalizedExp,
+      network: cs ? 'Cash' : (pl ? 'PayLater' : document.getElementById('cNetwork').value),
       note: document.getElementById('cNote').value.trim()
     };
     if (ui.editingCardId) {
