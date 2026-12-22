@@ -2280,7 +2280,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === v1.11: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  /* === v1.14: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
   #syncLockBanner {
     margin: 0 0 12px !important;
     padding: 10px 12px !important;
@@ -2318,7 +2318,7 @@
     background: #B91C1C !important;
   }
 
-  /* === v1.11: Delivery Record 100% Cloud Account Row & Avatar === */
+  /* === v1.14: Delivery Record 100% Cloud Account Row & Avatar === */
   .cloud-account-row {
     display: flex !important;
     align-items: center !important;
@@ -2486,7 +2486,7 @@
       </div>
     </div>
     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-      <button type="button" class="icon-btn" id="syncTopBtn" title="ซิงค์ Google Sheet" aria-label="ซิงค์ Google Sheet">
+      <button type="button" class="icon-btn" id="syncTopBtn" title="โหลดเวอร์ชันล่าสุด" aria-label="โหลดเวอร์ชันล่าสุด">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.3 6.3L3 16"/><path d="M3 12A9 9 0 0 1 18.3 5.7L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg>
       </button>
       <button type="button" class="icon-btn" id="themeToggleBtn" title="สลับโหมดมืด/สว่าง" aria-label="สลับโหมดมืด/สว่าง"></button>
@@ -3062,15 +3062,12 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.11</span>
+        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.14</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
-        หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
+        หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
       </p>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <button type="button" class="btn btn-secondary btn-sm" id="btnForceReloadApp">🔄 โหลดเวอร์ชันล่าสุด</button>
-        <button type="button" class="btn btn-soft-danger btn-sm" id="btnExitClearCache">🚪 ออก &amp; ล้างแคช</button>
-      </div>
+      <button type="button" class="btn btn-secondary btn-block btn-sm" id="btnForceReloadApp">🔄 โหลดเวอร์ชันล่าสุด</button>
     </div>
 
   </section>
@@ -3471,9 +3468,22 @@
     };
   }
 
-  function loadState() {
+  function getAccountStorageKey(email) {
+    const clean = (email || '').trim().toLowerCase();
+    return clean ? `card_record_acc_${clean}` : STORAGE_KEY;
+  }
+
+  function getActiveStorageKey() {
+    if (typeof cloud !== 'undefined' && cloud && cloud.enabled && cloud.email) {
+      return getAccountStorageKey(cloud.email);
+    }
+    return STORAGE_KEY;
+  }
+
+  function loadState(keyOverride) {
+    const key = keyOverride || getActiveStorageKey();
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(key);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const def = defaultState();
@@ -3507,7 +3517,7 @@
   }
 
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem(getActiveStorageKey(), JSON.stringify(state)); } catch (e) {}
     scheduleCloudSync();
   }
 
@@ -3518,8 +3528,8 @@
     try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud)); } catch (e) {}
   }
 
-  let state = loadState();
-  let cloud = loadCloud(); // { enabled, email, accessToken, expiresAt, lastSync }
+  let cloud = loadCloud();
+  let state = loadState(); // { enabled, email, accessToken, expiresAt, lastSync }
   let tokenClient = null;
   let gisLoaded = false;
 
@@ -3847,6 +3857,7 @@
         scope: GOOGLE_SCOPES,
         callback: async (resp) => {
           if (resp.error) { showToast('เข้าสู่ระบบ Google ไม่สำเร็จ'); return; }
+          const prevEmail = cloud.email || '';
           cloud.enabled = true;
           cloud.accessToken = resp.access_token;
           cloud.expiresAt = Date.now() + ((resp.expires_in || 3500) * 1000);
@@ -3861,7 +3872,7 @@
           saveCloud();
           updateSyncUI();
           showToast('เชื่อมต่อ Google สำเร็จ ✅');
-          await handlePostLoginSync();
+          await handlePostLoginSync(prevEmail);
         }
       });
       tokenClient.requestAccessToken({ prompt: cloud.email ? '' : 'select_account' });
@@ -3870,71 +3881,160 @@
     }
   }
 
-  async function handlePostLoginSync() {
+  function mergeById(primaryArr, secondaryArr) {
+    const map = new Map();
+    (Array.isArray(secondaryArr) ? secondaryArr : []).forEach(it => { if (it && it.id) map.set(it.id, it); });
+    (Array.isArray(primaryArr) ? primaryArr : []).forEach(it => { if (it && it.id) map.set(it.id, it); });
+    return Array.from(map.values());
+  }
+
+  function mergeCloudPayloadSafe(remote, includeLocalExtras = false) {
+    const def = defaultState();
+    const r = remote && typeof remote === 'object' ? remote : {};
+    if (!includeLocalExtras) {
+      return {
+        ...def,
+        ...r,
+        settings: { ...def.settings, ...(r.settings || {}) },
+        cards: Array.isArray(r.cards) ? r.cards : [],
+        transactions: Array.isArray(r.transactions) ? r.transactions : [],
+        people: Array.isArray(r.people) && r.people.length ? r.people : def.people,
+        categories: Array.isArray(r.categories) && r.categories.length ? r.categories : def.categories,
+        deletedTransactions: Array.isArray(r.deletedTransactions) ? r.deletedTransactions : [],
+        deletedCards: Array.isArray(r.deletedCards) ? r.deletedCards : [],
+        settingsHistory: Array.isArray(r.settingsHistory) ? r.settingsHistory : [],
+        auditLog: Array.isArray(r.auditLog) ? r.auditLog : []
+      };
+    }
+    return {
+      ...def,
+      ...r,
+      settings: { ...def.settings, ...(state.settings || {}), ...(r.settings || {}) },
+      cards: mergeById(r.cards, state.cards),
+      transactions: mergeById(r.transactions, state.transactions).sort((a, b) => (b.date || '').localeCompare(a.date || '')),
+      people: mergeById(r.people, state.people),
+      categories: mergeById(r.categories, state.categories),
+      deletedTransactions: mergeById(r.deletedTransactions, state.deletedTransactions),
+      deletedCards: mergeById(r.deletedCards, state.deletedCards),
+      settingsHistory: Array.isArray(r.settingsHistory) ? r.settingsHistory : (state.settingsHistory || []),
+      auditLog: Array.isArray(r.auditLog) ? r.auditLog : (state.auditLog || [])
+    };
+  }
+
+  async function handlePostLoginSync(prevEmail = '') {
     try {
-      const sheetId = state.settings.googleSheetId || cloud.spreadsheetId || await findExistingDbSheet();
+      // Read isolated offline bucket without deleting or mixing it with Google account bucket
+      let offlineParsed = null;
+      try {
+        const rawOffline = localStorage.getItem(STORAGE_KEY);
+        if (rawOffline) offlineParsed = JSON.parse(rawOffline);
+      } catch (e) {}
+      const offlineTxs = (offlineParsed && Array.isArray(offlineParsed.transactions)) ? offlineParsed.transactions : [];
+      const offlineCards = (offlineParsed && Array.isArray(offlineParsed.cards)) ? offlineParsed.cards : [];
+      const hasOfflineBeforeLogin = !prevEmail && (offlineTxs.length > 0 || offlineCards.length > 0);
+
+      // Switch active memory to this Google account's own isolated bucket
+      const accKey = getAccountStorageKey(cloud.email);
+      state = loadState(accKey);
+
+      const sheetId = await findExistingDbSheet() || cloud.spreadsheetId || state.settings.googleSheetId || '';
       if (sheetId) {
         state.settings.googleSheetId = sheetId;
         cloud.spreadsheetId = sheetId;
         saveCloud();
         updateSyncUI();
-        const resp = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent('BackupJSON!A:A')}`, {
-          headers: { Authorization: 'Bearer ' + cloud.accessToken }
-        });
-        if (resp.ok) {
-          const data = await resp.json();
-          const raw = (data.values || []).map(r => r[0] || '').join('');
-          if (raw) {
-            try {
-              const parsed = JSON.parse(raw);
-              const sheetHasData = (Array.isArray(parsed.transactions) && parsed.transactions.length > 0) ||
-                                   (Array.isArray(parsed.cards) && parsed.cards.length > 0);
-              const localHasData = (state.transactions.length > 0) || (state.cards.length > 0);
-              if (sheetHasData && !localHasData) {
-                state = { ...defaultState(), ...parsed };
-                state.settings = { ...(state.settings || {}), googleSheetId: sheetId };
+
+        if (hasOfflineBeforeLogin) {
+          askConfirm(
+            'พบข้อมูลออฟไลน์ในเครื่อง',
+            `คุณมีข้อมูลออฟไลน์ ${offlineCards.length} บัตร • ${offlineTxs.length} รายการ — ต้องการนำขึ้นต่อท้ายใน Google Sheet ของ ${cloud.email} หรือแยกเก็บออฟไลน์เหมือนเดิม?`,
+            async () => {
+              // Merge: pull remote first, then append offline items whose id isn't already in remote
+              await pullFromGoogleSheet(true);
+              const existingCardIds = new Set(state.cards.map(x => x.id));
+              const existingTxIds = new Set(state.transactions.map(x => x.id));
+              let addedCards = 0, addedTxs = 0;
+              offlineCards.forEach(c => { if (c && c.id && !existingCardIds.has(c.id)) { state.cards.push(c); addedCards++; } });
+              offlineTxs.forEach(t => { if (t && t.id && !existingTxIds.has(t.id)) { state.transactions.push(t); addedTxs++; } });
+              if (offlineParsed && Array.isArray(offlineParsed.people)) {
+                state.people = mergeById(state.people, offlineParsed.people);
+              }
+              if (offlineParsed && Array.isArray(offlineParsed.categories)) {
+                state.categories = mergeById(state.categories, offlineParsed.categories);
+              }
+              state.transactions.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+              suppressCloudSync = true;
+              saveState();
+              suppressCloudSync = false;
+              applyTheme();
+              renderAll();
+              await syncToGoogleSheet(true);
+              showToast(`นำข้อมูลในเครื่องต่อท้าย Sheet แล้ว (+${addedCards} บัตร, +${addedTxs} รายการ)`);
+            },
+            'นำขึ้นต่อท้ายใน Sheet',
+            'btn-primary',
+            async () => {
+              // Keep offline bucket isolated & untouched; pull clean from Sheet into account bucket
+              const pulled = await pullFromGoogleSheet(true);
+              if (!pulled) {
                 suppressCloudSync = true;
                 saveState();
                 suppressCloudSync = false;
-                applyTheme();
-                renderAll();
-                cloud.lastSync = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
-                saveCloud();
-                updateSyncUI();
-                showToast('ดึงข้อมูลจาก Google Sheet สำเร็จ ✅');
-                return;
               }
-              if (sheetHasData && localHasData) {
-                askConfirm(
-                  'พบข้อมูลใน Google Sheet',
-                  `ใน Sheet มี ${(parsed.cards || []).length} บัตร • ${(parsed.transactions || []).length} รายการ — ต้องการดึงข้อมูลจาก Sheet มาแทนที่ข้อมูลในเครื่องหรือไม่?`,
-                  () => {
-                    state = { ...defaultState(), ...parsed };
-                    state.settings = { ...(state.settings || {}), googleSheetId: sheetId };
-                    suppressCloudSync = true;
-                    saveState();
-                    suppressCloudSync = false;
-                    applyTheme();
-                    renderAll();
-                    cloud.lastSync = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
-                    saveCloud();
-                    updateSyncUI();
-                    showToast('ดึงข้อมูลจาก Google Sheet สำเร็จ ✅');
-                  },
-                  'ดึงจาก Sheet',
-                  'btn-primary',
-                  () => {
-                    syncToGoogleSheet();
-                  },
-                  'ใช้ข้อมูลในเครื่อง'
-                );
-                return;
-              }
-            } catch (parseErr) {}
+              applyTheme();
+              renderAll();
+              showToast(`ดึงข้อมูลจาก ${cloud.email} เรียบร้อยแล้ว`);
+            },
+            'แยกเก็บออฟไลน์เหมือนเดิม'
+          );
+          return;
+        }
+
+        const pulled = await pullFromGoogleSheet(true);
+        if (!pulled) {
+          applyTheme();
+          renderAll();
+          if (state.transactions.length > 0 || state.cards.length > 0) {
+            await syncToGoogleSheet(true);
           }
         }
+        return;
       }
-      await syncToGoogleSheet();
+
+      // No existing Sheet found for this account yet
+      if (hasOfflineBeforeLogin) {
+        askConfirm(
+          'พบข้อมูลออฟไลน์ในเครื่อง',
+          `บัญชี ${cloud.email} ยังไม่เคยมีไฟล์ Credit Card Record DB — ต้องการนำข้อมูลออฟไลน์ (${offlineCards.length} บัตร • ${offlineTxs.length} รายการ) ขึ้นสร้างใน Google Sheet หรือแยกเก็บออฟไลน์เหมือนเดิม?`,
+          async () => {
+            state = mergeCloudPayloadSafe(offlineParsed, true);
+            suppressCloudSync = true;
+            saveState();
+            suppressCloudSync = false;
+            applyTheme();
+            renderAll();
+            await syncToGoogleSheet(true);
+            showToast('นำข้อมูลออฟไลน์ขึ้น Google Sheet สำเร็จ ✅');
+          },
+          'นำขึ้นต่อท้ายใน Sheet',
+          'btn-primary',
+          async () => {
+            suppressCloudSync = true;
+            saveState();
+            suppressCloudSync = false;
+            applyTheme();
+            renderAll();
+            await syncToGoogleSheet(true);
+            showToast(`สร้างไฟล์ Sheet ใหม่สำหรับ ${cloud.email} แล้ว`);
+          },
+          'แยกเก็บออฟไลน์เหมือนเดิม'
+        );
+        return;
+      }
+
+      applyTheme();
+      renderAll();
+      await syncToGoogleSheet(true);
     } catch (e) {
       updateSyncUI();
     }
@@ -4069,7 +4169,7 @@
       if (!raw || raw === '{}') return false;
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed.cards) && Array.isArray(parsed.transactions)) {
-        state = { ...defaultState(), ...parsed };
+        state = mergeCloudPayloadSafe(parsed, false);
         state.settings = { ...(state.settings || {}), googleSheetId: sheetId };
         cloud.spreadsheetId = sheetId;
         suppressCloudSync = true;
@@ -5862,22 +5962,41 @@
   document.getElementById('btnGoHistory').addEventListener('click', () => { switchTab('history'); });
   document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
-  document.getElementById('syncTopBtn').addEventListener('click', () => {
-    if (!cloud.enabled) { switchTab('settings'); showToast('ตั้งค่าและเชื่อมต่อ Google ได้ที่นี่'); }
-    else syncToGoogleSheet();
-  });
+  function forceReloadLatestApp() {
+    if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
+      showToast('ปุ่มนี้ใช้สำหรับเวอร์ชันที่เปิดผ่านเว็บ (เช่น GitHub Pages)');
+      return;
+    }
+    showToast('กำลังโหลดเวอร์ชันล่าสุด...');
+    const base = window.location.origin + window.location.pathname;
+    setTimeout(() => {
+      window.location.replace(`${base}?v=${Date.now()}`);
+    }, 250);
+  }
+  document.getElementById('syncTopBtn').addEventListener('click', forceReloadLatestApp);
   document.getElementById('btnReloginSync').addEventListener('click', connectGoogle);
   document.getElementById('btnGoogleConnect').addEventListener('click', connectGoogle);
   document.getElementById('btnGoogleSyncNow').addEventListener('click', () => syncToGoogleSheet(false));
   document.getElementById('btnGooglePull').addEventListener('click', () => pullFromGoogleSheet(false));
 
   document.getElementById('btnGoogleDisconnect').addEventListener('click', () => {
-    askConfirm('ตัดการเชื่อมต่อ Google?', 'ข้อมูลทั้งหมดจะยังอยู่ในเครื่องตามปกติ', () => {
-      cloud = {};
-      saveCloud();
-      updateSyncUI();
-      showToast('ตัดการเชื่อมต่อแล้ว');
-    });
+    const emailLabel = cloud.email || 'บัญชี Google';
+    askConfirm(
+      'ออกจากระบบ Google?',
+      `ข้อมูลของ ${emailLabel} ยังอยู่ปลอดภัยครบใน Google Sheet และแคชเฉพาะบัญชีนี้ ส่วนข้อมูลที่คุณเคยบันทึกไว้ตอนออฟไลน์จะไม่หาย`,
+      () => {
+        clearTimeout(cloudSyncTimer);
+        cloud = {};
+        saveCloud();
+        state = loadState(STORAGE_KEY);
+        applyTheme();
+        updateSyncUI();
+        renderAll();
+        showToast('ออกจากระบบและสลับกลับโหมดออฟไลน์แล้ว');
+      },
+      'ออกจากระบบ',
+      'btn-danger'
+    );
   });
 
   document.getElementById('themeToggleBtn').addEventListener('click', () => {
@@ -6949,39 +7068,7 @@
     renderAll();
   });
 
-  document.getElementById('btnForceReloadApp')?.addEventListener('click', () => {
-    if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
-      showToast('ปุ่มนี้ใช้สำหรับเวอร์ชันที่เปิดผ่านเว็บ (เช่น GitHub Pages)');
-      return;
-    }
-    showToast('กำลังโหลดเวอร์ชันล่าสุด...');
-    const base = window.location.origin + window.location.pathname;
-    setTimeout(() => {
-      window.location.replace(`${base}?v=${Date.now()}`);
-    }, 250);
-  });
-
-  document.getElementById('btnExitClearCache')?.addEventListener('click', () => {
-    askConfirm(
-      'ออกจากแอป & ล้างแคช?',
-      'ระบบจะล้างแคชไฟล์และเซสชันชั่วคราว (ข้อมูลรายจ่ายบัตรเครดิตที่บันทึกไว้ในเครื่องและ Google Sheet จะไม่หาย)',
-      async () => {
-        try {
-          if ('caches' in window) {
-            const keys = await caches.keys();
-            await Promise.all(keys.map(k => caches.delete(k)));
-          }
-          if ('serviceWorker' in navigator) {
-            const regs = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(regs.map(r => r.unregister()));
-          }
-          sessionStorage.clear();
-        } catch (e) {}
-        showToast('ล้างแคชเรียบร้อยแล้ว');
-        showWelcomeGate();
-      }
-    );
-  });
+  document.getElementById('btnForceReloadApp')?.addEventListener('click', forceReloadLatestApp);
 
   // === v1.2 Helpers: Smart Expiry (MM/YY+), Auto .00 Decimal Blur, Custom Color Pickers, Mode Switch ===
   function parseAndFormatExpiry(raw) {
