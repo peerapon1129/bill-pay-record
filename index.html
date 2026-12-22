@@ -2265,6 +2265,43 @@
     padding-top: 12px;
     border-top: 1px solid var(--border);
   }
+
+  /* === v1.6: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  #syncLockBanner {
+    margin: 0 0 12px !important;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    background: #FEF2F2 !important;
+    border: 1.5px solid #EF4444 !important;
+    color: #B91C1C !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 14px -4px rgba(239, 68, 68, 0.25) !important;
+  }
+  [data-theme="dark"] #syncLockBanner {
+    background: rgba(127, 29, 29, 0.28) !important;
+    border-color: #EF4444 !important;
+    color: #FCA5A5 !important;
+  }
+  .sync-lock-btn {
+    background: #DC2626 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 7px 14px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+    transition: transform 0.12s, background 0.15s;
+  }
+  .sync-lock-btn:active {
+    transform: scale(0.95);
+    background: #B91C1C !important;
+  }
 </style>
 </head>
 <body>
@@ -2404,9 +2441,9 @@
 </header>
 
 <main class="app-shell">
-  <div class="sync-lock-banner" id="syncLockBanner" style="margin:0 0 12px;">
-    <span>🔒 รอเชื่อมต่อ Google ใหม่ • ดูได้อย่างเดียวจนกว่าจะซิงค์</span>
-    <button type="button" class="btn btn-danger btn-xs" id="btnReloginSync" style="white-space:nowrap;">ซิงค์เลย</button>
+  <div class="sync-lock-banner" id="syncLockBanner">
+    <span>🔒 หลุดซิงค์ Google • ดูได้อย่างเดียวจนกว่าจะซิงค์</span>
+    <button type="button" id="btnReloginSync" class="sync-lock-btn">ซิงค์เลย</button>
   </div>
 
   <!-- ============ VIEW 1: HOME ============ -->
@@ -2969,7 +3006,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.5</span>
+        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.6</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
