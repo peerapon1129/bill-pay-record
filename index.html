@@ -2280,7 +2280,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === v1.16: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  /* === v1.17: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
   #syncLockBanner {
     margin: 0 0 12px !important;
     padding: 10px 12px !important;
@@ -2318,7 +2318,7 @@
     background: #B91C1C !important;
   }
 
-  /* === v1.16: Delivery Record 100% Cloud Account Row & Avatar === */
+  /* === v1.17: Delivery Record 100% Cloud Account Row & Avatar === */
   .cloud-account-row {
     display: flex !important;
     align-items: center !important;
@@ -2360,7 +2360,7 @@
     text-overflow: ellipsis;
   }
 
-  /* === v1.16: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
+  /* === v1.17: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
   #themePaletteBtn {
     position: relative !important;
   }
@@ -2427,6 +2427,148 @@
   }
   .topbar .icon-btn.anim-palette svg {
     animation: topPaletteBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  /* === v1.17: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
+  .nav-glass-thumb {
+    transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), background 0.22s ease !important;
+  }
+  @keyframes navIconPop {
+    0%   { transform: scale(1) translateY(0); }
+    40%  { transform: scale(0.84) translateY(2px); }
+    72%  { transform: scale(1.16) translateY(-2px); }
+    100% { transform: scale(1) translateY(0); }
+  }
+  .nav-btn.active svg {
+    animation: navIconPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes viewSlideInV17 {
+    from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.988); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  .view.active {
+    animation: viewSlideInV17 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  @keyframes cardRevealV17 {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  .view.active .card,
+  .view.active .hero {
+    animation: cardRevealV17 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .view.active > :nth-child(2) { animation-delay: 0.03s; }
+  .view.active > :nth-child(3) { animation-delay: 0.06s; }
+  .view.active > :nth-child(4) { animation-delay: 0.09s; }
+  .btn:active, .chip:active, .kpi-box.clickable:active, .cal-cell:active {
+    transform: scale(0.96);
+    transition: transform 0.1s ease;
+  }
+
+  /* Upcoming Due Prep items */
+  .due-prep-item {
+    padding: 10px 11px;
+    border-radius: 13px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .due-prep-item:last-child { margin-bottom: 0; }
+  .due-prep-item.urgent { border-color: #EF4444; background: rgba(239, 68, 68, 0.06); }
+  .due-prep-item.soon   { border-color: #F59E0B; background: rgba(245, 158, 11, 0.06); }
+  .due-prep-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .due-prep-amt  { font-size: 15px; font-weight: 800; color: var(--text); }
+  .due-prep-sub  { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .due-prep-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+  /* Net Debt rows */
+  .net-debt-row {
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .net-debt-row:last-child { margin-bottom: 0; }
+  .net-debt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .net-debt-actions { display: flex; gap: 6px; margin-top: 7px; }
+
+  /* MoM Comparison */
+  .mom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .mom-box {
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .mom-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+  .mom-val { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+  /* Category Budget Progress */
+  .cat-bud-row { margin-bottom: 10px; }
+  .cat-bud-row:last-child { margin-bottom: 0; }
+  .cat-bud-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 6px; }
+  .cat-bud-track { height: 7px; border-radius: 99px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+  .cat-bud-fill { height: 100%; border-radius: 99px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* Monthly Expense Calendar */
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-cell {
+    min-height: 48px;
+    padding: 4px 2px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+  .cal-cell.selected { border: 1.5px solid var(--primary); box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.18); }
+  .cal-cell.today .cal-day-num {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 99px;
+    padding: 0 5px;
+  }
+  .cal-day-num { font-size: 10.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
+  .cal-amt { font-size: 8.5px; font-weight: 700; color: var(--text); opacity: 0.9; line-height: 1.1; }
+  .cal-dots { display: flex; gap: 3px; margin-top: auto; }
+  .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .cal-dot.cutoff { background: #3B82F6; }
+  .cal-dot.due    { background: #EF4444; }
+  .cal-day-detail {
+    margin-top: 9px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text);
   }
 </style>
 </head>
@@ -2624,9 +2766,17 @@
       </div>
     </div>
 
+    <div class="card" id="homeDuePrepCard" style="display:none; margin-bottom:12px;">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2 class="card-title">⏰ ต้องเตรียมจ่ายตามวันครบกำหนด</h2>
+        <span class="tx-tag warn" id="homeDuePrepBadge" style="font-weight:800;">0 บัตร</span>
+      </div>
+      <div id="homeDuePrepBody"></div>
+    </div>
+
     <div class="card" id="homeDebtBalanceCard" style="display:none; margin-bottom:12px;">
       <div class="card-head" style="margin-bottom:8px;">
-        <h2 class="card-title">⚖️ สรุปลูกหนี้ / เจ้าหนี้ (ค้างจ่าย)</h2>
+        <h2 class="card-title">⚖️ สรุปยอดสุทธิ (หักลบกันแล้ว)</h2>
       </div>
       <div id="homeDebtBalanceBody"></div>
     </div>
@@ -2880,6 +3030,43 @@
       </div>
       <div id="summaryTxList" class="tx-scroll-box"></div>
     </div>
+    <div class="card" id="summaryCompareCard" style="display:none; margin-bottom:12px;">
+      <div class="card-head" style="margin-bottom:4px;">
+        <h2 class="card-title">📈 เทียบเดือนนี้ vs เดือนก่อน</h2>
+        <span class="tx-tag" id="summaryMomBadge">-</span>
+      </div>
+      <div class="mom-grid">
+        <div class="mom-box">
+          <div class="mom-lbl" id="summaryMomCurLbl">เดือนนี้</div>
+          <div class="mom-val" id="summaryMomCurVal">฿0.00</div>
+        </div>
+        <div class="mom-box">
+          <div class="mom-lbl" id="summaryMomPrevLbl">เดือนก่อน</div>
+          <div class="mom-val" id="summaryMomPrevVal">฿0.00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="summaryCatBudgetCard" style="display:none; margin-bottom:12px;">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2 class="card-title">🎯 เป้างบประมาณรายหมวดหมู่</h2>
+      </div>
+      <div id="summaryCatBudgetBody"></div>
+    </div>
+
+    <div class="card" id="summaryCalendarCard" style="display:none; margin-bottom:12px;">
+      <div class="card-head" style="margin-bottom:6px;">
+        <h2 class="card-title">📅 ปฏิทินรายจ่ายรายเดือน</h2>
+        <div style="display:flex; gap:8px; font-size:10px; color:var(--text-muted); font-weight:700;">
+          <span><span class="cal-dot cutoff" style="display:inline-block; vertical-align:middle; margin-right:2px;"></span>ตัดรอบ</span>
+          <span><span class="cal-dot due" style="display:inline-block; vertical-align:middle; margin-right:2px;"></span>จ่าย</span>
+        </div>
+      </div>
+      <div class="cal-weekdays"><div>อา.</div><div>จ.</div><div>อ.</div><div>พ.</div><div>พฤ.</div><div>ศ.</div><div>ส.</div></div>
+      <div class="cal-grid" id="summaryCalGrid"></div>
+      <div class="cal-day-detail" id="summaryCalDetail" style="display:none;"></div>
+    </div>
+
   </section>
 
   <!-- ============ VIEW 4: CARDS ============ -->
@@ -3132,7 +3319,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.16</span>
+        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.17</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -3238,6 +3425,10 @@
         </div>
         <div class="emoji-cat-tabs" id="catEmojiTabs"></div>
         <div class="emoji-scroll-box"><div class="emoji-grid" id="catEmojiGrid"></div></div>
+      </div>
+      <div class="field">
+        <label for="catMonthlyBudget"><span>งบประมาณหมวดนี้ / เดือน (บาท)</span><span style="font-size:11px; color:var(--text-soft);">ใส่ 0 หรือเว้นว่างหากไม่จำกัด</span></label>
+        <input type="text" inputmode="decimal" class="input" id="catMonthlyBudget" placeholder="เช่น 6,000.00" autocomplete="off">
       </div>
       <div class="field">
         <label>สีป้ายหมวดหมู่</label>
@@ -4170,6 +4361,7 @@
     cloudSyncInFlight = true;
     const dot = document.getElementById('topbarSyncDot');
     if (dot) dot.className = 'status-dot syncing';
+    const _st = document.getElementById('topbarSyncText'); if (_st) _st.textContent = 'กำลังซิงค์ Sheet...';
     if (!silent) showToast('กำลังบันทึกขึ้น Google Sheet...');
     try {
       const sheetId = await ensureSheetExists();
@@ -4758,30 +4950,44 @@
           }
         });
       });
-      const owedRows = Object.entries(owedToMe).filter(([,v]) => v > 0.009);
-      const iOweRows = Object.entries(iOwe).filter(([,v]) => v > 0.009);
-      if (!owedRows.length && !iOweRows.length) {
+      const allPids = Array.from(new Set([...Object.keys(owedToMe), ...Object.keys(iOwe)]));
+      const netRows = allPids
+        .map(pid => ({ pid, net: (owedToMe[pid] || 0) - (iOwe[pid] || 0), o: owedToMe[pid] || 0, i: iOwe[pid] || 0 }))
+        .filter(r => Math.abs(r.net) > 0.009 || r.o > 0.009 || r.i > 0.009);
+      if (!netRows.length) {
         debtCard.style.display = 'none';
       } else {
         debtCard.style.display = 'block';
-        let html = '';
-        if (owedRows.length) {
-          html += `<div style="font-size:11.5px; font-weight:800; color:#047857; margin-bottom:4px;">รอรับคืน (ลูกหนี้)</div>` +
-            owedRows.map(([pid, amt]) => {
-              const p = getPerson(pid);
-              return `<div style="display:flex; justify-content:space-between; font-size:13px; padding:5px 8px; border-radius:9px; background:rgba(16,185,129,0.10); margin-bottom:4px;"><span>${p ? `${p.emoji} ${esc(p.name)}` : esc(pid)}</span><strong style="color:#047857;">+${fmtMoneyExact(amt)}</strong></div>`;
-            }).join('');
-        }
-        if (iOweRows.length) {
-          html += `<div style="font-size:11.5px; font-weight:800; color:#B91C1C; margin:${owedRows.length ? '8px' : '0'} 0 4px;">ต้องจ่ายคืน (เจ้าหนี้)</div>` +
-            iOweRows.map(([pid, amt]) => {
-              const p = getPerson(pid);
-              return `<div style="display:flex; justify-content:space-between; font-size:13px; padding:5px 8px; border-radius:9px; background:rgba(239,68,68,0.10); margin-bottom:4px;"><span>${p ? `${p.emoji} ${esc(p.name)}` : esc(pid)}</span><strong style="color:#B91C1C;">-${fmtMoneyExact(amt)}</strong></div>`;
-            }).join('');
-        }
-        debtBody.innerHTML = html;
+        debtBody.innerHTML = netRows.map(r => {
+          const p = getPerson(r.pid);
+          const pLabel = p ? `${p.emoji} ${esc(p.name)}` : esc(r.pid);
+          const isOwedToMe = r.net > 0.009;
+          const isIOwe = r.net < -0.009;
+          const statusHtml = isOwedToMe
+            ? `<strong style="color:#047857; font-size:13px;">${p ? esc(p.name) : esc(r.pid)} ยังค้างเรา ${fmtMoneyExact(r.net)}</strong>`
+            : (isIOwe
+              ? `<strong style="color:#B45309; font-size:13px;">เราต้องคืน ${p ? esc(p.name) : esc(r.pid)} ${fmtMoneyExact(Math.abs(r.net))}</strong>`
+              : `<strong style="color:var(--text-muted); font-size:12.5px;">หักลบแล้วเท่ากัน (฿0.00)</strong>`);
+          return `<div class="net-debt-row">
+            <div class="net-debt-head">
+              <span style="font-size:13.5px; font-weight:800;">${pLabel}</span>
+              ${statusHtml}
+            </div>
+            <div class="net-debt-actions">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-clear-debt="${esc(r.pid)}">✓ เคลียร์ยอดทั้งหมด</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-copy-line="${esc(r.pid)}">📋 คัดลอกส่ง LINE</button>
+            </div>
+          </div>`;
+        }).join('');
+        debtBody.querySelectorAll('[data-clear-debt]').forEach(btn => {
+          btn.addEventListener('click', () => clearPersonDebt(btn.dataset.clearDebt));
+        });
+        debtBody.querySelectorAll('[data-copy-line]').forEach(btn => {
+          btn.addEventListener('click', () => copyPersonLineSummary(btn.dataset.copyLine));
+        });
       }
     }
+    renderHomeDuePrepCard();
 
     document.getElementById('homeCardsStrip').innerHTML = state.cards.length ? state.cards.map(c => {
       const b = getCardVisual(c);
@@ -5274,6 +5480,332 @@
         }
       }
     });
+    renderSummaryExtras();
+  }
+
+
+  // === v1.17: Billing Cycle Precision Helper ===
+  function getTxBillingYM(tx, card) {
+    if (!tx || !tx.date || tx.channel === 'cash' || tx.cardId === 'cash' || !card || !card.cutoffDay) {
+      return (tx?.date || '').slice(0, 7);
+    }
+    const ym = tx.date.slice(0, 7);
+    const day = Number(tx.date.slice(8, 10));
+    const cut = Number(card.cutoffDay);
+    if (cut > 0 && day > cut) {
+      return shiftYM(ym, 1);
+    }
+    return ym;
+  }
+
+  function getCurrentBillYM() {
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function getCardCycleBreakdown(card) {
+    const curYM = getCurrentBillYM();
+    let dueNow = 0;
+    let nextBill = 0;
+    const dueNowTxIds = [];
+    state.transactions.forEach(tx => {
+      if (tx.channel === 'cash' || tx.cardId !== card.id) return;
+      const unpaidAmt = getTxShares(tx).filter(sp => !sp.reimbursed).reduce((s, sp) => s + parseNum(sp.amount), 0);
+      if (unpaidAmt <= 0.009) return;
+      const billYM = getTxBillingYM(tx, card);
+      if (billYM <= curYM) {
+        dueNow += unpaidAmt;
+        dueNowTxIds.push(tx.id);
+      } else {
+        nextBill += unpaidAmt;
+      }
+    });
+    return { dueNow, nextBill, dueNowTxIds };
+  }
+
+  function payOffCardBill(cardId) {
+    if (!guardWriteAction()) return;
+    const card = state.cards.find(c => c.id === cardId);
+    if (!card) return;
+    const { dueNow, dueNowTxIds } = getCardCycleBreakdown(card);
+    if (!dueNowTxIds.length || dueNow <= 0.009) {
+      showToast('ไม่มียอดค้างรอบนี้');
+      return;
+    }
+    const cardLabel = getCardBadgeText(card);
+    askConfirm(
+      `จ่ายปิดบิล ${cardLabel}?`,
+      `เปลี่ยนสถานะยอดรอบนี้ ${dueNowTxIds.length} รายการ (${fmtMoneyExact(dueNow)}) เป็น "จ่ายแล้ว" ทั้งหมด? (ยอดหลังวันตัดรอบจะยังอยู่ในบิลเดือนหน้า)`,
+      () => {
+        const idSet = new Set(dueNowTxIds);
+        state.transactions.forEach(tx => {
+          if (!idSet.has(tx.id)) return;
+          tx.reimbursed = true;
+          if (Array.isArray(tx.splits)) {
+            tx.splits.forEach(sp => { sp.reimbursed = true; });
+          }
+        });
+        addAudit(`จ่ายปิดบิล ${cardLabel}: ${dueNowTxIds.length} รายการ (${fmtMoneyExact(dueNow)})`, 'tx');
+        saveState();
+        renderAll();
+        showToast(`จ่ายปิดบิล ${cardLabel} เรียบร้อยแล้ว`);
+      },
+      'ยืนยันจ่ายปิดบิล',
+      'btn-primary'
+    );
+  }
+
+  function clearPersonDebt(personId) {
+    if (!guardWriteAction()) return;
+    const p = getPerson(personId);
+    const pName = p ? `${p.emoji} ${p.name}` : personId;
+    askConfirm(
+      `เคลียร์ยอดทั้งหมดของ ${pName}?`,
+      'รายการค้างจ่ายทั้งหมดระหว่างคุณกับบุคคลนี้จะถูกเปลี่ยนสถานะเป็น "จ่ายแล้ว"',
+      () => {
+        let count = 0;
+        state.transactions.forEach(tx => {
+          const card = state.cards.find(x => x.id === tx.cardId);
+          const lenderId = (tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
+            ? tx.cashPayerId
+            : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null);
+          let touched = false;
+          if (isTxSplit(tx)) {
+            tx.splits.forEach(sp => {
+              if (sp.reimbursed) return;
+              if ((!lenderId && sp.ownerId === personId) || (lenderId === personId && sp.ownerId === 'me')) {
+                sp.reimbursed = true;
+                touched = true;
+              }
+            });
+            if (touched) tx.reimbursed = tx.splits.every(sp => sp.reimbursed);
+          } else {
+            if (!tx.reimbursed && ((!lenderId && tx.ownerId === personId) || (lenderId === personId && tx.ownerId === 'me'))) {
+              tx.reimbursed = true;
+              touched = true;
+            }
+          }
+          if (touched) count++;
+        });
+        addAudit(`เคลียร์ยอดสุทธิทั้งหมดของ ${pName} (${count} รายการ)`, 'tx');
+        saveState();
+        renderAll();
+        showToast(`เคลียร์ยอดของ ${p ? p.name : personId} แล้ว (${count} รายการ)`);
+      },
+      'ยืนยันเคลียร์ยอด',
+      'btn-primary'
+    );
+  }
+
+  function copyPersonLineSummary(personId) {
+    const p = getPerson(personId);
+    const pName = p ? p.name : personId;
+    let owedToMe = 0, iOwe = 0;
+    const lines = [];
+    state.transactions.forEach(tx => {
+      const card = state.cards.find(x => x.id === tx.cardId);
+      const lenderId = (tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
+        ? tx.cashPayerId
+        : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null);
+      getTxShares(tx).forEach(sp => {
+        if (sp.reimbursed) return;
+        const amt = parseNum(sp.amount);
+        if (!lenderId && sp.ownerId === personId && amt > 0.009) {
+          owedToMe += amt;
+          lines.push(`• ${tx.title} (${formatThaiDate(tx.date)}): +${fmtMoneyExact(amt)}`);
+        } else if (lenderId === personId && sp.ownerId === 'me' && amt > 0.009) {
+          iOwe += amt;
+          lines.push(`• ${tx.title} (${formatThaiDate(tx.date)}): -${fmtMoneyExact(amt)}`);
+        }
+      });
+    });
+    const net = owedToMe - iOwe;
+    const header = net > 0.009
+      ? `สรุปยอดค้างชำระกับ ${pName}\nยอดสุทธิ: ${pName} ค้างเรา ${fmtMoneyExact(net)}`
+      : (net < -0.009
+        ? `สรุปยอดค้างชำระกับ ${pName}\nยอดสุทธิ: เราต้องคืน ${pName} ${fmtMoneyExact(Math.abs(net))}`
+        : `สรุปยอดกับ ${pName}: เคลียร์กันหมดแล้ว`);
+    const text = lines.length ? `${header}\n\nรายละเอียด:\n${lines.join('\n')}` : header;
+    copyText(text, `คัดลอกข้อความสรุปของ ${pName} สำหรับส่ง LINE แล้ว`);
+  }
+
+  let selectedCalDate = '';
+
+  function renderHomeDuePrepCard() {
+    const cardEl = document.getElementById('homeDuePrepCard');
+    const bodyEl = document.getElementById('homeDuePrepBody');
+    const badgeEl = document.getElementById('homeDuePrepBadge');
+    if (!cardEl || !bodyEl) return;
+
+    const upcoming = state.cards
+      .filter(c => c.dueDay)
+      .map(c => {
+        const days = getDaysUntilDay(Number(c.dueDay) || 1);
+        const br = getCardCycleBreakdown(c);
+        return { c, days, ...br };
+      })
+      .filter(x => x.dueNow > 0.009 && x.days <= 14)
+      .sort((a, b) => a.days - b.days);
+
+    if (!upcoming.length) {
+      cardEl.style.display = 'none';
+      return;
+    }
+    cardEl.style.display = 'block';
+    const totalDueSoon = upcoming.reduce((s, x) => s + x.dueNow, 0);
+    if (badgeEl) badgeEl.textContent = `${upcoming.length} บัตร • ${fmtMoneyExact(totalDueSoon)}`;
+    bodyEl.innerHTML = upcoming.map(x => {
+      const cls = x.days <= 3 ? 'urgent' : (x.days <= 7 ? 'soon' : '');
+      const dayTxt = x.days === 0 ? 'ครบกำหนดวันนี้!' : `อีก ${x.days} วัน (วันที่ ${x.c.dueDay})`;
+      return `<div class="due-prep-item ${cls}">
+        <div class="due-prep-head">
+          <div>
+            <span class="bank-badge-pill" style="background:${getCardVisual(x.c).color}; ${getCardVisual(x.c).lightInk ? 'color:#0F172A;' : ''}">${esc(getCardBadgeText(x.c))}</span>
+            <div class="due-prep-sub">${dayTxt} • ${x.dueNowTxIds.length} รายการรอบนี้</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="due-prep-amt">${fmtMoneyExact(x.dueNow)}</div>
+            ${x.nextBill > 0.009 ? `<div class="due-prep-sub" style="color:var(--primary);">บิลเดือนหน้า ${fmtMoneyExact(x.nextBill)}</div>` : ''}
+          </div>
+        </div>
+        <div class="due-prep-actions">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-payoff-card="${esc(x.c.id)}">✓ จ่ายปิดบิลบัตรนี้</button>
+        </div>
+      </div>`;
+    }).join('');
+    bodyEl.querySelectorAll('[data-payoff-card]').forEach(btn => {
+      btn.addEventListener('click', () => payOffCardBill(btn.dataset.payoffCard));
+    });
+  }
+
+  function renderSummaryExtras() {
+    const compareCard = document.getElementById('summaryCompareCard');
+    const catBudCard = document.getElementById('summaryCatBudgetCard');
+    const calCard = document.getElementById('summaryCalendarCard');
+    const ym = ui.summaryMonth;
+    const isMonthMode = ui.summaryPeriod === 'month';
+
+    // 1. Month-over-Month Comparison
+    if (compareCard) {
+      if (!isMonthMode) {
+        compareCard.style.display = 'none';
+      } else {
+        compareCard.style.display = 'block';
+        const prevYM = shiftYM(ym, -1);
+        const curSum = state.transactions.filter(t => t.date && t.date.startsWith(ym)).reduce((s, t) => s + parseNum(t.amount), 0);
+        const prevSum = state.transactions.filter(t => t.date && t.date.startsWith(prevYM)).reduce((s, t) => s + parseNum(t.amount), 0);
+        document.getElementById('summaryMomCurLbl').textContent = formatThaiYM(ym);
+        document.getElementById('summaryMomCurVal').textContent = fmtMoneyExact(curSum);
+        document.getElementById('summaryMomPrevLbl').textContent = formatThaiYM(prevYM);
+        document.getElementById('summaryMomPrevVal').textContent = fmtMoneyExact(prevSum);
+        const badge = document.getElementById('summaryMomBadge');
+        if (prevSum <= 0.009) {
+          badge.className = 'tx-tag';
+          badge.textContent = curSum > 0 ? 'เดือนแรกที่มีข้อมูล' : 'ไม่มียอด';
+        } else {
+          const pct = ((curSum - prevSum) / prevSum) * 100;
+          const up = pct > 0.05;
+          const down = pct < -0.05;
+          badge.className = `tx-tag ${up ? 'danger' : (down ? 'ok' : '')}`;
+          badge.textContent = up ? `▲ +${pct.toFixed(1)}%` : (down ? `▼ ${pct.toFixed(1)}%` : 'เท่าเดิม');
+        }
+      }
+    }
+
+    // 2. Per-Category Monthly Budgets
+    if (catBudCard) {
+      const budgeted = state.categories.filter(c => Number(c.monthlyBudget) > 0);
+      if (!isMonthMode || !budgeted.length) {
+        catBudCard.style.display = 'none';
+      } else {
+        catBudCard.style.display = 'block';
+        const spentByCat = {};
+        state.transactions.filter(t => t.date && t.date.startsWith(ym)).forEach(t => {
+          spentByCat[t.category] = (spentByCat[t.category] || 0) + parseNum(t.amount);
+        });
+        document.getElementById('summaryCatBudgetBody').innerHTML = budgeted.map(c => {
+          const bud = Number(c.monthlyBudget);
+          const sp = spentByCat[c.id] || 0;
+          const pct = bud > 0 ? (sp / bud) * 100 : 0;
+          const over = sp > bud;
+          const warn = !over && pct >= 80;
+          const barCol = over ? '#EF4444' : (warn ? '#F59E0B' : (c.color || 'var(--primary)'));
+          return `<div class="cat-bud-row">
+            <div class="cat-bud-head">
+              <span style="font-weight:700;">${c.icon} ${esc(c.name)}</span>
+              <span style="font-weight:800; color:${over ? '#DC2626' : (warn ? '#D97706' : 'var(--text)')};">${fmtMoneyExact(sp)} / ${fmtMoney(bud)} (${pct.toFixed(0)}%)</span>
+            </div>
+            <div class="cat-bud-track">
+              <div class="cat-bud-fill" style="width:${Math.min(100, pct).toFixed(1)}%; background:${barCol};"></div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    // 3. Monthly Expense Calendar
+    if (calCard) {
+      if (!isMonthMode) {
+        calCard.style.display = 'none';
+      } else {
+        calCard.style.display = 'block';
+        const { y, m } = parseYM(ym);
+        const firstDow = new Date(y, m - 1, 1).getDay();
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const todayStr = nowParts().date;
+        const dayTotals = {};
+        const dayCounts = {};
+        state.transactions.filter(t => t.date && t.date.startsWith(ym)).forEach(t => {
+          const d = Number(t.date.slice(8, 10));
+          dayTotals[d] = (dayTotals[d] || 0) + parseNum(t.amount);
+          dayCounts[d] = (dayCounts[d] || 0) + 1;
+        });
+        const maxAmt = Math.max(0, ...Object.values(dayTotals));
+        const cutoffDays = new Set(state.cards.filter(c => Number(c.cutoffDay) > 0).map(c => Number(c.cutoffDay)));
+        const dueDays = new Set(state.cards.filter(c => Number(c.dueDay) > 0).map(c => Number(c.dueDay)));
+
+        let cells = '';
+        for (let i = 0; i < firstDow; i++) cells += '<div class="cal-cell empty"></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const tot = dayTotals[d] || 0;
+          const intensity = maxAmt > 0 ? (tot / maxAmt) : 0;
+          const bgStyle = tot > 0 ? `background:rgba(var(--primary-rgb), ${(0.08 + intensity * 0.24).toFixed(2)});` : '';
+          const cls = `cal-cell${dateStr === todayStr ? ' today' : ''}${selectedCalDate === dateStr ? ' selected' : ''}`;
+          const shortAmt = tot >= 1000 ? `${(tot / 1000).toFixed(1)}k` : (tot > 0 ? Math.round(tot) : '');
+          const hasCut = cutoffDays.has(d);
+          const hasDue = dueDays.has(d);
+          cells += `<div class="${cls}" style="${bgStyle}" data-cal-date="${dateStr}">
+            <div class="cal-day-num">${d}</div>
+            ${shortAmt ? `<div class="cal-amt">${shortAmt}</div>` : ''}
+            <div class="cal-dots">${hasCut ? '<span class="cal-dot cutoff"></span>' : ''}${hasDue ? '<span class="cal-dot due"></span>' : ''}</div>
+          </div>`;
+        }
+        const grid = document.getElementById('summaryCalGrid');
+        grid.innerHTML = cells;
+        grid.querySelectorAll('[data-cal-date]').forEach(el => {
+          el.addEventListener('click', () => {
+            selectedCalDate = (selectedCalDate === el.dataset.calDate) ? '' : el.dataset.calDate;
+            renderSummaryExtras();
+          });
+        });
+
+        const det = document.getElementById('summaryCalDetail');
+        if (selectedCalDate && selectedCalDate.startsWith(ym)) {
+          const dNum = Number(selectedCalDate.slice(8, 10));
+          const dayTxs = state.transactions.filter(t => t.date === selectedCalDate);
+          const cutCards = state.cards.filter(c => Number(c.cutoffDay) === dNum);
+          const dueCards = state.cards.filter(c => Number(c.dueDay) === dNum);
+          let parts = [`<strong>${formatThaiDate(selectedCalDate)}</strong> • รวม ${fmtMoneyExact(dayTotals[dNum] || 0)} (${dayTxs.length} รายการ)`];
+          if (cutCards.length) parts.push(`<span style="color:#2563EB;">ตัดรอบ: ${cutCards.map(c => esc(getCardBadgeText(c))).join(', ')}</span>`);
+          if (dueCards.length) parts.push(`<span style="color:#DC2626;">ครบกำหนดจ่าย: ${dueCards.map(c => esc(getCardBadgeText(c))).join(', ')}</span>`);
+          det.style.display = 'block';
+          det.innerHTML = parts.join('<br>');
+        } else {
+          det.style.display = 'none';
+        }
+      }
+    }
   }
 
   // ============ RENDER CARDS & HISTORY ============
@@ -5625,6 +6157,8 @@
     document.getElementById('catModalTitle').textContent = c ? `แก้ไขหมวดหมู่: ${c.name}` : 'เพิ่มหมวดหมู่ใหม่';
     document.getElementById('catName').value = c ? c.name : '';
     document.getElementById('catEmojiCustom').value = c ? c.icon : '📦';
+    const cBudEl = document.getElementById('catMonthlyBudget');
+    if (cBudEl) cBudEl.value = (c && Number(c.monthlyBudget) > 0) ? fmtMoneyExact(Number(c.monthlyBudget)).replace('฿','') : '';
     ui.pickCatColor = c ? c.color : COLOR_OPTIONS[state.categories.length % COLOR_OPTIONS.length];
     clearErrors(document.getElementById('catForm'));
     buildEmojiPicker('catEmojiTabs', 'catEmojiGrid', 'catEmojiCustom', activeCatEmojiCat, 'c');
@@ -6059,6 +6593,10 @@
       showToast('ปุ่มนี้ใช้สำหรับเวอร์ชันที่เปิดผ่านเว็บ (เช่น GitHub Pages)');
       return;
     }
+    const _sDot = document.getElementById('topbarSyncDot');
+    const _sTxt = document.getElementById('topbarSyncText');
+    if (_sDot) _sDot.className = 'status-dot syncing';
+    if (_sTxt) _sTxt.textContent = 'กำลังซิงค์ Sheet...';
     showToast('กำลังโหลดเวอร์ชันล่าสุด...');
     const base = window.location.origin + window.location.pathname;
     setTimeout(() => {
@@ -6528,12 +7066,12 @@
           const c = state.categories.find(x => x.id === ui.editingCatId);
           if (c) {
             const old = `${c.icon} ${c.name}`;
-            c.name = name; c.icon = icon; c.color = ui.pickCatColor;
+            c.name = name; c.icon = icon; c.color = ui.pickCatColor; c.monthlyBudget = parseNum(document.getElementById('catMonthlyBudget')?.value || 0);
             addAudit(`แก้ไขหมวดหมู่: ${old} → ${icon} ${name}`);
           }
           showToast(`อัปเดตหมวดหมู่ "${name}" แล้ว ✅`);
         } else {
-          state.categories.push({ id: uid('cat'), name, icon, color: ui.pickCatColor });
+          state.categories.push({ id: uid('cat'), name, icon, color: ui.pickCatColor, monthlyBudget: parseNum(document.getElementById('catMonthlyBudget')?.value || 0) });
           addAudit(`เพิ่มหมวดหมู่: ${icon} ${name}`);
           showToast(`เพิ่มหมวดหมู่ "${name}" แล้ว 🎉`);
         }
