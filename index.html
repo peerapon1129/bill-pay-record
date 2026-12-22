@@ -2196,22 +2196,36 @@
   .app-shell {
     padding-bottom: calc(var(--nav-h, 60px) + max(20px, calc(env(safe-area-inset-bottom, 0px) - 10px)) + 26px) !important;
   }
-  .audit-date-row .input,
-  .audit-date-row .select {
-    height: 40px !important;
-    line-height: 40px !important;
-    padding: 0 10px !important;
-    text-align: center !important;
-    text-align-last: center !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+  .audit-filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    width: 100%;
   }
-  .audit-date-row input[type="date"] {
-    display: block !important;
-    line-height: 40px !important;
-    text-align: center !important;
-    padding: 0 10px !important;
+  .audit-filter-grid .select,
+  #auditDateInputWrap .input,
+  #auditDateInputWrap .select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 40px;
+    line-height: 40px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    background-color: var(--surface);
+    text-align: center;
+    text-align-last: center;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  #auditDateInputWrap {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #auditDateInputWrap input[type="date"] {
+    text-align: center;
   }
   input[type="date"], input[type="time"] {
     -webkit-appearance: none;
@@ -2266,7 +2280,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === v1.6: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  /* === v1.8: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
   #syncLockBanner {
     margin: 0 0 12px !important;
     padding: 10px 12px !important;
@@ -2276,7 +2290,8 @@
     color: #B91C1C !important;
     font-size: 12.5px !important;
     font-weight: 800 !important;
-    box-shadow: 0 4px 14px -4px rgba(239, 68, 68, 0.25) !important;
+    box-shadow: 0 4px 14px -4px rgba(239, 68, 68, 0.25);
+    animation: cardRedGlow 1.9s ease-in-out infinite;
   }
   [data-theme="dark"] #syncLockBanner {
     background: rgba(127, 29, 29, 0.28) !important;
@@ -2537,7 +2552,7 @@
         </div>
 
         <div class="field" id="logCashPayerWrap" style="display:none;">
-          <label for="logCashPayer"><span>ใครเป็นคนออกเงินก้อนนี้?</span></label>
+          <label for="logCashPayer" style="display:flex; justify-content:space-between; align-items:center;"><span>ใครเป็นคนออกเงินก้อนนี้?</span><button type="button" class="card-link" id="btnQuickAddCashPayer" style="padding:0;">+ เพิ่ม/แก้ไขชื่อ</button></label>
           <select class="select" id="logCashPayer"></select>
         </div>
 
@@ -2943,33 +2958,32 @@
       <div class="fold-body">
         <div class="audit-log-toolbar">
           <input type="text" class="input" id="auditSearch" placeholder="🔍 ค้นหากิจกรรม, วันที่, เวลา..." style="padding:8px 11px; font-size:12.5px; width:100%; box-sizing:border-box;">
-          <div class="audit-date-row">
+          <div class="audit-filter-grid">
+            <select class="select" id="auditCatSelect">
+              <option value="all">ทุกประเภท</option>
+              <option value="tx">รายการ</option>
+              <option value="card">บัตร</option>
+              <option value="settings">ตั้งค่า</option>
+              <option value="trash">ถังขยะ</option>
+              <option value="data">ข้อมูล</option>
+            </select>
             <select class="select" id="auditDateMode">
               <option value="all">ทุกช่วงเวลา</option>
               <option value="day">เฉพาะวัน</option>
               <option value="month">เฉพาะเดือน</option>
               <option value="year">เฉพาะปี</option>
             </select>
-            <div id="auditDateInputWrap">
-              <input type="date" class="input" id="auditFilterDate" style="display:none;">
-              <select class="select" id="auditFilterMonth" style="display:none;"></select>
-              <select class="select" id="auditFilterYear" style="display:none;"></select>
-              <span id="auditDateAllHint" style="font-size:12px; color:var(--text-muted); padding-left:6px; display:inline-block;">แสดงทุกวัน เดือน ปี</span>
-            </div>
           </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-            <div class="chip-group" id="auditCatChips" style="gap:5px;">
-              <button type="button" class="chip active" data-audit-cat="all" style="padding:3px 9px; font-size:11px;">ทั้งหมด</button>
-              <button type="button" class="chip" data-audit-cat="tx" style="padding:3px 9px; font-size:11px;">รายการ</button>
-              <button type="button" class="chip" data-audit-cat="card" style="padding:3px 9px; font-size:11px;">บัตร</button>
-              <button type="button" class="chip" data-audit-cat="settings" style="padding:3px 9px; font-size:11px;">ตั้งค่า</button>
-              <button type="button" class="chip" data-audit-cat="trash" style="padding:3px 9px; font-size:11px;">ถังขยะ</button>
-              <button type="button" class="chip" data-audit-cat="data" style="padding:3px 9px; font-size:11px;">ข้อมูล</button>
-            </div>
-            <button type="button" class="card-link" id="btnResetAuditFilters" style="font-size:11.5px; padding:0;">ล้างตัวกรอง</button>
+          <div id="auditDateInputWrap" style="display:none;">
+            <input type="date" class="input" id="auditFilterDate" style="display:none;">
+            <select class="select" id="auditFilterMonth" style="display:none;"></select>
+            <select class="select" id="auditFilterYear" style="display:none;"></select>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span id="auditLogResultMeta" style="font-size:11.5px; color:var(--text-muted); font-weight:600;">แสดง 0 / 0 รายการ</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetAuditFilters" style="padding:4px 10px; font-size:11px;">ล้างตัวกรอง</button>
           </div>
         </div>
-        <div id="auditLogResultMeta" style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px; font-weight:600;"></div>
         <div id="auditLogList" class="audit-scroll"></div>
         <button type="button" class="btn btn-soft-danger btn-block btn-sm" id="btnClearAuditLog" style="margin-top:10px;">🧹 ล้าง Audit Log ทั้งหมด</button>
       </div>
@@ -3006,7 +3020,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.6</span>
+        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.8</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่างเพื่อดึงเวอร์ชันล่าสุดได้ทันทีโดยไม่ต้องลบไอคอน (ข้อมูลไม่หาย)
@@ -5074,13 +5088,15 @@
       else auditFilterState.month = sortedMonths[0];
     }
 
-    // Update date input visibility
+    // Update date input visibility (hidden completely when mode === 'all')
+    const dWrap = document.getElementById('auditDateInputWrap');
     const dInput = document.getElementById('auditFilterDate');
-    const yHint = document.getElementById('auditDateAllHint');
+    const catSel = document.getElementById('auditCatSelect');
+    if (catSel && catSel.value !== auditFilterState.cat) catSel.value = auditFilterState.cat;
+    if (dWrap) dWrap.style.display = auditFilterState.mode === 'all' ? 'none' : 'block';
     if (dInput) dInput.style.display = auditFilterState.mode === 'day' ? 'block' : 'none';
     if (mInput) mInput.style.display = auditFilterState.mode === 'month' ? 'block' : 'none';
     if (yearSel) yearSel.style.display = auditFilterState.mode === 'year' ? 'block' : 'none';
-    if (yHint) yHint.style.display = auditFilterState.mode === 'all' ? 'inline-block' : 'none';
 
     const tokens = (auditFilterState.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
     const filtered = allLogs.filter(a => {
@@ -5099,7 +5115,7 @@
     });
 
     const metaEl = document.getElementById('auditLogResultMeta');
-    if (metaEl) metaEl.textContent = `แสดง ${filtered.length} จาก ${allLogs.length} รายการ`;
+    if (metaEl) metaEl.textContent = `แสดง ${filtered.length} / ${allLogs.length} รายการ`;
 
     const listEl = document.getElementById('auditLogList');
     if (!listEl) return;
@@ -5872,6 +5888,7 @@
   document.getElementById('txMonths').addEventListener('change', updateInstallmentUI);
   document.getElementById('btnCancelEditTx').addEventListener('click', () => { ui.editingTxId = null; document.getElementById('txForm').reset(); clearErrors(document.getElementById('txForm')); renderLog(); });
   document.getElementById('btnQuickAddPerson').addEventListener('click', () => openPersonModal(null));
+  document.getElementById('btnQuickAddCashPayer')?.addEventListener('click', () => openPersonModal(null));
   document.getElementById('btnQuickAddCat').addEventListener('click', () => openCatModal(null));
 
   document.getElementById('txForm').addEventListener('submit', (e) => {
@@ -6295,12 +6312,9 @@
     auditFilterState.year = e.target.value;
     renderAuditLog();
   });
-  document.querySelectorAll('#auditCatChips [data-audit-cat]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      auditFilterState.cat = btn.dataset.auditCat;
-      document.querySelectorAll('#auditCatChips [data-audit-cat]').forEach(b => b.classList.toggle('active', b === btn));
-      renderAuditLog();
-    });
+  document.getElementById('auditCatSelect')?.addEventListener('change', (e) => {
+    auditFilterState.cat = e.target.value || 'all';
+    renderAuditLog();
   });
   document.getElementById('btnResetAuditFilters')?.addEventListener('click', () => {
     auditFilterState.cat = 'all';
@@ -6313,7 +6327,7 @@
     const mSel = document.getElementById('auditDateMode'); if (mSel) mSel.value = 'all';
     const dEl = document.getElementById('auditFilterDate'); if (dEl) dEl.value = '';
     const moEl = document.getElementById('auditFilterMonth'); if (moEl) moEl.value = '';
-    document.querySelectorAll('#auditCatChips [data-audit-cat]').forEach(b => b.classList.toggle('active', b.dataset.auditCat === 'all'));
+    const cSel = document.getElementById('auditCatSelect'); if (cSel) cSel.value = 'all';
     renderAuditLog();
   });
 
