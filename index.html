@@ -136,7 +136,7 @@
   }
   .sync-lock-banner.show { display: flex; }
 
-  .brand {
+  .topbar .brand {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -2158,9 +2158,7 @@
 
   /* === v1.2 Fixes: No iOS auto-zoom, Docked Nav (Delivery Record), Audit Date Centering, Trash Warning Pill === */
   @media (max-width: 768px) {
-    input.input, select.select, textarea.input, textarea.textarea, input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="month"] {
-      font-size: 16px !important;
-    }
+    /* v1.22: viewport maximum-scale=1.0 prevents iOS zoom without bloating dropdowns */
   }
   .bottom-nav {
     position: fixed !important;
@@ -2280,7 +2278,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === v1.17: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  /* === v1.22: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
   #syncLockBanner {
     margin: 0 0 12px !important;
     padding: 10px 12px !important;
@@ -2318,7 +2316,7 @@
     background: #B91C1C !important;
   }
 
-  /* === v1.17: Delivery Record 100% Cloud Account Row & Avatar === */
+  /* === v1.22: Delivery Record 100% Cloud Account Row & Avatar === */
   .cloud-account-row {
     display: flex !important;
     align-items: center !important;
@@ -2360,7 +2358,7 @@
     text-overflow: ellipsis;
   }
 
-  /* === v1.17: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
+  /* === v1.22: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
   #themePaletteBtn {
     position: relative !important;
   }
@@ -2429,7 +2427,7 @@
     animation: topPaletteBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
-  /* === v1.17: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
+  /* === v1.22: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
   .nav-glass-thumb {
     transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), background 0.22s ease !important;
   }
@@ -2569,6 +2567,620 @@
     border: 1px solid var(--border);
     font-size: 12px;
     color: var(--text);
+  }
+
+  /* === v1.22: Minimal Modern Airy Redesign + Collapsible Home Folds === */
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-2: #F2F4F7;
+    --border: rgba(15, 23, 42, 0.075);
+    --line-strong: rgba(15, 23, 42, 0.14);
+    --shadow-soft: 0 2px 12px rgba(15, 23, 42, 0.035);
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.03), 0 4px 16px rgba(15, 23, 42, 0.03);
+  }
+  [data-theme="dark"] {
+    --bg: #0C1015;
+    --surface: #161B22;
+    --surface-2: #1E242D;
+    --border: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --shadow-soft: 0 2px 14px rgba(0, 0, 0, 0.25);
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.22);
+  }
+  body {
+    background: var(--bg) !important;
+  }
+  .topbar {
+    background: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: none !important;
+  }
+  [data-theme="dark"] .topbar {
+    background: rgba(12, 16, 21, 0.82) !important;
+  }
+  .card {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--shadow-card) !important;
+    padding: 15px !important;
+    margin-bottom: 12px !important;
+  }
+  .card-title {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+  }
+  .hero {
+    border-radius: 22px !important;
+    padding: 18px !important;
+    background: linear-gradient(145deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+    box-shadow: 0 10px 28px -12px rgba(var(--primary-rgb), 0.42) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    margin-bottom: 14px !important;
+  }
+  .hero-amount {
+    font-size: 32px !important;
+    letter-spacing: -0.02em;
+  }
+  .kpi-box {
+    border-radius: 16px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--surface) !important;
+    box-shadow: var(--shadow-card) !important;
+    padding: 13px !important;
+  }
+  .tx-item {
+    border-radius: 15px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--surface) !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.025) !important;
+  }
+  .btn {
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+  }
+  .btn-primary {
+    box-shadow: 0 4px 12px -4px rgba(var(--primary-rgb), 0.35) !important;
+  }
+  .btn-secondary {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .input, .select, .textarea {
+    border-radius: 12px !important;
+    border-color: var(--border) !important;
+  }
+
+  /* Minimal Collapsible Home Accordions */
+  .home-fold {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-2);
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .home-fold:last-child { margin-bottom: 0; }
+  .home-fold.urgent { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.045); }
+  .home-fold.soon   { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.045); }
+  .home-fold-sum {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-fold-sum::-webkit-details-marker { display: none; }
+  .home-fold-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .home-fold-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .home-fold-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .home-fold-chev {
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: transform 0.22s ease;
+    display: inline-block;
+  }
+  .home-fold[open] .home-fold-chev {
+    transform: rotate(180deg);
+  }
+  .home-fold-body {
+    padding: 0 10px 10px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .home-fold-note {
+    font-size: 11px;
+    color: var(--primary);
+    font-weight: 600;
+    padding: 7px 2px 3px;
+  }
+  .mini-tx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 7px;
+  }
+  .mini-tx-row {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    transition: transform 0.1s ease, background-color 0.15s;
+  }
+  .mini-tx-row:active { transform: scale(0.98); }
+  .mini-tx-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .mini-tx-ic { font-size: 15px; flex-shrink: 0; }
+  .mini-tx-title {
+    display: flex;
+    flex-direction: column;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mini-tx-title small { font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
+  .mini-tx-amt { font-size: 12.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+
+  /* === v1.22: Global Symmetry, Containment & Zero-Overflow Polish === */
+  *, *::before, *::after {
+    box-sizing: border-box !important;
+  }
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+  .app-shell {
+    width: 100% !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Symmetrical Cards (never bloat compact filter cards or inner boxes) */
+  .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 13px !important;
+    margin-bottom: 11px !important;
+    border-radius: 16px !important;
+  }
+  .card.filter-card {
+    padding: 10px 12px !important;
+  }
+  .card-head {
+    gap: 8px !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+  .card-title {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .card-link {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Symmetrical Grids & Inputs (zero 1fr blowout on iPhone) */
+  .form-row, .kpi-grid, .quick-cta, .mom-grid, .audit-filter-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .form-row > *, .kpi-grid > *, .quick-cta > *, .mom-grid > *, .audit-filter-grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .field {
+    min-width: 0 !important;
+    width: 100% !important;
+    margin-bottom: 10px !important;
+  }
+  /* input/select sizing managed cleanly in v1.22 block below */
+
+  /* Crisp, Compact, Never-Overflowing Buttons */
+  .btn {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 9px 11px !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    border-radius: 11px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .btn-sm {
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+    min-height: 34px !important;
+    border-radius: 10px !important;
+  }
+  .btn-block {
+    width: 100% !important;
+  }
+  .due-prep-actions, .net-debt-actions {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .due-prep-actions .btn, .net-debt-actions .btn {
+    width: 100% !important;
+  }
+
+  /* Symmetrical Segmented Controls */
+  .seg {
+    width: 100% !important;
+    padding: 3px !important;
+    gap: 3px !important;
+    border-radius: 12px !important;
+  }
+  .seg button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 7px 6px !important;
+    font-size: 12.5px !important;
+    border-radius: 9px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* Symmetrical Topbar */
+  .topbar-inner {
+    width: 100% !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+    gap: 8px !important;
+  }
+  .topbar .brand {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  .brand h1, .brand-th-sub, .brand-sub {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .topbar .icon-btn {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 11px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Symmetrical Bottom Navigation (6 equal columns) */
+  .bottom-nav-inner {
+    max-width: 516px !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    height: 58px !important;
+    padding: 4px !important;
+    border-radius: 20px !important;
+  }
+  .nav-btn {
+    min-width: 0 !important;
+    padding: 4px 2px !important;
+  }
+  .nav-btn span {
+    font-size: 10px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+  }
+
+  /* Symmetrical Collapsible Home Folds & Mini Tx Rows */
+  .home-fold {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .home-fold-sum {
+    padding: 9px 11px !important;
+    gap: 8px !important;
+  }
+  .home-fold-left {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  .home-fold-left .bank-badge-pill {
+    max-width: 120px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .home-fold-right {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+  .mini-tx-row {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .mini-tx-left {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  .mini-tx-title {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  .mini-tx-title > * {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  /* Symmetrical 7-Column Calendar */
+  .cal-weekdays, .cal-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    width: 100% !important;
+  }
+  .cal-cell {
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 3px 1px !important;
+    border-radius: 9px !important;
+  }
+  .cal-amt {
+    font-size: 8.5px !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  /* Symmetrical KPI Grid & Cards */
+  .kpi-box {
+    min-width: 0 !important;
+    padding: 11px 12px !important;
+    border-radius: 14px !important;
+  }
+  .kpi-val {
+    font-size: 18px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  /* Compact Modals & Sheets */
+  .modal-sheet {
+    width: 100% !important;
+    max-width: 520px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Symmetrical Hero Card */
+  .hero {
+    padding: 16px !important;
+    border-radius: 20px !important;
+    margin-bottom: 11px !important;
+  }
+  .hero-amount {
+    font-size: 29px !important;
+  }
+
+  /* Trash & History Toolbar Symmetry */
+  .tx-item {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px 11px !important;
+  }
+  .tx-body {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  .tx-title {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .tx-right {
+    flex-shrink: 0 !important;
+  }
+
+  /* Keep collapsible Settings folds crisp */
+  .settings-fold > summary {
+    padding: 12px 14px !important;
+    font-size: 13.5px !important;
+  }
+  .fold-body {
+    padding: 10px 12px 12px !important;
+  }
+
+  /* === v1.22: Clean Slim Inputs, Dropdowns & Dead-Center Alignment === */
+  .input, .select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 11px !important;
+    font-size: 13.5px !important;
+    line-height: 36px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--line-strong, var(--border)) !important;
+    background-color: var(--surface-2) !important;
+    color: var(--text) !important;
+    vertical-align: middle !important;
+  }
+  select.select {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    padding-right: 26px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 9px center !important;
+    background-size: 12px 12px !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+  }
+  .textarea, textarea.input {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 68px !important;
+    max-height: none !important;
+    padding: 9px 11px !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    border-radius: 10px !important;
+  }
+  #txAmount.amount-input {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    line-height: 42px !important;
+    padding: 0 13px !important;
+    text-align: right !important;
+  }
+  /* Dead-center date, time, sort, and audit dropdowns on iOS & desktop */
+  input[type="date"], input[type="time"], input[type="month"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    line-height: 36px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    text-align: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  input[type="date"]::-webkit-date-and-time-value,
+  input[type="time"]::-webkit-date-and-time-value {
+    text-align: center !important;
+    margin: 0 auto !important;
+  }
+  .audit-filter-grid .select,
+  #auditDateInputWrap .input,
+  #auditDateInputWrap .select,
+  #histSort,
+  #filterCategory,
+  #filterStatus {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    line-height: 34px !important;
+    font-size: 12.5px !important;
+    padding: 0 24px 0 10px !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    background-color: var(--surface) !important;
+  }
+  #auditDateInputWrap input[type="date"] {
+    padding: 0 10px !important;
+    text-align: center !important;
+  }
+  /* Ensure hidden audit inputs stay hidden */
+  #auditDateInputWrap [style*="display:none"],
+  #auditDateInputWrap [style*="display: none"] {
+    display: none !important;
+  }
+
+  /* === v1.22: Lock Toggle Switch Sizes & Scope .brand === */
+  label.switch {
+    position: relative !important;
+    display: inline-block !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 24px !important;
+    flex: 0 0 44px !important;
+    overflow: visible !important;
+  }
+  label.switch.sm {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 21px !important;
+    flex: 0 0 38px !important;
+  }
+  label.switch input {
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
+  }
+  label.switch span {
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 999px !important;
+  }
+  label.switch span::before {
+    width: 18px !important;
+    height: 18px !important;
+    left: 3px !important;
+    top: 3px !important;
+  }
+  label.switch input:checked + span::before {
+    transform: translate3d(20px, 0, 0) !important;
+  }
+  label.switch.sm span::before {
+    width: 15px !important;
+    height: 15px !important;
+    left: 3px !important;
+    top: 3px !important;
+  }
+  label.switch.sm input:checked + span::before {
+    transform: translate3d(17px, 0, 0) !important;
   }
 </style>
 </head>
@@ -2783,7 +3395,7 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">💳 บัตร / วงเงิน / เงินสด</h2>
+        <h2 class="card-title">💳 บัตร / วงเงิน</h2>
         <button type="button" class="card-link" id="btnGoCardsManage">จัดการบัตร ›</button>
       </div>
       <div class="cards-strip" id="homeCardsStrip"></div>
@@ -3075,7 +3687,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
         <span style="font-size:13px; color:var(--text-muted); font-weight:700;" id="cardsTotalLabel">ทั้งหมด 0 บัตร</span>
         <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenCardTrash" title="ถังขยะบัตรและ PayLater">🗑 ถังขยะบัตร (<span id="cardTrashCount">0</span>)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenCardTrash" title="ถังขยะบัตรและ PayLater"><span>🗑 ถังขยะบัตร (<b id="cardTrashCount" style="font-weight:inherit;">0</b>)</span></button>
           <button type="button" class="btn btn-primary btn-sm" id="btnAddCard">＋ เพิ่มบัตรใหม่</button>
         </div>
       </div>
@@ -3100,7 +3712,7 @@
               <option value="lowest">ยอดต่ำสุดก่อน</option>
             </select>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenTxTrash" title="ถังขยะรายการที่ลบ">🗑 ถังขยะรายการ (<span id="txTrashCount">0</span>)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenTxTrash" title="ถังขยะรายการที่ลบ"><span>🗑 ถังขยะรายการ (<b id="txTrashCount" style="font-weight:inherit;">0</b>)</span></button>
         </div>
       </div>
 
@@ -3226,7 +3838,7 @@
       <summary><span>จัดการรายชื่อคน (เจ้าของยอด)</span></summary>
       <div class="fold-body">
         <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnOpenAddPerson">＋ เพิ่มคน</button>
+          <button type="button" class="card-link" id="btnOpenAddPerson" style="padding:2px 0; font-size:13px; font-weight:700;">+ เพิ่มคน</button>
         </div>
         <div id="settingsPeopleList"></div>
       </div>
@@ -3236,7 +3848,7 @@
       <summary><span>จัดการหมวดหมู่รายจ่าย</span></summary>
       <div class="fold-body">
         <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnOpenAddCat">＋ เพิ่มหมวด</button>
+          <button type="button" class="card-link" id="btnOpenAddCat" style="padding:2px 0; font-size:13px; font-weight:700;">+ เพิ่มหมวด</button>
         </div>
         <div id="settingsCategoriesList"></div>
       </div>
@@ -3319,7 +3931,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.17</span>
+        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.22</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -4960,34 +5572,70 @@
         debtCard.style.display = 'block';
         debtBody.innerHTML = netRows.map(r => {
           const p = getPerson(r.pid);
+          const pName = p ? p.name : r.pid;
           const pLabel = p ? `${p.emoji} ${esc(p.name)}` : esc(r.pid);
           const isOwedToMe = r.net > 0.009;
           const isIOwe = r.net < -0.009;
-          const statusHtml = isOwedToMe
-            ? `<strong style="color:#047857; font-size:13px;">${p ? esc(p.name) : esc(r.pid)} ยังค้างเรา ${fmtMoneyExact(r.net)}</strong>`
-            : (isIOwe
-              ? `<strong style="color:#B45309; font-size:13px;">เราต้องคืน ${p ? esc(p.name) : esc(r.pid)} ${fmtMoneyExact(Math.abs(r.net))}</strong>`
-              : `<strong style="color:var(--text-muted); font-size:12.5px;">หักลบแล้วเท่ากัน (฿0.00)</strong>`);
-          return `<div class="net-debt-row">
-            <div class="net-debt-head">
-              <span style="font-size:13.5px; font-weight:800;">${pLabel}</span>
-              ${statusHtml}
+          const statusColor = isOwedToMe ? '#059669' : (isIOwe ? '#D97706' : 'var(--text-muted)');
+          const statusText = isOwedToMe
+            ? `ค้างเรา ${fmtMoneyExact(r.net)}`
+            : (isIOwe ? `คืนให้ ${fmtMoneyExact(Math.abs(r.net))}` : '฿0.00');
+
+          const items = [];
+          state.transactions.forEach(tx => {
+            const card = state.cards.find(x => x.id === tx.cardId);
+            const lenderId = (tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
+              ? tx.cashPayerId
+              : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null);
+            getTxShares(tx).forEach(sp => {
+              if (sp.reimbursed) return;
+              const amt = parseNum(sp.amount);
+              if (amt <= 0.009) return;
+              if (!lenderId && sp.ownerId === r.pid) items.push({ tx, amt, dir: '+' });
+              else if (lenderId === r.pid && sp.ownerId === 'me') items.push({ tx, amt, dir: '-' });
+            });
+          });
+          const itemsHtml = items.map(it => {
+            const cat = getCat(it.tx.category);
+            const col = it.dir === '+' ? '#059669' : '#D97706';
+            return `<button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
+              <span class="mini-tx-left"><span class="mini-tx-ic">${cat.icon}</span><span class="mini-tx-title">${esc(it.tx.title)}<small>${formatThaiDate(it.tx.date)}</small></span></span>
+              <span class="mini-tx-amt" style="color:${col};">${it.dir}${fmtMoneyExact(it.amt)} ›</span>
+            </button>`;
+          }).join('');
+
+          return `<details class="home-fold">
+            <summary class="home-fold-sum">
+              <span class="home-fold-left">
+                <span style="font-size:13.5px; font-weight:700;">${pLabel}</span>
+                <span class="home-fold-meta">${items.length} รายการ</span>
+              </span>
+              <span class="home-fold-right">
+                <strong style="color:${statusColor};">${statusText}</strong>
+                <span class="home-fold-chev">▾</span>
+              </span>
+            </summary>
+            <div class="home-fold-body">
+              <div class="mini-tx-list">${itemsHtml}</div>
+              <div class="net-debt-actions">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-clear-debt="${esc(r.pid)}">✓ เคลียร์ยอด</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-copy-line="${esc(r.pid)}">📋 คัดลอกส่ง LINE</button>
+              </div>
             </div>
-            <div class="net-debt-actions">
-              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-clear-debt="${esc(r.pid)}">✓ เคลียร์ยอดทั้งหมด</button>
-              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-copy-line="${esc(r.pid)}">📋 คัดลอกส่ง LINE</button>
-            </div>
-          </div>`;
+          </details>`;
         }).join('');
         debtBody.querySelectorAll('[data-clear-debt]').forEach(btn => {
-          btn.addEventListener('click', () => clearPersonDebt(btn.dataset.clearDebt));
+          btn.addEventListener('click', (e) => { e.stopPropagation(); clearPersonDebt(btn.dataset.clearDebt); });
         });
         debtBody.querySelectorAll('[data-copy-line]').forEach(btn => {
-          btn.addEventListener('click', () => copyPersonLineSummary(btn.dataset.copyLine));
+          btn.addEventListener('click', (e) => { e.stopPropagation(); copyPersonLineSummary(btn.dataset.copyLine); });
+        });
+        debtBody.querySelectorAll('[data-open-tx-id]').forEach(btn => {
+          btn.addEventListener('click', () => openTxDetail(btn.dataset.openTxId));
         });
       }
     }
-    renderHomeDuePrepCard();
+        renderHomeDuePrepCard();
 
     document.getElementById('homeCardsStrip').innerHTML = state.cards.length ? state.cards.map(c => {
       const b = getCardVisual(c);
@@ -5484,7 +6132,7 @@
   }
 
 
-  // === v1.17: Billing Cycle Precision Helper ===
+  // === v1.22: Billing Cycle Precision Helper ===
   function getTxBillingYM(tx, card) {
     if (!tx || !tx.date || tx.channel === 'cash' || tx.cardId === 'cash' || !card || !card.cutoffDay) {
       return (tx?.date || '').slice(0, 7);
@@ -5654,27 +6302,46 @@
     cardEl.style.display = 'block';
     const totalDueSoon = upcoming.reduce((s, x) => s + x.dueNow, 0);
     if (badgeEl) badgeEl.textContent = `${upcoming.length} บัตร • ${fmtMoneyExact(totalDueSoon)}`;
+
     bodyEl.innerHTML = upcoming.map(x => {
       const cls = x.days <= 3 ? 'urgent' : (x.days <= 7 ? 'soon' : '');
-      const dayTxt = x.days === 0 ? 'ครบกำหนดวันนี้!' : `อีก ${x.days} วัน (วันที่ ${x.c.dueDay})`;
-      return `<div class="due-prep-item ${cls}">
-        <div class="due-prep-head">
-          <div>
+      const dayTxt = x.days === 0 ? 'วันนี้' : `อีก ${x.days} วัน`;
+      const txItemsHtml = x.dueNowTxIds.map(tid => {
+        const tx = state.transactions.find(t => t.id === tid);
+        if (!tx) return '';
+        const unpaidAmt = getTxShares(tx).filter(sp => !sp.reimbursed).reduce((s, sp) => s + parseNum(sp.amount), 0);
+        const cat = getCat(tx.category);
+        return `<button type="button" class="mini-tx-row" data-open-tx-id="${esc(tx.id)}">
+          <span class="mini-tx-left"><span class="mini-tx-ic">${cat.icon}</span><span class="mini-tx-title">${esc(tx.title)}<small>${formatThaiDate(tx.date)}</small></span></span>
+          <span class="mini-tx-amt">${fmtMoneyExact(unpaidAmt)} ›</span>
+        </button>`;
+      }).join('');
+      return `<details class="home-fold ${cls}">
+        <summary class="home-fold-sum">
+          <span class="home-fold-left">
             <span class="bank-badge-pill" style="background:${getCardVisual(x.c).color}; ${getCardVisual(x.c).lightInk ? 'color:#0F172A;' : ''}">${esc(getCardBadgeText(x.c))}</span>
-            <div class="due-prep-sub">${dayTxt} • ${x.dueNowTxIds.length} รายการรอบนี้</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="due-prep-amt">${fmtMoneyExact(x.dueNow)}</div>
-            ${x.nextBill > 0.009 ? `<div class="due-prep-sub" style="color:var(--primary);">บิลเดือนหน้า ${fmtMoneyExact(x.nextBill)}</div>` : ''}
+            <span class="home-fold-meta">${dayTxt} · ${x.dueNowTxIds.length} รายการ</span>
+          </span>
+          <span class="home-fold-right">
+            <strong>${fmtMoneyExact(x.dueNow)}</strong>
+            <span class="home-fold-chev">▾</span>
+          </span>
+        </summary>
+        <div class="home-fold-body">
+          ${x.nextBill > 0.009 ? `<div class="home-fold-note">หลังตัดรอบ → บิลเดือนหน้า ${fmtMoneyExact(x.nextBill)}</div>` : ''}
+          <div class="mini-tx-list">${txItemsHtml}</div>
+          <div class="due-prep-actions">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-payoff-card="${esc(x.c.id)}">✓ จ่ายปิดบิลบัตรนี้</button>
           </div>
         </div>
-        <div class="due-prep-actions">
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-payoff-card="${esc(x.c.id)}">✓ จ่ายปิดบิลบัตรนี้</button>
-        </div>
-      </div>`;
+      </details>`;
     }).join('');
+
     bodyEl.querySelectorAll('[data-payoff-card]').forEach(btn => {
-      btn.addEventListener('click', () => payOffCardBill(btn.dataset.payoffCard));
+      btn.addEventListener('click', (e) => { e.stopPropagation(); payOffCardBill(btn.dataset.payoffCard); });
+    });
+    bodyEl.querySelectorAll('[data-open-tx-id]').forEach(btn => {
+      btn.addEventListener('click', () => openTxDetail(btn.dataset.openTxId));
     });
   }
 
