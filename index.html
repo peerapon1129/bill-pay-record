@@ -2583,18 +2583,33 @@
     --shadow-soft: 0 2px 14px rgba(0, 0, 0, 0.25);
     --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.22);
   }
+  html, body {
+    background: #F4F6F9;
+  }
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    background: #0B1220 !important;
+  }
   body {
     background: var(--bg) !important;
   }
+  /* Exact 100% copy from Delivery Record (rider_log.html lines 2460-2474) */
   .topbar {
-    background: rgba(255, 255, 255, 0.82) !important;
-    backdrop-filter: blur(18px) !important;
-    -webkit-backdrop-filter: blur(18px) !important;
-    border-bottom: 1px solid var(--border) !important;
+    background: #FFFFFF !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: 1px solid #E5EAF0 !important;
     box-shadow: none !important;
+    transition: none !important;
   }
   [data-theme="dark"] .topbar {
-    background: rgba(12, 16, 21, 0.82) !important;
+    background: #0B1220 !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+    transition: none !important;
   }
   .card {
     background: var(--surface) !important;
@@ -4407,7 +4422,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.74</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.75</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5102,7 +5117,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.74</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.75</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -6778,8 +6793,8 @@
     const bgCol = isDark ? '#0B1220' : '#FFFFFF';
     const pageBg = isDark ? '#0B1220' : '#F4F6F9';
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-    document.documentElement.style.backgroundColor = pageBg;
-    document.body.style.backgroundColor = pageBg;
+    document.documentElement.style.setProperty('background-color', pageBg, 'important');
+    document.body.style.setProperty('background-color', pageBg, 'important');
     // Recreate theme-color meta tag so iOS Safari repaints the top status bar immediately (exact copy from Delivery Record)
     document.querySelectorAll('meta[name="theme-color"]').forEach(el => el.remove());
     const newMeta = document.createElement('meta');
@@ -6789,9 +6804,9 @@
     document.head.appendChild(newMeta);
     const topbarEl = document.querySelector('.topbar');
     if (topbarEl) {
-      topbarEl.style.backgroundColor = bgCol;
-      topbarEl.style.backgroundImage = 'none';
-      topbarEl.style.borderBottomColor = isDark ? 'rgba(255, 255, 255, 0.10)' : '#E5EAF0';
+      topbarEl.style.setProperty('background-color', bgCol, 'important');
+      topbarEl.style.setProperty('background-image', 'none', 'important');
+      topbarEl.style.setProperty('border-bottom-color', isDark ? 'rgba(255, 255, 255, 0.10)' : '#E5EAF0', 'important');
       void topbarEl.offsetHeight;
     }
     const tBtn = document.getElementById('themeToggleBtn');
