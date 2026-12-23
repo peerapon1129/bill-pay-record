@@ -1124,7 +1124,7 @@
     color: #fff;
   }
   .emoji-scroll-box {
-    max-height: 210px;
+    max-height: 132px;
     overflow-y: auto;
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -2153,7 +2153,7 @@
 
   /* === v1.2 Fixes: No iOS auto-zoom, Docked Nav (Delivery Record), Audit Date Centering, Trash Warning Pill === */
   @media (max-width: 768px) {
-    /* v1.32: viewport maximum-scale=1.0 prevents iOS zoom without bloating dropdowns */
+    /* v1.34: viewport maximum-scale=1.0 prevents iOS zoom without bloating dropdowns */
   }
   .bottom-nav {
     position: fixed !important;
@@ -2273,7 +2273,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === v1.32: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  /* === v1.34: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
   #syncLockBanner {
     margin: 0 0 12px !important;
     padding: 10px 12px !important;
@@ -2311,7 +2311,7 @@
     background: #B91C1C !important;
   }
 
-  /* === v1.32: Delivery Record 100% Cloud Account Row & Avatar === */
+  /* === v1.34: Delivery Record 100% Cloud Account Row & Avatar === */
   .cloud-account-row {
     display: flex !important;
     align-items: center !important;
@@ -2353,7 +2353,7 @@
     text-overflow: ellipsis;
   }
 
-  /* === v1.32: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
+  /* === v1.34: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
   #themePaletteBtn {
     position: relative !important;
   }
@@ -2422,7 +2422,7 @@
     animation: topPaletteBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
-  /* === v1.32: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
+  /* === v1.34: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
   .nav-glass-thumb {
     transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), background 0.22s ease !important;
   }
@@ -2564,7 +2564,7 @@
     color: var(--text);
   }
 
-  /* === v1.32: Minimal Modern Airy Redesign + Collapsible Home Folds === */
+  /* === v1.34: Minimal Modern Airy Redesign + Collapsible Home Folds === */
   :root {
     --bg: #F6F7F9;
     --surface: #FFFFFF;
@@ -2752,7 +2752,7 @@
   .mini-tx-title small { font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
   .mini-tx-amt { font-size: 12.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
 
-  /* === v1.32: Global Symmetry, Containment & Zero-Overflow Polish === */
+  /* === v1.34: Global Symmetry, Containment & Zero-Overflow Polish === */
   *, *::before, *::after {
     box-sizing: border-box !important;
   }
@@ -2813,7 +2813,7 @@
     width: 100% !important;
     margin-bottom: 10px !important;
   }
-  /* input/select sizing managed cleanly in v1.32 block below */
+  /* input/select sizing managed cleanly in v1.34 block below */
 
   /* Crisp, Compact, Never-Overflowing Buttons */
   .btn {
@@ -3033,7 +3033,7 @@
     padding: 10px 12px 12px !important;
   }
 
-  /* === v1.32: Clean Slim Inputs, Dropdowns & Dead-Center Alignment === */
+  /* === v1.34: Clean Slim Inputs, Dropdowns & Dead-Center Alignment === */
   .input, .select {
     width: 100% !important;
     max-width: 100% !important;
@@ -3130,7 +3130,7 @@
     display: none !important;
   }
 
-  /* === v1.32: Lock Toggle Switch Sizes & Scope .brand === */
+  /* === v1.34: Lock Toggle Switch Sizes & Scope .brand === */
   label.switch {
     position: relative !important;
     display: inline-block !important;
@@ -3178,7 +3178,7 @@
     transform: translate3d(17px, 0, 0) !important;
   }
 
-  /* === v1.32: Topbar Version Badge (Delivery Record 100% exact match) === */
+  /* === v1.34: Topbar Version Badge (Delivery Record 100% exact match) === */
   .topbar .brand h1 {
     display: flex !important;
     align-items: center !important;
@@ -3202,7 +3202,7 @@
     border-color: rgba(255, 255, 255, 0.12);
   }
 
-  /* === v1.32 Forecast, Revolving & Shared Limit === */
+  /* === v1.34 Forecast, Revolving & Shared Limit === */
   .forecast-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3358,7 +3358,7 @@
   }
 
 
-  /* === v1.32 Hide Scrollbars Everywhere (keep scrolling) === */
+  /* === v1.34 Hide Scrollbars Everywhere (keep scrolling) === */
   .cards-strip,
   .emoji-cat-tabs,
   .emoji-scroll-box,
@@ -3381,7 +3381,7 @@
     height: 0 !important;
   }
 
-  /* === v1.32 Spacious 2-Row Transaction Card (fixes crushed/overlapping titles) === */
+  /* === v1.34 Spacious 2-Row Transaction Card (fixes crushed/overlapping titles) === */
   .tx-item.tx-card-2row {
     display: flex !important;
     flex-direction: column !important;
@@ -3491,6 +3491,25 @@
   }
   .tx-bottom-right .reimb-inline {
     margin-top: 0 !important;
+  }
+
+
+  /* === v1.34 Big Clear Emoji Preview Boxes (fixes global .input override) === */
+  #pEmojiCustom,
+  #catEmojiCustom {
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 !important;
+    font-size: 30px !important;
+    line-height: 56px !important;
+    text-align: center !important;
+    border-radius: 14px !important;
+    flex: 0 0 56px !important;
+    background: var(--surface-2) !important;
+    border: 1.5px solid var(--border) !important;
   }
 
 </style>
@@ -3614,7 +3633,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.32</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.34</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -4155,7 +4174,7 @@
       <button type="button" class="btn btn-primary btn-block" id="btnSaveBudget">บันทึกการตั้งค่า</button>
     </div>
 
-    <!-- Revolving Interest & Minimum Payment Defaults (v1.32) -->
+    <!-- Revolving Interest & Minimum Payment Defaults (v1.34) -->
     <details class="settings-fold">
       <summary><span>⚙️ ค่าเริ่มต้นการคิดดอกเบี้ย & ขั้นต่ำ</span></summary>
       <div class="fold-body">
@@ -4287,7 +4306,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.32</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.34</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -4349,7 +4368,7 @@
         <label for="pEmojiCustom"><span>อิโมจิแทนตัวบุคคล <span class="req">*</span></span><span style="font-size:11px; color:var(--text-soft);">เลื่อนเลือกหรือพิมพ์เองได้</span></label>
         <div style="display:flex; align-items:center; gap:8px;">
           <input type="text" class="input" id="pEmojiCustom" maxlength="8" style="text-align:center; font-size:24px; width:74px; height:48px; flex-shrink:0;" value="🧑">
-          <div style="font-size:12px; color:var(--text-muted);">แตะหมวดด้านล่างแล้วเลื่อนหาอิโมจิที่ต้องการได้เลยครับ</div>
+          <div style="flex:1; min-width:0; font-size:12px; line-height:1.45; color:var(--text-muted);">แตะหมวดด้านล่างแล้วเลื่อนหาอิโมจิที่ต้องการได้เลยครับ</div>
         </div>
         <div class="emoji-cat-tabs" id="pEmojiTabs"></div>
         <div class="emoji-scroll-box"><div class="emoji-grid" id="pEmojiGrid"></div></div>
@@ -4389,7 +4408,7 @@
         <label for="catEmojiCustom"><span>อิโมจิหมวดหมู่ <span class="req">*</span></span><span style="font-size:11px; color:var(--text-soft);">เลื่อนเลือกหรือพิมพ์เองได้</span></label>
         <div style="display:flex; align-items:center; gap:8px;">
           <input type="text" class="input" id="catEmojiCustom" maxlength="8" style="text-align:center; font-size:24px; width:74px; height:48px; flex-shrink:0;" value="📦">
-          <div style="font-size:12px; color:var(--text-muted);">แตะหมวดด้านล่างแล้วเลื่อนหาอิโมจิที่ต้องการได้เลยครับ</div>
+          <div style="flex:1; min-width:0; font-size:12px; line-height:1.45; color:var(--text-muted);">แตะหมวดด้านล่างแล้วเลื่อนหาอิโมจิที่ต้องการได้เลยครับ</div>
         </div>
         <div class="emoji-cat-tabs" id="catEmojiTabs"></div>
         <div class="emoji-scroll-box"><div class="emoji-grid" id="catEmojiGrid"></div></div>
@@ -4606,7 +4625,7 @@
 <div class="toast" id="toast"></div>
 
 
-<!-- Card Payment & Statement Calibration Modal (v1.32) -->
+<!-- Card Payment & Statement Calibration Modal (v1.34) -->
 <div class="modal-backdrop" id="cardPayModal">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
@@ -6612,7 +6631,7 @@
   }
 
 
-  // === v1.32: Billing Cycle Precision Helper ===
+  // === v1.34: Billing Cycle Precision Helper ===
   function getTxBillingYM(tx, card) {
     if (!tx || !tx.date || tx.channel === 'cash' || tx.cardId === 'cash' || !card || !card.cutoffDay) {
       return (tx?.date || '').slice(0, 7);
@@ -6651,7 +6670,7 @@
     return { dueNow, nextBill, dueNowTxIds };
   }
 
-  // === v1.32 Shared Limit & Revolving Interest Helpers ===
+  // === v1.34 Shared Limit & Revolving Interest Helpers ===
   function getCalcDefaults() {
     const s = state.settings || {};
     return {
