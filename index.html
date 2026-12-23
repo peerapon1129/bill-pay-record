@@ -968,7 +968,7 @@
     max-width: 90vw;
     text-align: center;
   }
-  .toast.show {
+  .toast.show { pointer-events: auto; display: inline-flex; align-items: center; 
     opacity: 1;
     pointer-events: auto !important;
     cursor: pointer;
@@ -2153,7 +2153,7 @@
 
   /* === v1.2 Fixes: No iOS auto-zoom, Docked Nav (Delivery Record), Audit Date Centering, Trash Warning Pill === */
   @media (max-width: 768px) {
-    /* v1.37: viewport maximum-scale=1.0 prevents iOS zoom without bloating dropdowns */
+    /* v1.50: viewport maximum-scale=1.0 prevents iOS zoom without bloating dropdowns */
   }
   .bottom-nav {
     position: fixed !important;
@@ -2273,7 +2273,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === v1.37: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  /* === v1.50: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
   #syncLockBanner {
     margin: 0 0 12px !important;
     padding: 10px 12px !important;
@@ -2311,7 +2311,7 @@
     background: #B91C1C !important;
   }
 
-  /* === v1.37: Delivery Record 100% Cloud Account Row & Avatar === */
+  /* === v1.50: Delivery Record 100% Cloud Account Row & Avatar === */
   .cloud-account-row {
     display: flex !important;
     align-items: center !important;
@@ -2353,7 +2353,7 @@
     text-overflow: ellipsis;
   }
 
-  /* === v1.37: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
+  /* === v1.50: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
   #themePaletteBtn {
     position: relative !important;
   }
@@ -2422,7 +2422,7 @@
     animation: topPaletteBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
-  /* === v1.37: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
+  /* === v1.50: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
   .nav-glass-thumb {
     transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), background 0.22s ease !important;
   }
@@ -2564,7 +2564,7 @@
     color: var(--text);
   }
 
-  /* === v1.37: Minimal Modern Airy Redesign + Collapsible Home Folds === */
+  /* === v1.50: Minimal Modern Airy Redesign + Collapsible Home Folds === */
   :root {
     --bg: #F6F7F9;
     --surface: #FFFFFF;
@@ -2752,7 +2752,7 @@
   .mini-tx-title small { font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
   .mini-tx-amt { font-size: 12.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
 
-  /* === v1.37: Global Symmetry, Containment & Zero-Overflow Polish === */
+  /* === v1.50: Global Symmetry, Containment & Zero-Overflow Polish === */
   *, *::before, *::after {
     box-sizing: border-box !important;
   }
@@ -2813,7 +2813,7 @@
     width: 100% !important;
     margin-bottom: 10px !important;
   }
-  /* input/select sizing managed cleanly in v1.37 block below */
+  /* input/select sizing managed cleanly in v1.50 block below */
 
   /* Crisp, Compact, Never-Overflowing Buttons */
   .btn {
@@ -3033,7 +3033,7 @@
     padding: 10px 12px 12px !important;
   }
 
-  /* === v1.37: Clean Slim Inputs, Dropdowns & Dead-Center Alignment === */
+  /* === v1.50: Clean Slim Inputs, Dropdowns & Dead-Center Alignment === */
   .input, .select {
     width: 100% !important;
     max-width: 100% !important;
@@ -3130,7 +3130,7 @@
     display: none !important;
   }
 
-  /* === v1.37: Lock Toggle Switch Sizes & Scope .brand === */
+  /* === v1.50: Lock Toggle Switch Sizes & Scope .brand === */
   label.switch {
     position: relative !important;
     display: inline-block !important;
@@ -3178,7 +3178,7 @@
     transform: translate3d(17px, 0, 0) !important;
   }
 
-  /* === v1.37: Topbar Version Badge (Delivery Record 100% exact match) === */
+  /* === v1.50: Topbar Version Badge (Delivery Record 100% exact match) === */
   .topbar .brand h1 {
     display: flex !important;
     align-items: center !important;
@@ -3202,7 +3202,7 @@
     border-color: rgba(255, 255, 255, 0.12);
   }
 
-  /* === v1.37 Forecast, Revolving & Shared Limit === */
+  /* === v1.50 Forecast, Revolving & Shared Limit === */
   .forecast-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3358,7 +3358,7 @@
   }
 
 
-  /* === v1.37 Hide Scrollbars Everywhere (keep scrolling) === */
+  /* === v1.50 Hide Scrollbars Everywhere (keep scrolling) === */
   .cards-strip,
   .emoji-cat-tabs,
   .emoji-scroll-box,
@@ -3381,7 +3381,7 @@
     height: 0 !important;
   }
 
-  /* === v1.37 Spacious 2-Row Transaction Card (fixes crushed/overlapping titles) === */
+  /* === v1.50 Spacious 2-Row Transaction Card (fixes crushed/overlapping titles) === */
   .tx-item.tx-card-2row {
     display: flex !important;
     flex-direction: column !important;
@@ -3494,7 +3494,7 @@
   }
 
 
-  /* === v1.37 Big Clear Emoji Preview Boxes (fixes global .input override) === */
+  /* === v1.50 Big Clear Emoji Preview Boxes (fixes global .input override) === */
   #pEmojiCustom,
   #catEmojiCustom {
     width: 56px !important;
@@ -3512,6 +3512,620 @@
     border: 1.5px solid var(--border) !important;
   }
 
+
+  /* === v1.50 Net Debt Due Date + 3-State Notify === */
+  .debt-scope-seg {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .debt-scope-seg button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s, color 0.16s;
+  }
+  .debt-scope-seg button.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  .debt-notify-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .debt-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .debt-pill.unnotified {
+    background: rgba(245, 158, 11, 0.14);
+    color: #B45309;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  .debt-pill.notified {
+    background: rgba(59, 130, 246, 0.12);
+    color: #1D4ED8;
+    border: 1px solid rgba(59, 130, 246, 0.28);
+  }
+  .mini-tx-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    padding: 4px 0;
+  }
+  .mini-tx-wrap:last-child { border-bottom: none; }
+  .mini-tx-wrap .mini-tx-row {
+    flex: 1;
+    min-width: 0;
+    border-bottom: none !important;
+    padding: 4px 0 !important;
+  }
+  .notify-toggle-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .notify-toggle-btn.is-notified {
+    background: rgba(59, 130, 246, 0.12);
+    color: #1D4ED8;
+    border-color: rgba(59, 130, 246, 0.35);
+  }
+  .notify-toggle-btn:active { transform: scale(0.95); }
+  .debt-future-note {
+    font-size: 11px;
+    color: var(--text-soft);
+    padding: 6px 8px;
+    margin-top: 6px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+  }
+  .debt-act-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .debt-act-row .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 7px 8px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+
+  /* === v1.50 Stacked Notify + Paid Mini Buttons === */
+  .debt-item-acts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+    width: 76px;
+  }
+  .debt-item-acts .notify-toggle-btn,
+  .debt-item-acts .paid-mini-btn {
+    width: 100%;
+    text-align: center;
+    padding: 3px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 7px;
+    line-height: 1.25;
+  }
+  .paid-mini-btn {
+    border: 1px solid rgba(5, 150, 105, 0.35);
+    background: rgba(5, 150, 105, 0.08);
+    color: #047857;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .paid-mini-btn:active { transform: scale(0.95); }
+
+
+  /* === v1.50 Toast Undo Button === */
+  .toast-undo-btn {
+    border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-left: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toast-undo-btn:active { transform: scale(0.95); }
+
+
+  /* === v1.50 Persistent Paid Items Toggle inside Net Debt === */
+  .debt-paid-fold {
+    margin-top: 8px;
+    border-top: 1px dashed var(--border);
+    padding-top: 6px;
+  }
+  .debt-paid-fold > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 3px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .debt-paid-fold > summary::-webkit-details-marker { display: none; }
+  .mini-tx-wrap.is-paid { opacity: 0.72; }
+  .mini-tx-wrap.is-paid .mini-tx-title { text-decoration: line-through; }
+  .paid-mini-btn.is-paid {
+    background: rgba(5, 150, 105, 0.16);
+    border-color: rgba(5, 150, 105, 0.45);
+    color: #065F46;
+  }
+
+
+  /* === v1.50 Unified Net Debt Item Card & Balanced Action Strip === */
+  .home-fold .mini-tx-list {
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .mini-tx-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 13px !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .mini-tx-wrap:last-child {
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .mini-tx-wrap .mini-tx-row {
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 10px 12px 9px !important;
+    gap: 10px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .mini-tx-wrap .mini-tx-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  .mini-tx-wrap .mini-tx-ic {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+  }
+  .mini-tx-wrap .mini-tx-title {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+  }
+  .mini-tx-wrap .mini-tx-title small {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+  }
+  .mini-tx-wrap .mini-tx-amt {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: -0.01em !important;
+    padding-left: 8px !important;
+    padding-right: 2px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+  .mini-tx-wrap .debt-item-acts {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    padding: 7px 10px !important;
+    background: var(--surface-2) !important;
+    border-top: 1px dashed var(--border) !important;
+    align-items: center !important;
+  }
+  .mini-tx-wrap.is-paid .debt-item-acts {
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+  .mini-tx-wrap.is-paid .debt-chip-btn {
+    min-width: 108px;
+  }
+  .debt-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+  }
+  .debt-chip-btn:active { transform: scale(0.97); }
+  .debt-chip-btn.is-notified {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.42);
+    color: #2563EB;
+  }
+  .debt-chip-btn.is-paid {
+    background: rgba(5, 150, 105, 0.12);
+    border-color: rgba(5, 150, 105, 0.45);
+    color: #059669;
+  }
+  .debt-chip-btn .dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 999px;
+    border: 1.5px solid currentColor;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.5px;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .debt-chip-btn.is-notified .dot,
+  .debt-chip-btn.is-paid .dot {
+    background: currentColor;
+    color: #fff;
+  }
+  [data-theme="dark"] .debt-chip-btn.is-notified { color: #60A5FA; }
+  [data-theme="dark"] .debt-chip-btn.is-paid { color: #34D399; }
+
+  /* === v1.50 Comprehensive Polish === */
+  #cardPayModal .modal-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+  #cardPayModal .modal-title > span {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    line-height: 1.25 !important;
+  }
+  #cardPayModal .modal-title .close-x {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+  }
+  /* Item 1: keep due date fully visible on net-debt items */
+  .mini-tx-wrap .mini-tx-title {
+    white-space: normal !important;
+  }
+  .mini-tx-wrap .mini-tx-title-main {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mini-tx-wrap .mini-tx-title small {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 0 4px !important;
+    line-height: 1.35 !important;
+  }
+  .mini-tx-wrap .mini-tx-due {
+    white-space: nowrap !important;
+    font-weight: 600 !important;
+  }
+  /* Item 7: borrowed items show only 1 action button neatly on right */
+  .mini-tx-wrap.single-act .debt-item-acts {
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+  .mini-tx-wrap.single-act .debt-chip-btn {
+    min-width: 112px;
+  }
+  /* Item 4: keep available credit limit on 1 line */
+  #view-log #logCardAvailLabel {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+  #view-log #logCardAvailHint {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+  }
+  /* Item 10: slimmer, neater person & category emojis/chips */
+  .chip-group {
+    gap: 6px !important;
+  }
+  .chip {
+    padding: 4px 9px !important;
+    font-size: 11.5px !important;
+    gap: 4px !important;
+    border-radius: 999px !important;
+  }
+  .chip .chip-emoji,
+  #logOwnerChips .chip,
+  #logCategoryChips .chip {
+    font-size: 11.5px !important;
+    line-height: 1.25 !important;
+  }
+  .tx-badge {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+  }
+  .mini-tx-wrap .mini-tx-ic {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 9px !important;
+    font-size: 14px !important;
+  }
+  /* Item 5: partial payment summary bar & action row */
+  .debt-partial-box {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px dashed rgba(217, 119, 6, 0.35);
+    font-size: 11.5px;
+    color: var(--text);
+  }
+  .debt-partial-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 3px 0;
+  }
+  .debt-partial-del {
+    border: none;
+    background: rgba(220, 38, 38, 0.1);
+    color: #DC2626;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .debt-act-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-top: 8px !important;
+  }
+  .debt-act-row .btn {
+    flex: 1 1 calc(50% - 4px) !important;
+    padding: 7px 8px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+  /* Item 2: LINE preview box */
+  .line-preview-box {
+    width: 100%;
+    min-height: 150px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .line-due-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .line-due-preset-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .line-due-preset-btn.active {
+    background: rgba(var(--primary-rgb), 0.12);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  /* === v1.50 Global Modal Close-X + Compact Transaction Cards === */
+  .modal-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 0 0 12px 0 !important;
+  }
+  .modal-title > span:first-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    line-height: 1.25 !important;
+  }
+  .close-x,
+  .modal-close {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    padding: 0 !important;
+    margin-left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 9px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--surface-2) !important;
+    color: var(--text-soft) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: transform 0.1s ease, background-color 0.15s ease !important;
+  }
+  .close-x:active,
+  .modal-close:active {
+    transform: scale(0.92) !important;
+  }
+  /* Compact 2-row transaction card in รายการที่ตรงเงื่อนไข */
+  .tx-item.tx-card-2row {
+    gap: 5px !important;
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+  }
+  .tx-item.tx-card-2row .tx-top-row {
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .tx-item.tx-card-2row .tx-badge {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    flex-shrink: 0 !important;
+  }
+  .tx-item.tx-card-2row .tx-top-main {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  .tx-item.tx-card-2row .tx-title {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .tx-item.tx-card-2row .tx-amt {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+  }
+  .tx-item.tx-card-2row .tx-bottom-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding-top: 2px !important;
+  }
+  .tx-item.tx-card-2row .tx-meta {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .tx-item.tx-card-2row .bank-badge-pill {
+    font-size: 9.5px !important;
+    padding: 2px 6px !important;
+    white-space: nowrap !important;
+  }
+  .tx-item.tx-card-2row .owner-pill,
+  .tx-item.tx-card-2row .tx-owner-chip {
+    font-size: 9.5px !important;
+    padding: 2px 6px !important;
+    white-space: nowrap !important;
+  }
+  .tx-item.tx-card-2row .tx-bottom-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+  }
+  .tx-item.tx-card-2row .tx-time {
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+  .tx-item.tx-card-2row .reimb-inline-lbl {
+    font-size: 10px !important;
+  }
 </style>
 </head>
 <body>
@@ -3633,7 +4247,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.37</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.50</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -3692,7 +4306,7 @@
         <div class="s" id="kpiTotalLimit">จาก ฿0</div>
       </div>
       <div class="kpi-box clickable" id="kpiCardPending">
-        <div class="k">ยอดรอจ่ายรวม</div>
+        <div class="k">ยังไม่จ่ายเดือนนี้</div>
         <div class="v" id="kpiPendingReimb" style="color:var(--warn);">฿0</div>
         <div class="s" id="kpiPendingCount">0 รายการยังไม่จ่าย</div>
       </div>
@@ -3702,7 +4316,7 @@
         <div class="s" id="kpiNextDueCard">ยังไม่มีบัตร</div>
       </div>
       <div class="kpi-box clickable" id="kpiCardBudget">
-        <div class="k">งบประมาณเดือนนี้</div>
+        <div class="k">งบคงเหลือเดือนนี้</div>
         <div class="v" id="kpiBudgetLeft">฿0</div>
         <div class="s" id="kpiBudgetPct">ตั้งงบในตั้งค่า</div>
       </div>
@@ -3717,8 +4331,12 @@
     </div>
 
     <div class="card" id="homeDebtBalanceCard" style="display:none; margin-bottom:12px;">
-      <div class="card-head" style="margin-bottom:8px;">
-        <h2 class="card-title">⚖️ สรุปยอดสุทธิ (หักลบกันแล้ว)</h2>
+      <div class="card-head" style="margin-bottom:8px; gap:8px; align-items:center;">
+        <h2 class="card-title" style="margin:0; font-size:14.5px;">⚖️ สรุปยอดเรียกเก็บสุทธิ</h2>
+        <div class="debt-scope-seg" id="debtScopeSeg">
+          <button type="button" data-debt-scope="month" class="active">เดือนนี้</button>
+          <button type="button" data-debt-scope="all">ทั้งหมด</button>
+        </div>
       </div>
       <div id="homeDebtBalanceBody"></div>
     </div>
@@ -3761,8 +4379,8 @@
         </div>
 
         <div class="field" id="logCardFieldWrap">
-          <label>
-            <span>เลือกบัตรเครดิต / PayLater <span class="req">*</span></span>
+          <label id="logCardAvailLabel">
+            <span style="white-space:nowrap;">เลือกบัตร / PayLater <span class="req">*</span></span>
             <span id="logCardAvailHint" style="font-weight:700; color:var(--primary);"></span>
           </label>
           <div class="chip-group" id="logCardChips"></div>
@@ -3807,6 +4425,10 @@
               <div class="seg" id="splitTypeSeg" style="margin-bottom:8px;">
                 <button type="button" data-stype="equal" class="active" style="padding:5px; font-size:11.5px;">หารเท่ากัน</button>
                 <button type="button" data-stype="custom" style="padding:5px; font-size:11.5px;">กำหนดยอดเอง</button>
+              </div>
+              <div class="field" style="margin-bottom:8px; margin-top:2px;">
+                <label for="txSplitPayer" style="font-size:11.5px; color:var(--text-soft);">ใครเป็นคนจ่ายเงินบิลนี้?</label>
+                <select class="select" id="txSplitPayer" style="font-size:12.5px;"></select>
               </div>
               <div id="splitRowsList"></div>
               <div class="split-remain" id="splitRemainHint"></div>
@@ -3880,8 +4502,8 @@
   <!-- ============ VIEW 3: SUMMARY & FILTER ============ -->
   <section class="view" id="view-summary">
     <div class="seg" id="summaryPeriodSeg">
-      <button type="button" data-period="month" class="active">รายเดือน</button>
-      <button type="button" data-period="cycle">ตามรอบบิล</button>
+      <button type="button" data-period="cycle" class="active">ตามรอบบิล</button>
+      <button type="button" data-period="month">รายเดือน</button>
       <button type="button" data-period="all">ทั้งหมด</button>
     </div>
 
@@ -3894,7 +4516,11 @@
 
     <div class="month-bar" id="summaryMonthBar">
       <button type="button" id="btnPrevMonth" aria-label="เดือนก่อนหน้า">‹</button>
-      <div class="label" id="summaryMonthLabel">ธันวาคม 2569</div>
+      <div class="label" style="position:relative; display:inline-flex; align-items:center; justify-content:center; gap:5px; cursor:pointer; padding:4px 10px; border-radius:10px;">
+        <span id="summaryMonthLabel">ธันวาคม 2569</span>
+        <span style="font-size:11px; opacity:0.65;">▾</span>
+        <input type="month" id="summaryMonthPicker" aria-label="เลือกเดือนและปี" style="position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; border:0; background:transparent; z-index:2; pointer-events:auto;">
+      </div>
       <button type="button" id="btnNextMonth" aria-label="เดือนถัดไป">›</button>
     </div>
 
@@ -3951,9 +4577,9 @@
     </div>
 
     <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">📊 สรุปสัดส่วน</h2>
-        <div class="seg" style="margin:0; width:auto;" id="chartModeSeg">
+      <div class="card-head" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <h2 class="card-title" style="margin:0;">📊 สรุปสัดส่วน</h2>
+        <div class="seg" style="margin:0; width:100%;" id="chartModeSeg">
           <button type="button" data-cmode="card" class="active" style="padding:5px 8px; font-size:11.5px;">ตามบัตร</button>
           <button type="button" data-cmode="owner" style="padding:5px 8px; font-size:11.5px;">ตามคน</button>
           <button type="button" data-cmode="cat" style="padding:5px 8px; font-size:11.5px;">ตามหมวด</button>
@@ -3964,7 +4590,8 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">👥 ยอดรวมแยกตามคน</h2>
+        <h2 class="card-title" style="margin:0;">👥 ยอดรวมแยกตามคน</h2>
+        <span style="font-size:10.5px; color:var(--text-muted); font-weight:600; white-space:nowrap;">บิลหารนับแยกทุกคน</span>
       </div>
       <div id="summaryByPersonList"></div>
     </div>
@@ -4014,7 +4641,7 @@
 
     <div class="card" id="summaryCalendarCard" style="display:none; margin-bottom:12px;">
       <div class="card-head" style="margin-bottom:6px;">
-        <h2 class="card-title">📅 ปฏิทินรายจ่ายรายเดือน</h2>
+        <h2 class="card-title" style="margin:0;">📅 ปฏิทิน <span id="summaryCalMonthLbl" style="color:var(--primary);"></span></h2>
         <div style="display:flex; gap:8px; font-size:10px; color:var(--text-muted); font-weight:700;">
           <span><span class="cal-dot cutoff" style="display:inline-block; vertical-align:middle; margin-right:2px;"></span>ตัดรอบ</span>
           <span><span class="cal-dot due" style="display:inline-block; vertical-align:middle; margin-right:2px;"></span>จ่าย</span>
@@ -4179,7 +4806,7 @@
       <button type="button" class="btn btn-primary btn-block" id="btnSaveBudget">บันทึกการตั้งค่า</button>
     </div>
 
-    <!-- Revolving Interest & Minimum Payment Defaults (v1.37) -->
+    <!-- Revolving Interest & Minimum Payment Defaults (v1.50) -->
     <details class="settings-fold">
       <summary><span>⚙️ ค่าเริ่มต้นการคิดดอกเบี้ย & ขั้นต่ำ</span></summary>
       <div class="fold-body">
@@ -4288,7 +4915,7 @@
           <button type="button" class="btn btn-secondary btn-sm" id="btnExportJson">สำรองไฟล์ JSON</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btnImportJson">นำเข้าไฟล์ JSON</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-block btn-sm" id="btnExportCsv" style="margin-bottom:8px;">📊 ส่งออกไฟล์ CSV</button>
+        
         <button type="button" class="btn btn-soft-danger btn-block btn-sm" id="btnResetDemoData">ล้างข้อมูลที่บันทึกทั้งหมด</button>
         <input type="file" id="importFileInput" accept=".json" style="display:none;">
       </div>
@@ -4311,7 +4938,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.37</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.50</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -4630,14 +5257,65 @@
 <div class="toast" id="toast"></div>
 
 
-<!-- Card Payment & Statement Calibration Modal (v1.37) -->
+
+<!-- LINE Summary Copy Modal with Due Date Picker (v1.50) -->
+<div class="modal-backdrop" id="lineCopyModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title"><span id="lcModalTitle">📋 ข้อความแจ้งยอด LINE</span><button type="button" class="close-x" data-close="lineCopyModal">✕</button></div>
+    <div class="field">
+      <label for="lcDueDate">ต้องจ่ายไม่เกินวันที่</label>
+      <input type="date" class="input" id="lcDueDate">
+      <div class="line-due-presets" id="lcDuePresets"></div>
+    </div>
+    <div class="field">
+      <label for="lcPreviewText">ตัวอย่างข้อความ (แก้ไขได้ก่อนคัดลอก)</label>
+      <textarea class="line-preview-box" id="lcPreviewText"></textarea>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <button type="button" class="btn btn-secondary" style="flex:1;" data-close="lineCopyModal">ยกเลิก</button>
+      <button type="button" class="btn btn-primary" style="flex:1.6;" id="lcBtnCopy">📋 คัดลอกส่ง LINE</button>
+    </div>
+  </div>
+</div>
+
+<!-- Partial Payment Modal (v1.50) -->
+<div class="modal-backdrop" id="partialPayModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title"><span id="ppModalTitle">💵 บันทึกจ่ายบางส่วน</span><button type="button" class="close-x" data-close="partialPayModal">✕</button></div>
+    <div id="ppSummaryHint" style="font-size:12px; color:var(--text-soft); margin-bottom:10px; line-height:1.45;"></div>
+    <form id="partialPayForm" novalidate>
+      <div class="field">
+        <label for="ppAmount">ยอดที่รับ/จ่ายจริง (บาท) <span class="req">*</span></label>
+        <input type="text" inputmode="decimal" class="input" id="ppAmount" placeholder="เช่น 400" autocomplete="off">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="ppDate">วันที่จ่าย</label>
+          <input type="date" class="input" id="ppDate">
+        </div>
+        <div class="field">
+          <label for="ppNote">หมายเหตุ (ถ้ามี)</label>
+          <input type="text" class="input" id="ppNote" placeholder="เช่น โอนมาก่อนรอบแรก">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button type="button" class="btn btn-secondary" style="flex:1;" data-close="partialPayModal">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary" style="flex:1.5;">บันทึกยอดบางส่วน</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Card Payment & Statement Calibration Modal (v1.50) -->
 <div class="modal-backdrop" id="cardPayModal">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title"><span id="cpModalTitle">บันทึกยอดจ่ายจริง</span><button type="button" class="close-x" data-close="cardPayModal">✕</button></div>
     <div id="cpCardSummary" style="font-size:12px; color:var(--text-soft); margin-bottom:10px; line-height:1.45;"></div>
 
-    <div class="cp-mode-tabs">
+    <div class="cp-mode-tabs" style="display:none;">
       <button type="button" class="cp-mode-btn active" id="cpTabPay" data-cp-mode="pay">💰 บันทึกยอดจ่ายจริง</button>
       <button type="button" class="cp-mode-btn" id="cpTabCalib" data-cp-mode="calib">🧾 ตั้งต้น / เทียบบิลจริง</button>
     </div>
@@ -4882,13 +5560,15 @@
   }
 
   let cloud = loadCloud();
-  let state = loadState(); // { enabled, email, accessToken, expiresAt, lastSync }
+  let state = loadState(); if (!Array.isArray(state.partialPayments)) state.partialPayments = []; // { enabled, email, accessToken, expiresAt, lastSync }
   let tokenClient = null;
   let gisLoaded = false;
 
+  let selectedCalDate = '';
   const ui = {
     tab: 'home',
-    summaryPeriod: 'month',
+    summaryPeriod: 'cycle',
+    debtScope: 'month',
     summaryMonth: '2026-12',
     chartMode: 'card',
     filterOwners: [], // empty = ทุกคน (multi-select)
@@ -4931,7 +5611,18 @@
   let searchTimer = null;
 
   const getBank = (id) => BANKS.find(b => b.id === id) || BANKS[0];
-  const getPayLater = (id) => PAYLATER_PROVIDERS.find(p => p.id === id) || PAYLATER_PROVIDERS[PAYLATER_PROVIDERS.length - 1];
+  function normalizePayLaterId(id, card = null) {
+    const raw = String(id || (card && (card.providerId || card.bankId)) || '').toLowerCase().trim();
+    if (PAYLATER_PROVIDERS.some(p => p.id === raw)) return raw;
+    const hint = (raw + ' ' + String((card && (card.type || card.shortLabel || '')) || '')).toLowerCase();
+    if (hint.includes('tiktok')) return 'tiktokpaylater';
+    if (hint.includes('spay') || hint.includes('shopee')) return 'spaylater';
+    if (hint.includes('laz')) return 'lazpaylater';
+    if (hint.includes('grab')) return 'grabpaylater';
+    if (hint.includes('paynext') || hint.includes('truemoney') || hint.includes('true money')) return 'paynext';
+    return 'custom_pl';
+  }
+  const getPayLater = (id) => PAYLATER_PROVIDERS.find(p => p.id === normalizePayLaterId(id)) || PAYLATER_PROVIDERS[PAYLATER_PROVIDERS.length - 1];
   const CASH_VISUAL = {
     id: 'cash', name: 'เงินสด / โอน', short: 'เงินสด', emoji: '💵',
     color: '#0F766E', dark: '#0D5E57', rgb: '15, 118, 110',
@@ -5062,6 +5753,23 @@
       if (state.settingsHistory.length > 100) state.settingsHistory.length = 100;
     }
     saveState();
+  }
+  function showUndoToast(msg, onUndo) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.innerHTML = `<span>${esc(msg)}</span><button type="button" class="toast-undo-btn" id="toastUndoAction">เลิกทำ</button>`;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    const btn = document.getElementById('toastUndoAction');
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clearTimeout(toastTimer);
+        t.classList.remove('show');
+        if (typeof onUndo === 'function') onUndo();
+      });
+    }
+    toastTimer = setTimeout(() => t.classList.remove('show'), 5200);
   }
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -5703,6 +6411,10 @@
   }
 
   function switchTab(tabName) {
+    if ((ui.activeTab || ui.tab) && (ui.activeTab || ui.tab) !== tabName) {
+      ui.summaryMonth = nowParts().date.slice(0, 7);
+      if (typeof selectedCalDate !== 'undefined') selectedCalDate = '';
+    }
     if (ui.tab === tabName && document.getElementById('view-' + tabName).classList.contains('active')) return;
     if (ui.tab === 'log' && tabName !== 'log' && !bypassLogLeaveGuard) {
       if (!hasLogFormInput()) {
@@ -5998,6 +6710,8 @@
     document.getElementById('kpiRemain').textContent = fmtMoney(remain);
     document.getElementById('kpiTotalLimit').textContent = `จาก ${fmtMoney(totalLimit)}`;
     document.getElementById('kpiPendingReimb').textContent = fmtMoneyExact(pendingSumAll);
+    const pendingMine = activeMonthTxs.reduce((acc, t) => acc + getTxShares(t).filter(sh => !sh.reimbursed && selfIds.has(sh.ownerId)).reduce((x, sp) => { const sh = getShareForOwner(t, sp.ownerId, 'month', ym); return x + (sh ? sh.periodAmount : sp.amount); }, 0), 0);
+    const pendingOthers = Math.max(0, pendingSumAll - pendingMine);
     document.getElementById('kpiPendingCount').textContent = `${fmtInt(pendingTxs.length)} รายการยังไม่จ่าย`;
 
     if (state.cards.length) {
@@ -6070,8 +6784,22 @@
     const debtCard = document.getElementById('homeDebtBalanceCard');
     const debtBody = document.getElementById('homeDebtBalanceBody');
     if (debtCard && debtBody) {
-      const owedToMe = {};
-      const iOwe = {};
+      if (!(ui.openDebtPids instanceof Set)) ui.openDebtPids = new Set();
+      if (!(ui.openPaidPids instanceof Set)) ui.openPaidPids = new Set();
+      if (!(ui.recentlyPaidPids instanceof Set)) ui.recentlyPaidPids = new Set();
+      debtBody.querySelectorAll('details[data-paid-fold-pid]').forEach(el => {
+        if (el.open) ui.openPaidPids.add(el.dataset.paidFoldPid);
+        else ui.openPaidPids.delete(el.dataset.paidFoldPid);
+      });
+      debtBody.querySelectorAll('details[data-debt-pid]').forEach(el => {
+        if (el.open) ui.openDebtPids.add(el.dataset.debtPid);
+        else ui.openDebtPids.delete(el.dataset.debtPid);
+      });
+      const scope = ui.debtScope || 'month';
+      document.querySelectorAll('#debtScopeSeg button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.debtScope === scope);
+      });
+      const pidSet = new Set();
       state.transactions.forEach(tx => {
         const card = state.cards.find(x => x.id === tx.cardId);
         const lenderId = (tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
@@ -6079,60 +6807,115 @@
           : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null);
         getTxShares(tx).forEach(sp => {
           if (sp.reimbursed) return;
-          if (!lenderId && sp.ownerId && sp.ownerId !== 'me') {
-            owedToMe[sp.ownerId] = (owedToMe[sp.ownerId] || 0) + parseNum(sp.amount);
-          } else if (lenderId && sp.ownerId === 'me') {
-            iOwe[lenderId] = (iOwe[lenderId] || 0) + parseNum(sp.amount);
-          }
+          if (!lenderId && sp.ownerId && sp.ownerId !== 'me') pidSet.add(sp.ownerId);
+          else if (lenderId && sp.ownerId === 'me') pidSet.add(lenderId);
         });
       });
-      const allPids = Array.from(new Set([...Object.keys(owedToMe), ...Object.keys(iOwe)]));
-      const netRows = allPids
-        .map(pid => ({ pid, net: (owedToMe[pid] || 0) - (iOwe[pid] || 0), o: owedToMe[pid] || 0, i: iOwe[pid] || 0 }))
-        .filter(r => Math.abs(r.net) > 0.009 || r.o > 0.009 || r.i > 0.009);
+
+      ui.recentlyPaidPids.forEach(pid => pidSet.add(pid));
+      const netRows = Array.from(pidSet).map(pid => {
+        const { activeItems, futureItems, paidItems } = getPersonDebtItems(pid, scope);
+        const owed = activeItems.filter(it => it.dir === '+').reduce((s, it) => s + it.amt, 0);
+        const iOwe = activeItems.filter(it => it.dir === '-').reduce((s, it) => s + it.amt, 0);
+        const net = owed - iOwe;
+        const futureNet = futureItems.filter(it => it.dir === '+').reduce((s, it) => s + it.amt, 0) - futureItems.filter(it => it.dir === '-').reduce((s, it) => s + it.amt, 0);
+        const unnotifiedAmt = activeItems.filter(it => !it.notified).reduce((s, it) => s + it.amt, 0);
+        const notifiedAmt = activeItems.filter(it => it.notified).reduce((s, it) => s + it.amt, 0);
+        const unnotifiedCount = activeItems.filter(it => !it.notified).length;
+        const earliestDue = activeItems.map(it => it.dueDate).filter(Boolean).sort()[0] || '';
+        return { pid, activeItems, futureItems, paidItems: paidItems || [], net, futureNet, unnotifiedAmt, notifiedAmt, unnotifiedCount, earliestDue };
+      }).filter(r => r.activeItems.length > 0 || r.futureItems.length > 0 || (ui.recentlyPaidPids.has(r.pid) && r.paidItems.length > 0));
+
       if (!netRows.length) {
         debtCard.style.display = 'none';
       } else {
         debtCard.style.display = 'block';
         debtBody.innerHTML = netRows.map(r => {
           const p = getPerson(r.pid);
-          const pName = p ? p.name : r.pid;
           const pLabel = p ? `${p.emoji} ${esc(p.name)}` : esc(r.pid);
           const isOwedToMe = r.net > 0.009;
           const isIOwe = r.net < -0.009;
           const statusColor = isOwedToMe ? '#059669' : (isIOwe ? '#D97706' : 'var(--text-muted)');
-          const statusText = isOwedToMe
-            ? `ค้างเรา ${fmtMoneyExact(r.net)}`
-            : (isIOwe ? `คืนให้ ${fmtMoneyExact(Math.abs(r.net))}` : '฿0.00');
+          const pPartials = (state.partialPayments || []).filter(pp => pp.personId === r.pid);
+          const partialSum = pPartials.reduce((s, pp) => s + parseNum(pp.amount), 0);
+          const netAfterPartial = r.net >= 0 ? Math.max(0, r.net - partialSum) : Math.min(0, r.net + partialSum);
+          const statusText = netAfterPartial > 0.009
+            ? `โอนรวม ${fmtMoneyExact(netAfterPartial)}`
+            : (netAfterPartial < -0.009 ? `คืนให้ ${fmtMoneyExact(Math.abs(netAfterPartial))}` : '฿0.00');
+          const partialBoxHtml = pPartials.length > 0
+            ? `<div class="debt-partial-box">
+                <div style="font-weight:700; color:#B45309; margin-bottom:2px;">รับ/จ่ายบางส่วนแล้ว ${fmtMoneyExact(partialSum)} (คงเหลือ ${fmtMoneyExact(Math.abs(netAfterPartial))})</div>
+                ${pPartials.map(pp => `<div class="debt-partial-row"><span>${formatThaiDate(pp.date)}${pp.note ? ' • ' + esc(pp.note) : ''}</span><span style="display:flex; align-items:center; gap:6px;"><strong>${fmtMoneyExact(pp.amount)}</strong><button type="button" class="debt-partial-del" data-del-partial="${esc(pp.id)}">ลบ</button></span></div>`).join('')}
+              </div>`
+            : '';
+          const dueMeta = r.earliestDue ? `ภายใน ${formatThaiDate(r.earliestDue)}` : '';
 
-          const items = [];
-          state.transactions.forEach(tx => {
-            const card = state.cards.find(x => x.id === tx.cardId);
-            const lenderId = (tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
-              ? tx.cashPayerId
-              : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null);
-            getTxShares(tx).forEach(sp => {
-              if (sp.reimbursed) return;
-              const amt = parseNum(sp.amount);
-              if (amt <= 0.009) return;
-              if (!lenderId && sp.ownerId === r.pid) items.push({ tx, amt, dir: '+' });
-              else if (lenderId === r.pid && sp.ownerId === 'me') items.push({ tx, amt, dir: '-' });
-            });
-          });
-          const itemsHtml = items.map(it => {
+          let notifyBar = '';
+          const owedActive = r.activeItems.filter(it => it.dir === '+');
+          if (owedActive.length > 0) {
+            const owNot = owedActive.filter(it => it.notified).reduce((s, it) => s + it.amt, 0);
+            const owUn = owedActive.filter(it => !it.notified).reduce((s, it) => s + it.amt, 0);
+            if (owUn > 0.009 && owNot > 0.009) {
+              notifyBar = `<div class="debt-notify-bar"><span class="debt-pill notified">📣 แจ้งแล้ว ${fmtMoney(owNot)}</span><span class="debt-pill unnotified">⚠️ ยังไม่แจ้ง ${fmtMoney(owUn)}</span></div>`;
+            } else if (owUn > 0.009) {
+              notifyBar = `<div class="debt-notify-bar"><span class="debt-pill unnotified">⚠️ ยังไม่แจ้ง ${owedActive.filter(it => !it.notified).length} รายการ</span></div>`;
+            } else {
+              notifyBar = `<div class="debt-notify-bar"><span class="debt-pill notified">📣 แจ้งครบแล้ว รอโอน</span></div>`;
+            }
+          }
+
+          const itemsHtml = r.activeItems.map(it => {
             const cat = getCat(it.tx.category);
             const col = it.dir === '+' ? '#059669' : '#D97706';
-            return `<button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
-              <span class="mini-tx-left"><span class="mini-tx-ic">${cat.icon}</span><span class="mini-tx-title">${esc(it.tx.title)}<small>${formatThaiDate(it.tx.date)}</small></span></span>
-              <span class="mini-tx-amt" style="color:${col};">${it.dir}${fmtMoneyExact(it.amt)} ›</span>
-            </button>`;
+            const chName = (it.tx.channel === 'cash' || it.tx.cardId === 'cash') ? 'เงินสด' : (it.card ? getCardChipLabel(it.card) : 'บัตร');
+            const dTxt = it.dueDate ? `ครบ ${formatThaiDate(it.dueDate)}` : formatThaiDate(it.tx.date);
+            const showNotifyBtn = it.dir === '+';
+            return `<div class="mini-tx-wrap ${showNotifyBtn ? '' : 'single-act'}">
+              <button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
+                <span class="mini-tx-left"><span class="mini-tx-ic">${cat.icon}</span><span class="mini-tx-title"><span class="mini-tx-title-main">${esc(it.tx.title)}</span><small><span>${esc(chName)}</span><span class="mini-tx-due">• ${dTxt}</span></small></span></span>
+                <span class="mini-tx-amt" style="color:${col};">${it.dir}${fmtMoneyExact(it.amt)}</span>
+              </button>
+              <div class="debt-item-acts">
+                ${showNotifyBtn ? `<button type="button" class="debt-chip-btn ${it.notified ? 'is-notified' : ''}" data-toggle-notify-tx="${esc(it.tx.id)}" data-toggle-notify-owner="${esc(it.sp.ownerId)}" data-toggle-notify-val="${it.notified ? '0' : '1'}"><span class="dot">${it.notified ? '✓' : ''}</span>แจ้งแล้ว</button>` : ''}
+                <button type="button" class="debt-chip-btn" data-toggle-paid-tx="${esc(it.tx.id)}" data-toggle-paid-owner="${esc(it.sp.ownerId)}" data-toggle-paid-val="1" data-toggle-paid-pid="${esc(r.pid)}"><span class="dot"></span>จ่ายแล้ว</button>
+              </div>
+            </div>`;
           }).join('');
 
-          return `<details class="home-fold">
+          const paidFoldHtml = r.paidItems.length > 0
+            ? `<details class="debt-paid-fold" data-paid-fold-pid="${esc(r.pid)}" ${(ui.openPaidPids.has(r.pid) || r.activeItems.length === 0) ? 'open' : ''}>
+                <summary><span>✅ จ่ายแล้ว (${r.paidItems.length} รายการ)</span><span>แตะสลับกลับเป็นรอจ่ายได้ ▾</span></summary>
+                <div class="mini-tx-list" style="margin-top:4px;">
+                  ${r.paidItems.map(it => {
+                    const cat = getCat(it.tx.category);
+                    const chName = (it.tx.channel === 'cash' || it.tx.cardId === 'cash') ? 'เงินสด' : (it.card ? getCardChipLabel(it.card) : 'บัตร');
+                    const dTxt = it.dueDate ? `ครบ ${formatThaiDate(it.dueDate)}` : formatThaiDate(it.tx.date);
+                    return `<div class="mini-tx-wrap is-paid">
+                      <button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
+                        <span class="mini-tx-left"><span class="mini-tx-ic">${cat.icon}</span><span class="mini-tx-title"><span class="mini-tx-title-main">${esc(it.tx.title)}</span><small><span>${esc(chName)}</span><span class="mini-tx-due">• ${dTxt}</span></small></span></span>
+                        <span class="mini-tx-amt" style="color:var(--text-muted);">${it.dir}${fmtMoneyExact(it.amt)}</span>
+                      </button>
+                      <div class="debt-item-acts">
+                        <button type="button" class="debt-chip-btn is-paid" data-toggle-paid-tx="${esc(it.tx.id)}" data-toggle-paid-owner="${esc(it.sp.ownerId)}" data-toggle-paid-val="0" data-toggle-paid-pid="${esc(r.pid)}"><span class="dot">✓</span>จ่ายแล้ว</button>
+                      </div>
+                    </div>`;
+                  }).join('')}
+                </div>
+              </details>`
+            : '';
+
+                    const futureNote = (scope === 'month' && r.futureItems.length > 0)
+            ? `<div class="debt-future-note">รอบถัดไป: ${r.futureItems.length} รายการ (${r.futureNet >= 0 ? '+' : '-'}${fmtMoneyExact(Math.abs(r.futureNet))}) ยังไม่รวมในยอดโอนเดือนนี้</div>`
+            : '';
+
+          return `<details class="home-fold" data-debt-pid="${esc(r.pid)}" ${ui.openDebtPids.has(r.pid) ? 'open' : ''}>
             <summary class="home-fold-sum">
-              <span class="home-fold-left">
-                <span style="font-size:13.5px; font-weight:700;">${pLabel}</span>
-                <span class="home-fold-meta">${items.length} รายการ</span>
+              <span class="home-fold-left" style="flex-direction:column; align-items:flex-start; gap:2px;">
+                <span style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span style="font-size:13.5px; font-weight:700;">${pLabel}</span>
+                  ${dueMeta ? `<span class="home-fold-meta">${dueMeta}</span>` : ''}
+                </span>
+                ${notifyBar}
               </span>
               <span class="home-fold-right">
                 <strong style="color:${statusColor};">${statusText}</strong>
@@ -6140,19 +6923,106 @@
               </span>
             </summary>
             <div class="home-fold-body">
-              <div class="mini-tx-list">${itemsHtml}</div>
-              <div class="net-debt-actions">
-                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-clear-debt="${esc(r.pid)}">✓ เคลียร์ยอด</button>
-                <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-copy-line="${esc(r.pid)}">📋 คัดลอกส่ง LINE</button>
+              <div class="mini-tx-list">${itemsHtml || '<div style="font-size:12px; color:var(--text-soft); padding:4px 0;">ไม่มียอดครบกำหนดเดือนนี้</div>'}</div>
+              ${futureNote}
+              ${partialBoxHtml}
+              ${paidFoldHtml}
+              <div class="debt-act-row">
+                ${r.activeItems.some(it => it.dir === '+') ? `<button type="button" class="btn btn-secondary btn-sm" data-copy-line="${esc(r.pid)}">📋 ส่ง LINE${r.unnotifiedCount > 0 && r.unnotifiedCount < r.activeItems.length ? ` (ยังไม่แจ้ง)` : ''}</button>` : ''}
+                ${r.activeItems.some(it => it.dir === '+' && !it.notified) ? `<button type="button" class="btn btn-secondary btn-sm" data-mark-all-notified="${esc(r.pid)}">📣 แจ้งครบ</button>` : ''}
+                ${r.activeItems.length > 0 ? `<button type="button" class="btn btn-secondary btn-sm" data-partial-pay="${esc(r.pid)}">💵 จ่ายบางส่วน</button>` : ''}
+                ${r.activeItems.length > 0 ? `<button type="button" class="btn btn-primary btn-sm" data-clear-debt="${esc(r.pid)}">✓ เคลียร์</button>` : ''}
               </div>
             </div>
           </details>`;
         }).join('');
+
         debtBody.querySelectorAll('[data-clear-debt]').forEach(btn => {
           btn.addEventListener('click', (e) => { e.stopPropagation(); clearPersonDebt(btn.dataset.clearDebt); });
         });
         debtBody.querySelectorAll('[data-copy-line]').forEach(btn => {
-          btn.addEventListener('click', (e) => { e.stopPropagation(); copyPersonLineSummary(btn.dataset.copyLine); });
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const pid = btn.dataset.copyLine;
+            const { activeItems } = getPersonDebtItems(pid, ui.debtScope || 'month');
+            const hasPartial = activeItems.some(it => !it.notified) && activeItems.some(it => it.notified);
+            copyPersonLineSummary(pid, hasPartial);
+          });
+        });
+        debtBody.querySelectorAll('[data-partial-pay]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPartialPayModal(btn.dataset.partialPay);
+          });
+        });
+        debtBody.querySelectorAll('[data-del-partial]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const ppId = btn.dataset.delPartial;
+            if (!guardWriteAction()) return;
+            state.partialPayments = (state.partialPayments || []).filter(x => x.id !== ppId);
+            saveState();
+            renderAll();
+            showToast('ลบรายการจ่ายบางส่วนแล้ว');
+          });
+        });
+        debtBody.querySelectorAll('[data-mark-all-notified]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const pid = btn.dataset.markAllNotified;
+            const { activeItems } = getPersonDebtItems(pid, ui.debtScope || 'month');
+            activeItems.forEach(it => setShareNotified(it.tx.id, it.sp.ownerId, true));
+            addAudit(`ทำเครื่องหมายแจ้งยอดครบแล้ว: ${getPerson(pid)?.name || pid} (${activeItems.length} รายการ)`, 'tx');
+            renderAll();
+            showToast('ทำเครื่องหมายแจ้งครบแล้ว 📣');
+          });
+        });
+        debtBody.querySelectorAll('details[data-debt-pid]').forEach(el => {
+          el.addEventListener('toggle', () => {
+            if (el.open) ui.openDebtPids.add(el.dataset.debtPid);
+            else ui.openDebtPids.delete(el.dataset.debtPid);
+          });
+        });
+        debtBody.querySelectorAll('details[data-paid-fold-pid]').forEach(el => {
+          el.addEventListener('toggle', () => {
+            if (el.open) ui.openPaidPids.add(el.dataset.paidFoldPid);
+            else ui.openPaidPids.delete(el.dataset.paidFoldPid);
+          });
+        });
+        debtBody.querySelectorAll('[data-toggle-paid-tx]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const tid = btn.dataset.togglePaidTx;
+            const oid = btn.dataset.togglePaidOwner;
+            const pid = btn.dataset.togglePaidPid;
+            const nextVal = btn.dataset.togglePaidVal === '1';
+            const tx = state.transactions.find(t => t.id === tid);
+            if (!tx) return;
+            if (Array.isArray(tx.splits) && tx.splits.length) {
+              const sp = tx.splits.find(s => s.ownerId === oid);
+              if (sp) sp.reimbursed = nextVal;
+              tx.reimbursed = tx.splits.every(s => s.reimbursed);
+            } else {
+              tx.reimbursed = nextVal;
+            }
+            if (pid) {
+              ui.openDebtPids.add(pid);
+              ui.recentlyPaidPids.add(pid);
+            }
+            addAudit(nextVal ? `จ่ายแล้ว: "${tx.title}"` : `สลับกลับรอจ่าย: "${tx.title}"`, 'tx');
+            saveState();
+            renderAll();
+            showToast(nextVal ? 'เปลี่ยนเป็น "จ่ายแล้ว" ✅' : 'ยกเลิกสถานะจ่ายแล้ว');
+          });
+        });
+        debtBody.querySelectorAll('[data-toggle-notify-tx]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const val = btn.dataset.toggleNotifyVal === '1';
+            setShareNotified(btn.dataset.toggleNotifyTx, btn.dataset.toggleNotifyOwner, val);
+            renderAll();
+            showToast(val ? 'เปลี่ยนเป็น "แจ้งแล้ว" 📣' : 'ยกเลิกสถานะแจ้งแล้ว');
+          });
         });
         debtBody.querySelectorAll('[data-open-tx-id]').forEach(btn => {
           btn.addEventListener('click', () => openTxDetail(btn.dataset.openTxId));
@@ -6238,7 +7108,7 @@
     const selCard = state.cards.find(c => c.id === ui.selectedCardId);
     const hint = document.getElementById('logCardAvailHint');
     if (selCard) {
-      const pInfo = getCardPoolInfo(selCard); hint.textContent = pInfo.isShared ? `วงเงินร่วมคงเหลือ ${fmtMoney(pInfo.poolAvail)} / ${fmtMoney(pInfo.poolLimit)}` : `วงเงินคงเหลือ ${fmtMoney(pInfo.poolAvail)}`;
+      const pInfo = getCardPoolInfo(selCard); hint.textContent = pInfo.isShared ? `คงเหลือ ${fmtMoney(pInfo.poolAvail)} / ${fmtMoney(pInfo.poolLimit)}` : `คงเหลือ ${fmtMoney(pInfo.poolAvail)}`;
       hint.style.color = 'var(--log-ink-accent, var(--primary))';
     } else hint.textContent = '';
 
@@ -6278,6 +7148,12 @@
 
     const total = parseNum(document.getElementById('txAmount').value);
     const ids = ui.splitSelectedIds.filter(id => state.people.some(p => p.id === id));
+    const spSel = document.getElementById('txSplitPayer');
+    if (spSel) {
+      const prevP = spSel.value || (ui.splitPayerId || 'me');
+      spSel.innerHTML = state.people.map(p => `<option value="${esc(p.id)}">${p.emoji} ${esc(p.name)}${p.isSelf ? ' (ตัวเอง)' : ''}</option>`).join('');
+      if (state.people.some(p => p.id === prevP)) spSel.value = prevP;
+    }
     const listEl = document.getElementById('splitRowsList');
     const remEl = document.getElementById('splitRemainHint');
 
@@ -6387,6 +7263,8 @@
     document.querySelectorAll('#summaryPeriodSeg button').forEach(b => b.classList.toggle('active', b.dataset.period === ui.summaryPeriod));
     document.getElementById('summaryMonthBar').style.display = ui.summaryPeriod === 'all' ? 'none' : 'flex';
     document.getElementById('summaryMonthLabel').textContent = (ui.summaryPeriod === 'cycle' ? 'รอบบิล ' : '') + formatThaiYM(ui.summaryMonth);
+    const mPick = document.getElementById('summaryMonthPicker');
+    if (mPick && mPick.value !== ui.summaryMonth) mPick.value = ui.summaryMonth;
 
     // Top Card Selector shown across ALL Summary modes (รายเดือน / ตามรอบบิล / ทั้งหมด)
     const cycBox = document.getElementById('cycleTopCardBox');
@@ -6591,7 +7469,8 @@
       ? filtered.map(t => txRowHtml(t, true, { period: ui.summaryPeriod, ym: ui.summaryMonth, focusOwner: focusOwnerForRow })).join('')
       : `<div class="empty-state"><div class="big">🔍</div>ไม่พบรายการที่ตรงเงื่อนไข</div>`;
 
-    updateSummaryChart(filtered);
+    renderSummaryExtras();
+    try { updateSummaryChart(filtered); } catch (e) { console.error(e); }
   }
 
   function updateSummaryChart(txs) {
@@ -6654,11 +7533,10 @@
         }
       }
     });
-    renderSummaryExtras();
   }
 
 
-  // === v1.37: Billing Cycle Precision Helper ===
+  // === v1.50: Billing Cycle Precision Helper ===
   function getTxBillingYM(tx, card) {
     if (!tx || !tx.date || tx.channel === 'cash' || tx.cardId === 'cash' || !card || !card.cutoffDay) {
       return (tx?.date || '').slice(0, 7);
@@ -6675,6 +7553,87 @@
   function getCurrentBillYM() {
     const n = new Date();
     return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  // === v1.50 Actual Due Date & 3-State Notify Helpers ===
+  function getTxActualDueDate(tx, card) {
+    if (!tx) return '';
+    if (tx.channel === 'cash' || tx.cardId === 'cash' || !card || !card.dueDay) {
+      return normDate(tx.date);
+    }
+    const billYM = getTxBillingYM(tx, card); // YYYY-MM of cutoff month
+    const dueYM = (card.cutoffDay && Number(card.dueDay) <= Number(card.cutoffDay)) ? shiftYM(billYM, 1) : billYM;
+    const { y, m } = parseYM(dueYM);
+    const lastDay = new Date(y, m, 0).getDate();
+    const dd = Math.min(Number(card.dueDay), lastDay);
+    return `${y}-${String(m).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+  }
+
+  function isShareNotified(tx, sp) {
+    if (Array.isArray(tx.splits) && tx.splits.length) {
+      const match = tx.splits.find(s => s.ownerId === sp.ownerId);
+      return Boolean(match ? match.notified : tx.notified);
+    }
+    return Boolean(tx.notified);
+  }
+
+  function setShareNotified(txId, ownerId, val) {
+    const tx = state.transactions.find(t => t.id === txId);
+    if (!tx) return;
+    if (Array.isArray(tx.splits) && tx.splits.length && ownerId) {
+      const sp = tx.splits.find(s => s.ownerId === ownerId);
+      if (sp) sp.notified = !!val;
+      tx.notified = tx.splits.every(s => s.notified);
+    } else {
+      tx.notified = !!val;
+    }
+    saveState();
+  }
+
+  function getPersonDebtItems(personId, scope = 'all') {
+    const curYM = nowParts().date.slice(0, 7);
+    const activeItems = [];
+    const futureItems = [];
+    const paidItems = [];
+    state.transactions.forEach(tx => {
+      const card = state.cards.find(x => x.id === tx.cardId);
+      const lenderId = (isTxSplit(tx) && tx.splitPayerId)
+        ? (tx.splitPayerId !== 'me' ? tx.splitPayerId : null)
+        : ((tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
+          ? tx.cashPayerId
+          : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null));
+      const dueDate = getTxActualDueDate(tx, card);
+      const dueYM = dueDate ? dueDate.slice(0, 7) : curYM;
+      getTxShares(tx).forEach(sp => {
+        const amt = parseNum(sp.amount);
+        if (amt <= 0.009) return;
+        let dir = '';
+        if (!lenderId && sp.ownerId === personId) dir = '+';
+        else if (lenderId === personId && sp.ownerId === 'me') dir = '-';
+        if (!dir) return;
+        const entry = {
+          tx,
+          card,
+          sp,
+          amt,
+          dir,
+          dueDate,
+          dueYM,
+          notified: isShareNotified(tx, sp),
+          paid: !!sp.reimbursed
+        };
+        if (sp.reimbursed) {
+          if (scope !== 'month' || dueYM <= curYM) paidItems.push(entry);
+        } else {
+          if (scope === 'month' && dueYM > curYM) futureItems.push(entry);
+          else activeItems.push(entry);
+        }
+      });
+    });
+    activeItems.sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+    futureItems.sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+    paidItems.sort((a, b) => (b.dueDate || '').localeCompare(a.dueDate || ''));
+    return { activeItems, futureItems, paidItems };
   }
 
   function getCardCycleBreakdown(card) {
@@ -6697,7 +7656,7 @@
     return { dueNow, nextBill, dueNowTxIds };
   }
 
-  // === v1.37 Shared Limit & Revolving Interest Helpers ===
+  // === v1.50 Shared Limit & Revolving Interest Helpers ===
   function getCalcDefaults() {
     const s = state.settings || {};
     return {
@@ -6983,7 +7942,7 @@
     cpState = { cardId, mode };
     const fc = getCardForecast(card);
     const rev = card.revolving || {};
-    document.getElementById('cpModalTitle').textContent = `จ่าย / เทียบบิล ${getCardBadgeText(card)}`;
+    document.getElementById('cpModalTitle').textContent = mode === 'calib' ? `ตั้งต้น / เทียบบิล ${getCardBadgeText(card)}` : `บันทึกจ่าย ${getCardBadgeText(card)}`;
     document.getElementById('cpCardSummary').innerHTML = `ดอกเบี้ย <strong>${fc.terms.apr}%/ปี</strong> • ขั้นต่ำ <strong>${fc.terms.minPayRate}%</strong> (ต่ำสุด ${fmtMoney(fc.terms.minPayFloor)}) • ตัดรอบถัดไป <strong>${formatThaiDate(fc.nextCutoffStr)}</strong>`;
 
     document.getElementById('cpPayDate').value = nowParts().date;
@@ -7141,7 +8100,8 @@
           }
           if (touched) count++;
         });
-        addAudit(`เคลียร์ยอดสุทธิทั้งหมดของ ${pName} (${count} รายการ)`, 'tx');
+        state.partialPayments = (state.partialPayments || []).filter(pp => pp.personId !== personId);
+        addAudit(`เคลียร์ยอดเรียกเก็บสุทธิทั้งหมดของ ${pName} (${count} รายการ)`, 'tx');
         saveState();
         renderAll();
         showToast(`เคลียร์ยอดของ ${p ? p.name : personId} แล้ว (${count} รายการ)`);
@@ -7151,39 +8111,113 @@
     );
   }
 
-  function copyPersonLineSummary(personId) {
+  let lcState = { personId: null, onlyUnnotified: false, targetItems: [], dueDates: [] };
+
+  function buildLineMessage(personId, targetItems, chosenDueDate) {
     const p = getPerson(personId);
     const pName = p ? p.name : personId;
-    let owedToMe = 0, iOwe = 0;
-    const lines = [];
-    state.transactions.forEach(tx => {
-      const card = state.cards.find(x => x.id === tx.cardId);
-      const lenderId = (tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
-        ? tx.cashPayerId
-        : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null);
-      getTxShares(tx).forEach(sp => {
-        if (sp.reimbursed) return;
-        const amt = parseNum(sp.amount);
-        if (!lenderId && sp.ownerId === personId && amt > 0.009) {
-          owedToMe += amt;
-          lines.push(`• ${tx.title} (${formatThaiDate(tx.date)}): +${fmtMoneyExact(amt)}`);
-        } else if (lenderId === personId && sp.ownerId === 'me' && amt > 0.009) {
-          iOwe += amt;
-          lines.push(`• ${tx.title} (${formatThaiDate(tx.date)}): -${fmtMoneyExact(amt)}`);
-        }
+    const fmtNoSym = (n) => Math.round(Number(n) || 0) === (Number(n) || 0)
+      ? Math.round(n).toLocaleString('en-US')
+      : Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const chargeItems = targetItems.filter(it => it.dir === '+');
+    const deductItems = targetItems.filter(it => it.dir === '-');
+    const chargeSum = chargeItems.reduce((s, it) => s + it.amt, 0);
+    const deductSum = deductItems.reduce((s, it) => s + it.amt, 0);
+    const partials = (state.partialPayments || []).filter(pp => pp.personId === personId);
+    const partialSum = partials.reduce((s, pp) => s + parseNum(pp.amount), 0);
+    const netTotal = Math.max(0, (chargeSum - deductSum) - partialSum);
+
+    const lines = [`ยอดรวมค่าบัตร - ${pName}`];
+    if (chargeItems.length > 0) {
+      chargeItems.forEach((it, i) => {
+        lines.push(`${i + 1}. ${it.tx.title} - ${fmtNoSym(it.amt)} บาท`);
       });
-    });
-    const net = owedToMe - iOwe;
-    const header = net > 0.009
-      ? `สรุปยอดค้างชำระกับ ${pName}\nยอดสุทธิ: ${pName} ค้างเรา ${fmtMoneyExact(net)}`
-      : (net < -0.009
-        ? `สรุปยอดค้างชำระกับ ${pName}\nยอดสุทธิ: เราต้องคืน ${pName} ${fmtMoneyExact(Math.abs(net))}`
-        : `สรุปยอดกับ ${pName}: เคลียร์กันหมดแล้ว`);
-    const text = lines.length ? `${header}\n\nรายละเอียด:\n${lines.join('\n')}` : header;
-    copyText(text, `คัดลอกข้อความสรุปของ ${pName} สำหรับส่ง LINE แล้ว`);
+    } else {
+      lines.push('ไม่มีรายการเรียกเก็บใหม่');
+    }
+
+    if (deductItems.length > 0) {
+      lines.push('');
+      lines.push('หักยอด');
+      deductItems.forEach((it, i) => {
+        lines.push(`${i + 1}. ${it.tx.title} - ${fmtNoSym(it.amt)} บาท`);
+      });
+    }
+
+    if (partialSum > 0.009) {
+      lines.push('');
+      lines.push(`หักยอดที่จ่ายมาแล้วบางส่วน - ${fmtNoSym(partialSum)} บาท`);
+    }
+
+    lines.push('');
+    if (deductItems.length > 0 || partialSum > 0.009) {
+      lines.push(`สรุปรวมหลังหักยอดคืน ${fmtNoSym(netTotal)} บาท`);
+    } else {
+      lines.push(`สรุปรวม ${fmtNoSym(chargeSum)} บาท`);
+    }
+    if (chosenDueDate) {
+      lines.push(`ต้องจ่ายไม่เกินวันที่ ${formatThaiDate(chosenDueDate)}`);
+    }
+    return lines.join('\n');
   }
 
-  let selectedCalDate = '';
+  function refreshLineCopyPreview() {
+    const dueVal = document.getElementById('lcDueDate')?.value || '';
+    const txt = buildLineMessage(lcState.personId, lcState.targetItems, dueVal);
+    const box = document.getElementById('lcPreviewText');
+    if (box) box.value = txt;
+    document.querySelectorAll('#lcDuePresets .line-due-preset-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.presetDue === dueVal);
+    });
+  }
+
+  function copyPersonLineSummary(personId, onlyUnnotified = false) {
+    const p = getPerson(personId);
+    const pName = p ? p.name : personId;
+    const scope = ui.debtScope || 'month';
+    const { activeItems } = getPersonDebtItems(personId, scope);
+    const targetItems = onlyUnnotified ? activeItems.filter(it => !it.notified || it.dir === '-') : activeItems;
+    const chargeCheck = targetItems.filter(it => it.dir === '+');
+    if (!chargeCheck.length && !targetItems.length) {
+      showToast(onlyUnnotified ? 'ทุกรายการแจ้งไปแล้วครับ' : 'ไม่มียอดค้าง');
+      return;
+    }
+    const dueDates = [...new Set(targetItems.map(it => it.dueDate).filter(Boolean))].sort();
+    lcState = { personId, onlyUnnotified, targetItems, dueDates };
+    document.getElementById('lcModalTitle').textContent = `📋 แจ้งยอด LINE • ${pName}`;
+    const dueInput = document.getElementById('lcDueDate');
+    dueInput.value = dueDates[0] || nowParts().date;
+    const presetsEl = document.getElementById('lcDuePresets');
+    presetsEl.innerHTML = dueDates.map(d => `<button type="button" class="line-due-preset-btn" data-preset-due="${esc(d)}">${formatThaiDate(d)}</button>`).join('');
+    presetsEl.querySelectorAll('[data-preset-due]').forEach(b => {
+      b.addEventListener('click', () => {
+        dueInput.value = b.dataset.presetDue;
+        refreshLineCopyPreview();
+      });
+    });
+    dueInput.onchange = refreshLineCopyPreview;
+    refreshLineCopyPreview();
+    openModal('lineCopyModal');
+  }
+
+  let ppTargetPid = null;
+  function openPartialPayModal(personId) {
+    if (!guardWriteAction()) return;
+    ppTargetPid = personId;
+    const p = getPerson(personId);
+    const pName = p ? p.name : personId;
+    const { activeItems } = getPersonDebtItems(personId, ui.debtScope || 'month');
+    const net = activeItems.reduce((s, it) => s + (it.dir === '+' ? it.amt : -it.amt), 0);
+    const prevPartial = (state.partialPayments || []).filter(pp => pp.personId === personId).reduce((s, pp) => s + parseNum(pp.amount), 0);
+    const remain = Math.max(0, Math.abs(net) - prevPartial);
+    document.getElementById('ppModalTitle').textContent = `💵 จ่ายบางส่วน • ${pName}`;
+    document.getElementById('ppSummaryHint').textContent = `ยอดค้างสุทธิ ${fmtMoneyExact(Math.abs(net))}${prevPartial > 0 ? ` • จ่ายบางส่วนแล้ว ${fmtMoneyExact(prevPartial)}` : ''} • คงเหลือ ${fmtMoneyExact(remain)}`;
+    document.getElementById('ppAmount').value = '';
+    document.getElementById('ppDate').value = nowParts().date;
+    document.getElementById('ppNote').value = '';
+    openModal('partialPayModal');
+  }
 
   function renderHomeDuePrepCard() {
     const cardEl = document.getElementById('homeDuePrepCard');
@@ -7373,20 +8407,24 @@
       }
     }
 
-    // 3. Monthly Expense Calendar
+    // 3. Monthly Expense Calendar (always visible in Summary & auto-selects today!)
     if (calCard) {
-      if (!isMonthMode) {
-        calCard.style.display = 'none';
-      } else {
-        calCard.style.display = 'block';
-        const { y, m } = parseYM(ym);
-        const firstDow = new Date(y, m - 1, 1).getDay();
-        const daysInMonth = new Date(y, m, 0).getDate();
-        const todayStr = nowParts().date;
+      calCard.style.display = 'block';
+      const calYm = isMonthMode ? ym : nowParts().date.slice(0, 7);
+      const calLblEl = document.getElementById('summaryCalMonthLbl');
+      if (calLblEl) calLblEl.textContent = formatThaiYM(calYm);
+      const { y, m } = parseYM(calYm);
+      const firstDow = new Date(y, m - 1, 1).getDay();
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const todayStr = nowParts().date;
+      if (!selectedCalDate || !selectedCalDate.startsWith(calYm)) {
+        selectedCalDate = todayStr.startsWith(calYm) ? todayStr : `${calYm}-01`;
+      }
+      {
         const dayTotals = {};
         const dayCounts = {};
         state.transactions.forEach(t => {
-          const amt = getTxMonthAmt(t, ym);
+          const amt = getTxMonthAmt(t, calYm);
           if (amt <= 0.0001) return;
           const d = getTxDay(t);
           if (d >= 1 && d <= daysInMonth) {
@@ -7425,7 +8463,7 @@
         });
 
         const det = document.getElementById('summaryCalDetail');
-        if (selectedCalDate && selectedCalDate.startsWith(ym)) {
+        if (selectedCalDate && selectedCalDate.startsWith(calYm)) {
           const dNum = Number(selectedCalDate.slice(8, 10));
           const dayTxs = state.transactions.filter(t => t.date === selectedCalDate);
           const cutCards = state.cards.filter(c => Number(c.cutoffDay) === dNum);
@@ -7500,7 +8538,7 @@
           ${pInfo.isShared && pInfo.rootCard?.id !== c.id ? `<div style="margin-top:6px; font-size:11px; opacity:0.9;">🔗 ใช้วงเงินร่วมกับบัตรหลัก: <strong>${esc(getCardBadgeText(pInfo.rootCard))}</strong></div>` : ''}
           ${c.note ? `<div style="margin-top:8px; font-size:11.5px; opacity:0.9;">📌 ${esc(c.note)}</div>` : ''}
           <div class="cc-actions">
-            ${!pl ? `<button type="button" class="cc-act-btn" data-card-pay="${esc(c.id)}">💰 บันทึกจ่าย</button>` : ''}
+            ${!pl ? `<button type="button" class="cc-act-btn" data-card-pay="${esc(c.id)}">💰 บันทึกจ่าย</button><button type="button" class="cc-act-btn" data-card-calib="${esc(c.id)}">🧾 เทียบบิล</button>` : ''}
             <button type="button" class="cc-act-btn" data-card-tx="${esc(c.id)}">🧾 รายการ</button>
             <button type="button" class="cc-act-btn" data-card-edit="${esc(c.id)}">✏️ แก้ไข</button>
             <button type="button" class="cc-act-btn" data-card-del="${esc(c.id)}">🗑 ลบ</button>
@@ -7983,7 +9021,7 @@
       return;
     }
     if (pl) {
-      const p = getPayLater(document.getElementById('cProvider').value || 'spaylater');
+      const p = getPayLater(document.getElementById('cProvider').value || 'custom_pl');
       document.getElementById('cardLivePreview').innerHTML = `
         <div class="cc-full ${p.lightInk ? 'light-ink' : ''}" style="background:${p.grad}; margin:0; padding:14px;">
           <div class="cc-full-top">
@@ -8036,7 +9074,7 @@
       ui.cardModalKind = isCash(c) ? 'cash' : (isPayLater(c) ? 'paylater' : 'credit');
       document.getElementById('cardModalTitle').textContent = isPayLater(c) ? 'แก้ไขวงเงิน PayLater' : 'แก้ไขบัตรเครดิต';
       cBank.value = c.bankId || 'kbank';
-      cProv.value = c.providerId || 'spaylater';
+      cProv.value = normalizePayLaterId(c.providerId || c.bankId, c);
       document.getElementById('cType').value = c.type || '';
       document.getElementById('cShortLabel').value = c.shortLabel || '';
       document.getElementById('cLast4').value = c.last4 || '';
@@ -8095,7 +9133,9 @@
         }).join('') : ''}
         <div class="setting-row"><span class="desc">หมวดหมู่</span><span class="lbl">${cat.icon} ${esc(cat.name)}</span></div>
         <div class="setting-row"><span class="desc">รูปแบบการจ่าย</span><span class="lbl">${(tx.channel === 'cash' || tx.cardId === 'cash') ? 'เงินสด/โอน' : (() => { const info = getInstallmentInfo(tx, ui.summaryMonth); return info ? `ผ่อน ${info.total} งวด (${fmtMoneyExact(info.monthlyAmt)}/ด.) • งวด ${Math.max(1, Math.min(info.total, info.index))}/${info.total}` : 'รูดเต็มจำนวน'; })()}</span></div>
+        ${isTxSplit(tx) ? `<div class="setting-row"><span class="desc">คนจ่ายเงินบิลนี้</span><span class="lbl">${(() => { const sp = getPerson(tx.splitPayerId || 'me'); return sp ? `${sp.emoji} ${esc(sp.name)}` : 'ตัวเอง'; })()}</span></div>` : ''}
         ${!isTxSplit(tx) ? `<div class="setting-row"><span class="desc">สถานะการจ่าย</span><span class="tx-tag ${tx.reimbursed ? 'ok' : 'warn'}">${tx.reimbursed ? '✓ จ่ายแล้ว' : '⏳ ยังไม่จ่าย'}</span></div>` : ''}
+        ${(!isTxSplit(tx) && !owner.isSelf) ? `<div class="setting-row"><span class="desc">สถานะแจ้งยอด</span><span class="tx-tag ${tx.notified ? 'ok' : 'warn'}">${tx.notified ? '📣 แจ้งแล้ว' : 'ยังไม่แจ้ง'}</span></div>` : ''}
         ${tx.cashback > 0 ? `<div class="setting-row"><span class="desc">เครดิตเงินคืน</span><span class="lbl" style="color:var(--ok);">+${fmtMoneyExact(tx.cashback)}</span></div>` : ''}
         ${tx.note ? `<div class="setting-row"><span class="desc">หมายเหตุ</span><span class="lbl" style="text-align:right;">${esc(tx.note)}</span></div>` : ''}
       </div>
@@ -8129,6 +9169,7 @@
         ui.ownerMode = 'split';
         ui.splitType = 'custom';
         ui.splitSelectedIds = tx.splits.map(sp => sp.ownerId);
+        ui.splitPayerId = tx.splitPayerId || 'me';
         ui.splitCustomAmounts = {};
         tx.splits.forEach(sp => { ui.splitCustomAmounts[sp.ownerId] = fmtInputComma(sp.amount, true); });
       } else {
@@ -8474,6 +9515,11 @@
       openCardPayModal(cardPay.dataset.cardPay, 'pay');
       return;
     }
+    const cardCalib = e.target.closest('[data-card-calib]');
+    if (cardCalib) {
+      openCardPayModal(cardCalib.dataset.cardCalib, 'calib');
+      return;
+    }
 
     const cardEdit = e.target.closest('[data-card-edit]');
     if (cardEdit) { openCardModal(cardEdit.dataset.cardEdit); return; }
@@ -8665,6 +9711,7 @@
       category: ui.selectedCatId,
       amount: totalAmt,
       ownerId: finalOwnerId,
+      splitPayerId: (ui.ownerMode === 'split') ? (document.getElementById('txSplitPayer')?.value || 'me') : null,
       reimbursed: finalReimb,
       splits: finalSplits,
       payType,
@@ -8922,8 +9969,22 @@
 
   // Summary Filters (debounced search for buttery smoothness)
   document.querySelectorAll('#summaryPeriodSeg button').forEach(b => b.addEventListener('click', () => { ui.summaryPeriod = b.dataset.period; renderSummary(); }));
-  document.getElementById('btnPrevMonth').addEventListener('click', () => { ui.summaryMonth = shiftYM(ui.summaryMonth, -1); renderSummary(); });
-  document.getElementById('btnNextMonth').addEventListener('click', () => { ui.summaryMonth = shiftYM(ui.summaryMonth, 1); renderSummary(); });
+  document.querySelectorAll('#debtScopeSeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.debtScope = btn.dataset.debtScope;
+      renderHome();
+    });
+  });
+  document.getElementById('btnPrevMonth').addEventListener('click', () => { ui.summaryMonth = shiftYM(ui.summaryMonth, -1); selectedCalDate = ''; renderSummary(); });
+  document.getElementById('btnNextMonth').addEventListener('click', () => { ui.summaryMonth = shiftYM(ui.summaryMonth, 1); selectedCalDate = ''; renderSummary(); });
+  document.getElementById('summaryMonthPicker')?.addEventListener('change', (e) => {
+    const val = (e.target.value || '').trim();
+    if (/^\d{4}-\d{2}$/.test(val)) {
+      ui.summaryMonth = val;
+      selectedCalDate = '';
+      renderSummary();
+    }
+  });
   /* handled by unified top card chips */
   document.getElementById('filterCategory').addEventListener('change', (e) => { ui.filterCategory = e.target.value; renderSummary(); });
   document.getElementById('filterStatus').addEventListener('change', (e) => { ui.filterStatus = e.target.value; renderSummary(); });
@@ -9445,7 +10506,7 @@
     reader.readAsText(file);
     e.target.value = '';
   });
-  document.getElementById('btnExportCsv').addEventListener('click', () => {
+  document.getElementById('btnExportCsv')?.addEventListener('click', () => {
     const header = ['วันที่','เวลา','บัตร','รายการ','หมวดหมู่','ยอดเงิน','เจ้าของยอด','สถานะการจ่าย','รูปแบบ','หมายเหตุ'];
     const rows = state.transactions.map(t => {
       const c = state.cards.find(x => x.id === t.cardId);
@@ -9638,6 +10699,70 @@
   // Boot
   applyTheme();
   updateSyncUI();
+  // v1.50 LINE Copy & Partial Payment listeners
+  document.getElementById('lcBtnCopy')?.addEventListener('click', () => {
+    const msg = document.getElementById('lcPreviewText')?.value || '';
+    const { personId, targetItems } = lcState;
+    const p = getPerson(personId);
+    const pName = p ? p.name : personId;
+    const finishMark = () => {
+      const unnotifiedCharge = targetItems.filter(it => it.dir === '+' && !it.notified);
+      if (unnotifiedCharge.length > 0) {
+        askConfirm(
+          'ทำเครื่องหมาย "แจ้งแล้ว" เลยไหม?',
+          `เปลี่ยนสถานะ ${unnotifiedCharge.length} รายการของ ${pName} เป็น "แจ้งแล้ว" เพื่อจะได้ไม่ลืมยอดอื่นที่ยังไม่แจ้ง`,
+          () => {
+            unnotifiedCharge.forEach(it => setShareNotified(it.tx.id, it.sp.ownerId, true));
+            addAudit(`แจ้งยอดแล้ว: ${pName} (${unnotifiedCharge.length} รายการ)`, 'tx');
+            renderAll();
+            showToast('ทำเครื่องหมายแจ้งแล้วเรียบร้อย 📣');
+          },
+          'เปลี่ยนเป็นแจ้งแล้ว',
+          'btn-primary',
+          'ไว้ทีหลัง'
+        );
+      }
+    };
+    closeModal('lineCopyModal');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(() => {
+        showToast('คัดลอกข้อความส่ง LINE แล้ว 📋');
+        setTimeout(finishMark, 220);
+      }).catch(() => {
+        showToast('คัดลอกไม่สำเร็จ กรุณากดคัดลอกจากกล่องข้อความเองครับ');
+      });
+    } else {
+      showToast('คัดลอกข้อความแล้ว 📋');
+      setTimeout(finishMark, 220);
+    }
+  });
+
+  document.getElementById('partialPayForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!guardWriteAction() || !ppTargetPid) return;
+    const amt = parseNum(document.getElementById('ppAmount').value);
+    if (amt <= 0) {
+      showToast('กรุณากรอกยอดเงินที่มากกว่า 0');
+      return;
+    }
+    const date = normDate(document.getElementById('ppDate').value || nowParts().date);
+    const note = document.getElementById('ppNote').value.trim();
+    if (!Array.isArray(state.partialPayments)) state.partialPayments = [];
+    state.partialPayments.push({
+      id: 'pp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      personId: ppTargetPid,
+      amount: amt,
+      date,
+      note
+    });
+    const p = getPerson(ppTargetPid);
+    addAudit(`บันทึกจ่ายบางส่วน ${p ? p.name : ppTargetPid}: ${fmtMoneyExact(amt)}`, 'tx');
+    saveState();
+    closeModal('partialPayModal');
+    renderAll();
+    showToast(`บันทึกยอดบางส่วน ${fmtMoneyExact(amt)} แล้ว ✅`);
+  });
+
   renderAll();
   syncTopbarHeight();
   if (!getAppMode() && !cloud.enabled) showWelcomeGate();
