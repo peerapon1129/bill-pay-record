@@ -2613,9 +2613,9 @@
   }
   .card {
     background: var(--surface) !important;
-    border: 1px solid var(--border) !important;
+    border: 1px solid var(--border);
     border-radius: 18px !important;
-    box-shadow: var(--shadow-card) !important;
+    box-shadow: var(--shadow-card);
     padding: 15px !important;
     margin-bottom: 12px !important;
   }
@@ -2638,9 +2638,9 @@
   }
   .kpi-box {
     border-radius: 16px !important;
-    border: 1px solid var(--border) !important;
+    border: 1px solid var(--border);
     background: var(--surface) !important;
-    box-shadow: var(--shadow-card) !important;
+    box-shadow: var(--shadow-card);
     padding: 13px !important;
   }
   .tx-item {
@@ -4302,38 +4302,58 @@
   }
   .mc-row strong { font-variant-numeric: tabular-nums; }
 
-  /* === Restored Glowing Alerts (Delivery Record concept) === */
+  /* === Restored Glowing Alerts (Delivery Record concept, zero !important blocking keyframes) === */
+  @keyframes cardRedGlow {
+    0%, 100% {
+      border-color: rgba(239, 68, 68, 0.75);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22), 0 4px 12px rgba(239, 68, 68, 0.20);
+    }
+    50% {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.42), 0 6px 24px rgba(239, 68, 68, 0.48);
+    }
+  }
+  @keyframes cardAmberGlow {
+    0%, 100% {
+      border-color: rgba(245, 158, 11, 0.70);
+      box-shadow: 0 0 0 1.5px rgba(245, 158, 11, 0.22), 0 3px 10px rgba(245, 158, 11, 0.16);
+    }
+    50% {
+      border-color: #FBBF24;
+      box-shadow: 0 0 0 4.5px rgba(245, 158, 11, 0.40), 0 6px 22px rgba(245, 158, 11, 0.38);
+    }
+  }
   .kpi-box.glow-danger,
   .card.glow-danger,
   .alert-banner.danger {
-    border: 1.5px solid #EF4444 !important;
+    border-width: 1.5px;
+    border-style: solid;
+    border-color: #EF4444;
     background: #FEF2F2 !important;
-    animation: cardRedGlow 1.8s ease-in-out infinite !important;
+    animation: cardRedGlow 1.75s ease-in-out infinite !important;
+    will-change: box-shadow, border-color;
   }
   [data-theme="dark"] .kpi-box.glow-danger,
   [data-theme="dark"] .card.glow-danger,
   [data-theme="dark"] .alert-banner.danger {
-    border-color: #F87171 !important;
+    border-color: #F87171;
     background: rgba(127, 29, 29, 0.28) !important;
   }
   .kpi-box.glow-warn,
   .card.glow-warn,
   .alert-banner.warn {
-    border: 1.5px solid rgba(245, 158, 11, 0.78) !important;
+    border-width: 1.5px;
+    border-style: solid;
+    border-color: rgba(245, 158, 11, 0.78);
     background: #FFFBEB !important;
-    animation: cardAmberGlow 2.1s ease-in-out infinite !important;
+    animation: cardAmberGlow 2.0s ease-in-out infinite !important;
+    will-change: box-shadow, border-color;
   }
   [data-theme="dark"] .kpi-box.glow-warn,
   [data-theme="dark"] .card.glow-warn,
   [data-theme="dark"] .alert-banner.warn {
-    border-color: #FBBF24 !important;
+    border-color: #FBBF24;
     background: rgba(180, 83, 9, 0.20) !important;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .kpi-box.glow-danger, .card.glow-danger, .alert-banner.danger,
-    .kpi-box.glow-warn, .card.glow-warn, .alert-banner.warn {
-      animation: none !important;
-    }
   }
 </style>
 </head>
@@ -4456,7 +4476,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.77</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.78</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5151,7 +5171,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.77</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.78</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
