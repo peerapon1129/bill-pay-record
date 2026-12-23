@@ -2153,7 +2153,7 @@
 
   /* === v1.2 Fixes: No iOS auto-zoom, Docked Nav (Delivery Record), Audit Date Centering, Trash Warning Pill === */
   @media (max-width: 768px) {
-    /* v1.29: viewport maximum-scale=1.0 prevents iOS zoom without bloating dropdowns */
+    /* v1.31: viewport maximum-scale=1.0 prevents iOS zoom without bloating dropdowns */
   }
   .bottom-nav {
     position: fixed !important;
@@ -2273,7 +2273,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === v1.29: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  /* === v1.31: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
   #syncLockBanner {
     margin: 0 0 12px !important;
     padding: 10px 12px !important;
@@ -2311,7 +2311,7 @@
     background: #B91C1C !important;
   }
 
-  /* === v1.29: Delivery Record 100% Cloud Account Row & Avatar === */
+  /* === v1.31: Delivery Record 100% Cloud Account Row & Avatar === */
   .cloud-account-row {
     display: flex !important;
     align-items: center !important;
@@ -2353,7 +2353,7 @@
     text-overflow: ellipsis;
   }
 
-  /* === v1.29: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
+  /* === v1.31: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
   #themePaletteBtn {
     position: relative !important;
   }
@@ -2422,7 +2422,7 @@
     animation: topPaletteBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
-  /* === v1.29: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
+  /* === v1.31: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
   .nav-glass-thumb {
     transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), background 0.22s ease !important;
   }
@@ -2564,7 +2564,7 @@
     color: var(--text);
   }
 
-  /* === v1.29: Minimal Modern Airy Redesign + Collapsible Home Folds === */
+  /* === v1.31: Minimal Modern Airy Redesign + Collapsible Home Folds === */
   :root {
     --bg: #F6F7F9;
     --surface: #FFFFFF;
@@ -2752,7 +2752,7 @@
   .mini-tx-title small { font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
   .mini-tx-amt { font-size: 12.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
 
-  /* === v1.29: Global Symmetry, Containment & Zero-Overflow Polish === */
+  /* === v1.31: Global Symmetry, Containment & Zero-Overflow Polish === */
   *, *::before, *::after {
     box-sizing: border-box !important;
   }
@@ -2813,7 +2813,7 @@
     width: 100% !important;
     margin-bottom: 10px !important;
   }
-  /* input/select sizing managed cleanly in v1.29 block below */
+  /* input/select sizing managed cleanly in v1.31 block below */
 
   /* Crisp, Compact, Never-Overflowing Buttons */
   .btn {
@@ -3033,7 +3033,7 @@
     padding: 10px 12px 12px !important;
   }
 
-  /* === v1.29: Clean Slim Inputs, Dropdowns & Dead-Center Alignment === */
+  /* === v1.31: Clean Slim Inputs, Dropdowns & Dead-Center Alignment === */
   .input, .select {
     width: 100% !important;
     max-width: 100% !important;
@@ -3130,7 +3130,7 @@
     display: none !important;
   }
 
-  /* === v1.29: Lock Toggle Switch Sizes & Scope .brand === */
+  /* === v1.31: Lock Toggle Switch Sizes & Scope .brand === */
   label.switch {
     position: relative !important;
     display: inline-block !important;
@@ -3178,7 +3178,7 @@
     transform: translate3d(17px, 0, 0) !important;
   }
 
-  /* === v1.29: Topbar Version Badge (Delivery Record 100% exact match) === */
+  /* === v1.31: Topbar Version Badge (Delivery Record 100% exact match) === */
   .topbar .brand h1 {
     display: flex !important;
     align-items: center !important;
@@ -3202,7 +3202,7 @@
     border-color: rgba(255, 255, 255, 0.12);
   }
 
-  /* === v1.29 Forecast, Revolving & Shared Limit === */
+  /* === v1.31 Forecast, Revolving & Shared Limit === */
   .forecast-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3358,7 +3358,7 @@
   }
 
 
-  /* === v1.29 Hide Scrollbars Everywhere (keep scrolling) === */
+  /* === v1.31 Hide Scrollbars Everywhere (keep scrolling) === */
   .cards-strip,
   .emoji-cat-tabs,
   .emoji-scroll-box,
@@ -3381,7 +3381,7 @@
     height: 0 !important;
   }
 
-  /* === v1.29 Spacious 2-Row Transaction Card (fixes crushed/overlapping titles) === */
+  /* === v1.31 Spacious 2-Row Transaction Card (fixes crushed/overlapping titles) === */
   .tx-item.tx-card-2row {
     display: flex !important;
     flex-direction: column !important;
@@ -3614,7 +3614,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.29</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.31</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -4155,7 +4155,7 @@
       <button type="button" class="btn btn-primary btn-block" id="btnSaveBudget">บันทึกการตั้งค่า</button>
     </div>
 
-    <!-- Revolving Interest & Minimum Payment Defaults (v1.29) -->
+    <!-- Revolving Interest & Minimum Payment Defaults (v1.31) -->
     <details class="settings-fold">
       <summary><span>⚙️ ค่าเริ่มต้นการคิดดอกเบี้ย & ขั้นต่ำ</span></summary>
       <div class="fold-body">
@@ -4287,7 +4287,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.29</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.31</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -4467,7 +4467,7 @@
         <label for="cSharedLimitWith"><span>ใช้วงเงินร่วมกับบัตรอื่น</span><span style="font-size:11px; color:var(--text-soft);">กันยอดวงเงินรวมเบิ้ล</span></label>
         <div style="position:relative;">
           <select class="select" id="cSharedLimitWith">
-            <option value="">แยกวงเงินเฉพาะใบนี้</option>
+            <option value="">เป็นบัตรหลัก (วงเงินหลักของตัวเอง)</option>
           </select>
           <div id="cSharedLimitTapGuard" style="display:none; position:absolute; inset:0; cursor:pointer; z-index:2; border-radius:12px;"></div>
         </div>
@@ -4606,7 +4606,7 @@
 <div class="toast" id="toast"></div>
 
 
-<!-- Card Payment & Statement Calibration Modal (v1.29) -->
+<!-- Card Payment & Statement Calibration Modal (v1.31) -->
 <div class="modal-backdrop" id="cardPayModal">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
@@ -6612,7 +6612,7 @@
   }
 
 
-  // === v1.29: Billing Cycle Precision Helper ===
+  // === v1.31: Billing Cycle Precision Helper ===
   function getTxBillingYM(tx, card) {
     if (!tx || !tx.date || tx.channel === 'cash' || tx.cardId === 'cash' || !card || !card.cutoffDay) {
       return (tx?.date || '').slice(0, 7);
@@ -6651,7 +6651,7 @@
     return { dueNow, nextBill, dueNowTxIds };
   }
 
-  // === v1.29 Shared Limit & Revolving Interest Helpers ===
+  // === v1.31 Shared Limit & Revolving Interest Helpers ===
   function getCalcDefaults() {
     const s = state.settings || {};
     return {
@@ -6722,6 +6722,22 @@
       return;
     }
 
+    const editingKids = editingCardId ? state.cards.filter(x => x.sharedLimitGroupId === editingCardId) : [];
+    if (editingKids.length > 0) {
+      sharedSel.innerHTML = `<option value="">บัตรนี้เป็นบัตรหลักของวงเงินร่วม</option>`;
+      sharedSel.value = '';
+      sharedSel.disabled = true;
+      const tapGuard = document.getElementById('cSharedLimitTapGuard');
+      if (tapGuard) tapGuard.style.display = 'none';
+      if (hintEl) {
+        hintEl.style.display = 'block';
+        hintEl.style.color = 'var(--primary)';
+        hintEl.textContent = `👑 บัตรหลักของวงเงินร่วม (${editingKids.length + 1} ใบ) — แก้วงเงินที่นี่จะอัปเดตทั้งกลุ่ม`;
+      }
+      if (lblEl) lblEl.innerHTML = 'วงเงินร่วมของกลุ่ม (บัตรหลัก) <span class="req">*</span>';
+      return;
+    }
+
     const selBankId = document.getElementById('cBank')?.value || '';
     const sameBankCandidates = state.cards.filter(x =>
       x.id !== editingCardId &&
@@ -6739,8 +6755,8 @@
       }
     });
 
-    sharedSel.innerHTML = `<option value="">แยกวงเงินเฉพาะใบนี้</option>` + roots.map(r =>
-      `<option value="${esc(r.id)}">ร่วมกับ ${esc(getCardBadgeText(r))} • ${fmtMoney(r.limit)}</option>`
+    sharedSel.innerHTML = `<option value="">เป็นบัตรหลัก (วงเงินหลักของตัวเอง)</option>` + roots.map(r =>
+      `<option value="${esc(r.id)}">ร่วมกับบัตรหลัก: ${esc(getCardBadgeText(r))} • ${fmtMoney(r.limit)}</option>`
     ).join('');
 
     const validPref = preferredRootId && roots.some(r => r.id === preferredRootId) ? preferredRootId : '';
@@ -7398,7 +7414,7 @@
           ` : ''}
           <div class="cc-full-top">
             <div>
-              <div class="cc-full-bank">${pl ? `${b.emoji || '🛍️'} ` : ''}${esc(pl ? (c.type || b.name) : b.name)}${pInfo.isShared ? `<span class="cc-shared-pill">🔗 วงเงินร่วม</span>` : ''}</div>
+              <div class="cc-full-bank">${pl ? `${b.emoji || '🛍️'} ` : ''}${esc(pl ? (c.type || b.name) : b.name)}${pInfo.isShared ? (pInfo.rootCard?.id === c.id ? `<span class="cc-shared-pill">👑 บัตรหลัก</span>` : `<span class="cc-shared-pill">🔗 วงเงินร่วม</span>`) : ''}</div>
               <div class="cc-full-type">${pl ? esc(b.short) : `${esc(c.type)}${c.shortLabel ? ` (${esc(c.shortLabel)})` : ''}`}</div>
             </div>
             <div style="font-weight:900; font-size:${pl ? '13px' : '15px'};">${pl ? 'PayLater' : esc(c.network)}</div>
@@ -7412,7 +7428,7 @@
           </div>
           <div class="cc-full-progress">
             <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; gap:6px; flex-wrap:wrap;">
-              <span>${pInfo.isShared ? `ใบนี้ใช้ ${fmtMoney(used)} • รวม ${fmtMoney(pInfo.poolUsed)}` : `ใช้ไป ${fmtMoney(used)} (${pct.toFixed(0)}%)`}</span>
+              <span>${pInfo.isShared ? (pInfo.rootCard?.id === c.id ? `ใช้ร่วม ${pInfo.poolCards.length} ใบ: ${fmtMoney(pInfo.poolUsed)}` : `ใบนี้ใช้ ${fmtMoney(used)} • รวม ${fmtMoney(pInfo.poolUsed)}`) : `ใช้ไป ${fmtMoney(used)} (${pct.toFixed(0)}%)`}</span>
               <span>${pInfo.isShared ? `คงเหลือร่วม ${fmtMoney(avail)} / ${fmtMoney(pInfo.poolLimit)}` : `วงเงินคงเหลือ ${fmtMoney(avail)} / ${fmtMoney(pInfo.poolLimit)}`}</span>
             </div>
             <div class="bar"><i style="width:${pct}%"></i></div>
@@ -7427,6 +7443,7 @@
               <div style="font-size:10.5px; opacity:0.85; margin-top:5px;">ดอกเบี้ย ${fc.terms.apr}%/ปี • รูดใหม่หลังตัดรอบ ${fmtMoney(fc.nextNewNonInst)} • ตัดรอบ ${formatThaiDate(fc.nextCutoffStr)}</div>
             </div>
           </details>` : ''}
+          ${pInfo.isShared && pInfo.rootCard?.id !== c.id ? `<div style="margin-top:6px; font-size:11px; opacity:0.9;">🔗 ใช้วงเงินร่วมกับบัตรหลัก: <strong>${esc(getCardBadgeText(pInfo.rootCard))}</strong></div>` : ''}
           ${c.note ? `<div style="margin-top:8px; font-size:11.5px; opacity:0.9;">📌 ${esc(c.note)}</div>` : ''}
           <div class="cc-actions">
             ${!pl ? `<button type="button" class="cc-act-btn" data-card-pay="${esc(c.id)}">💰 บันทึกจ่าย</button>` : ''}
