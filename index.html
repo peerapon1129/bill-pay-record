@@ -4301,6 +4301,40 @@
     padding: 3px 0;
   }
   .mc-row strong { font-variant-numeric: tabular-nums; }
+
+  /* === Restored Glowing Alerts (Delivery Record concept) === */
+  .kpi-box.glow-danger,
+  .card.glow-danger,
+  .alert-banner.danger {
+    border: 1.5px solid #EF4444 !important;
+    background: #FEF2F2 !important;
+    animation: cardRedGlow 1.8s ease-in-out infinite !important;
+  }
+  [data-theme="dark"] .kpi-box.glow-danger,
+  [data-theme="dark"] .card.glow-danger,
+  [data-theme="dark"] .alert-banner.danger {
+    border-color: #F87171 !important;
+    background: rgba(127, 29, 29, 0.28) !important;
+  }
+  .kpi-box.glow-warn,
+  .card.glow-warn,
+  .alert-banner.warn {
+    border: 1.5px solid rgba(245, 158, 11, 0.78) !important;
+    background: #FFFBEB !important;
+    animation: cardAmberGlow 2.1s ease-in-out infinite !important;
+  }
+  [data-theme="dark"] .kpi-box.glow-warn,
+  [data-theme="dark"] .card.glow-warn,
+  [data-theme="dark"] .alert-banner.warn {
+    border-color: #FBBF24 !important;
+    background: rgba(180, 83, 9, 0.20) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kpi-box.glow-danger, .card.glow-danger, .alert-banner.danger,
+    .kpi-box.glow-warn, .card.glow-warn, .alert-banner.warn {
+      animation: none !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -4422,7 +4456,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.75</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.77</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5117,7 +5151,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.75</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.77</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -8894,9 +8928,13 @@
 
     if (!upcoming.length) {
       cardEl.style.display = 'none';
+      cardEl.classList.remove('glow-danger', 'glow-warn');
       return;
     }
     cardEl.style.display = 'block';
+    const minDaysDue = upcoming[0].days;
+    cardEl.classList.toggle('glow-danger', minDaysDue <= 2);
+    cardEl.classList.toggle('glow-warn', minDaysDue > 2 && minDaysDue <= 7);
     const totalDueSoon = upcoming.reduce((s, x) => s + x.dueNow, 0);
     if (badgeEl) badgeEl.textContent = `${upcoming.length} บัตร • ${fmtMoneyExact(totalDueSoon)}`;
 
@@ -11583,11 +11621,18 @@
     const mineMonth = mTxs.filter(t => selfIds.has(t.ownerId)).reduce((s, t) => s + getTxMonthAmt(t, ym), 0);
     const othersMonth = Math.max(0, totalMonth - mineMonth);
 
+    const isCashTx = t => t.channel === 'cash' || (t.cardId && isCash(getCard(t.cardId)));
+    const cashTxs = mTxs.filter(isCashTx).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const totalCashMonth = cashTxs.reduce((s, t) => s + getTxMonthAmt(t, ym), 0);
+
     const cardRows = state.cards.filter(c => !isCash(c)).map(c => {
       const used = getCardPoolInfo(c).cardUsed;
-      return { name: getCardBadgeText(c), used, due: c.dueDay ? `วันที่ ${c.dueDay}` : '-' };
-    }).filter(x => x.used > 0.009);
+      const fc = getCardForecast(c);
+      const minAmt = Math.max(0, Number(fc?.nextMinTotal || 0));
+      return { name: getCardBadgeText(c), used, minAmt, due: c.dueDay ? `วันที่ ${c.dueDay}` : '-' };
+    }).filter(x => x.used > 0.009 || x.minAmt > 0.009);
     const totalCardUsed = cardRows.reduce((s, x) => s + x.used, 0);
+    const totalCardMin = cardRows.reduce((s, x) => s + x.minAmt, 0);
 
     const peopleRows = state.people.filter(p => !p.isSelf).map(p => {
       const { activeItems } = getPersonDebtItems(p.id, 'month');
@@ -11605,13 +11650,38 @@
         <div class="mc-row"><span>ยอดใช้จ่ายรวม</span><strong>${fmtMoneyExact(totalMonth)}</strong></div>
         <div class="mc-row"><span>ใช้เอง</span><strong>${fmtMoneyExact(mineMonth)}</strong></div>
         <div class="mc-row"><span>รูดให้คนอื่น</span><strong>${fmtMoneyExact(othersMonth)}</strong></div>
+        ${totalCashMonth > 0.009 ? `<div class="mc-row"><span>💵 เงินสด/โอน (${cashTxs.length} รายการ)</span><strong style="color:#0D9488;">${fmtMoneyExact(totalCashMonth)}</strong></div>` : ''}
       </div>
       <div class="mc-box">
-        <div class="mc-box-title">2. ยอดที่ต้องเตรียมจ่ายบัตร (${fmtMoneyExact(totalCardUsed)})</div>
-        ${cardRows.length ? cardRows.map(x => `<div class="mc-row"><span>${esc(x.name)} (${x.due})</span><strong>${fmtMoneyExact(x.used)}</strong></div>`).join('') : '<div style="font-size:12px; color:var(--text-muted);">ไม่มียอดค้างบัตร 🎉</div>'}
+        <div class="mc-box-title" style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span>2. ยอดที่ต้องเตรียมจ่ายบัตร (${fmtMoneyExact(totalCardUsed)})</span>
+          <span style="font-size:11.5px; font-weight:700; color:#D97706;">ขั้นต่ำรวม ${fmtMoneyExact(totalCardMin)}</span>
+        </div>
+        ${cardRows.length ? cardRows.map(x => `
+          <div class="mc-row" style="align-items:flex-start;">
+            <span>${esc(x.name)} (${x.due})</span>
+            <span style="text-align:right; line-height:1.25;">
+              <strong style="display:block;">${fmtMoneyExact(x.used)}</strong>
+              <small style="color:#D97706; font-weight:600; font-size:11px;">ขั้นต่ำ ${fmtMoneyExact(x.minAmt)}</small>
+            </span>
+          </div>`).join('') : '<div style="font-size:12px; color:var(--text-muted);">ไม่มียอดค้างบัตร 🎉</div>'}
       </div>
       <div class="mc-box">
-        <div class="mc-box-title">3. สรุปเรียกเก็บคืนเดือนนี้</div>
+        <div class="mc-box-title">3. รายการเงินสด/โอน (${fmtMoneyExact(totalCashMonth)})</div>
+        ${cashTxs.length ? `<div style="${cashTxs.length > 5 ? 'max-height:190px; overflow-y:auto; padding-right:2px;' : ''}">` + cashTxs.map(t => {
+          const owner = t.ownerMode === 'split' ? 'หารหลายคน' : (getPerson(t.ownerId)?.name || 'ไม่ระบุ');
+          const dShort = t.date ? formatThaiDateShort(t.date) : '';
+          return `<div class="mc-row" style="align-items:flex-start;">
+            <span style="min-width:0; padding-right:8px;">
+              <span style="display:block;">${esc(t.title || 'รายการเงินสด/โอน')}</span>
+              <small style="color:var(--text-muted); font-size:11px;">${dShort}${dShort ? ' • ' : ''}${esc(owner)}</small>
+            </span>
+            <strong style="color:#0D9488; flex-shrink:0;">${fmtMoneyExact(getTxMonthAmt(t, ym))}</strong>
+          </div>`;
+        }).join('') + `</div>` : '<div style="font-size:12px; color:var(--text-muted);">ไม่มีรายการเงินสด/โอนเดือนนี้</div>'}
+      </div>
+      <div class="mc-box">
+        <div class="mc-box-title">4. สรุปเรียกเก็บคืนเดือนนี้</div>
         ${peopleRows.length ? peopleRows.map(x => `<div class="mc-row"><span>${x.emoji} ${esc(x.name)}${x.unnotified > 0 ? ` <small style="color:var(--warn);">(ยังไม่แจ้ง ${x.unnotified})</small>` : ''}</span><strong style="color:${x.remain >= 0 ? '#059669' : '#D97706'};">${x.remain >= 0 ? 'เก็บคืน ' : 'คืนให้ '}${fmtMoneyExact(Math.abs(x.remain))}</strong></div>`).join('') : '<div style="font-size:12px; color:var(--text-muted);">เคลียร์ครบทุกคนแล้ว 🎉</div>'}
       </div>
     `;
@@ -11619,9 +11689,14 @@
     const lines = [
       `สรุปปิดเดือน ${formatThaiYM(ym)}`,
       `- ยอดใช้จ่ายรวม: ${fmtMoneyExact(totalMonth)} (เอง ${fmtMoneyExact(mineMonth)} / คนอื่น ${fmtMoneyExact(othersMonth)})`,
-      `- ยอดค้างบัตรรวม: ${fmtMoneyExact(totalCardUsed)}`
+      `- ยอดค้างบัตรรวม: ${fmtMoneyExact(totalCardUsed)} (ขั้นต่ำรวม ${fmtMoneyExact(totalCardMin)})`
     ];
-    cardRows.forEach(x => lines.push(`  • ${x.name} (${x.due}): ${fmtMoneyExact(x.used)}`));
+    cardRows.forEach(x => lines.push(`  • ${x.name} (${x.due}): เต็ม ${fmtMoneyExact(x.used)} | ขั้นต่ำ ${fmtMoneyExact(x.minAmt)}`));
+    lines.push(`- เงินสด/โอนรวม: ${fmtMoneyExact(totalCashMonth)} (${cashTxs.length} รายการ)`);
+    cashTxs.forEach(t => {
+      const dShort = t.date ? formatThaiDateShort(t.date) : '';
+      lines.push(`  • ${t.title || 'รายการเงินสด/โอน'}${dShort ? ` (${dShort})` : ''}: ${fmtMoneyExact(getTxMonthAmt(t, ym))}`);
+    });
     if (peopleRows.length) {
       lines.push('- ยอดเรียกเก็บคืน:');
       peopleRows.forEach(x => lines.push(`  • ${x.name}: ${x.remain >= 0 ? 'เก็บคืน ' : 'คืนให้ '}${fmtMoneyExact(Math.abs(x.remain))}`));
