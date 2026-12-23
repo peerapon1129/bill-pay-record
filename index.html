@@ -2158,7 +2158,7 @@
 
   /* === v1.2 Fixes: No iOS auto-zoom, Docked Nav (Delivery Record), Audit Date Centering, Trash Warning Pill === */
   @media (max-width: 768px) {
-    /* v1.22: viewport maximum-scale=1.0 prevents iOS zoom without bloating dropdowns */
+    /* v1.24: viewport maximum-scale=1.0 prevents iOS zoom without bloating dropdowns */
   }
   .bottom-nav {
     position: fixed !important;
@@ -2278,7 +2278,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* === v1.22: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
+  /* === v1.24: Solid Red "ซิงค์เลย" Button & Banner (Delivery Record 100% parity) === */
   #syncLockBanner {
     margin: 0 0 12px !important;
     padding: 10px 12px !important;
@@ -2316,7 +2316,7 @@
     background: #B91C1C !important;
   }
 
-  /* === v1.22: Delivery Record 100% Cloud Account Row & Avatar === */
+  /* === v1.24: Delivery Record 100% Cloud Account Row & Avatar === */
   .cloud-account-row {
     display: flex !important;
     align-items: center !important;
@@ -2358,7 +2358,7 @@
     text-overflow: ellipsis;
   }
 
-  /* === v1.22: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
+  /* === v1.24: Palette Active Dot + Frosted Toast + Topbar Button Animations === */
   #themePaletteBtn {
     position: relative !important;
   }
@@ -2427,7 +2427,7 @@
     animation: topPaletteBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
-  /* === v1.22: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
+  /* === v1.24: Delivery Record Motion + Due Prep + Net Debt + Calendar + Cat Budget === */
   .nav-glass-thumb {
     transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), background 0.22s ease !important;
   }
@@ -2569,7 +2569,7 @@
     color: var(--text);
   }
 
-  /* === v1.22: Minimal Modern Airy Redesign + Collapsible Home Folds === */
+  /* === v1.24: Minimal Modern Airy Redesign + Collapsible Home Folds === */
   :root {
     --bg: #F6F7F9;
     --surface: #FFFFFF;
@@ -2757,7 +2757,7 @@
   .mini-tx-title small { font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
   .mini-tx-amt { font-size: 12.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
 
-  /* === v1.22: Global Symmetry, Containment & Zero-Overflow Polish === */
+  /* === v1.24: Global Symmetry, Containment & Zero-Overflow Polish === */
   *, *::before, *::after {
     box-sizing: border-box !important;
   }
@@ -2818,7 +2818,7 @@
     width: 100% !important;
     margin-bottom: 10px !important;
   }
-  /* input/select sizing managed cleanly in v1.22 block below */
+  /* input/select sizing managed cleanly in v1.24 block below */
 
   /* Crisp, Compact, Never-Overflowing Buttons */
   .btn {
@@ -3038,7 +3038,7 @@
     padding: 10px 12px 12px !important;
   }
 
-  /* === v1.22: Clean Slim Inputs, Dropdowns & Dead-Center Alignment === */
+  /* === v1.24: Clean Slim Inputs, Dropdowns & Dead-Center Alignment === */
   .input, .select {
     width: 100% !important;
     max-width: 100% !important;
@@ -3135,7 +3135,7 @@
     display: none !important;
   }
 
-  /* === v1.22: Lock Toggle Switch Sizes & Scope .brand === */
+  /* === v1.24: Lock Toggle Switch Sizes & Scope .brand === */
   label.switch {
     position: relative !important;
     display: inline-block !important;
@@ -3181,6 +3181,30 @@
   }
   label.switch.sm input:checked + span::before {
     transform: translate3d(17px, 0, 0) !important;
+  }
+
+  /* === v1.24: Topbar Version Badge (Delivery Record 100% exact match) === */
+  .topbar .brand h1 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+  }
+  .topbar-ver {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text-muted);
+    background: rgba(148, 163, 184, 0.13);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    padding: 1px 5px;
+    border-radius: 999px;
+    line-height: 1.25;
+    flex-shrink: 0;
+  }
+  [data-theme="dark"] .topbar-ver {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
   }
 </style>
 </head>
@@ -3303,7 +3327,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record</h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.24</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -3931,7 +3955,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" style="font-size:11px; padding:2px 8px;">v1.22</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.24</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -4492,6 +4516,32 @@
   const getPerson = (id) => state.people.find(p => p.id === id) || null;
   const getCat = (id) => state.categories.find(c => c.id === id) || state.categories[state.categories.length - 1] || { id: 'other', name: 'อื่นๆ', icon: '📦', color: '#64748B' };
   const uid = (p) => p + '_' + Math.random().toString(36).slice(2, 7) + Date.now().toString(36).slice(-4);
+
+  function createRecordId(dateStr) {
+    const modeTag = (typeof cloud !== 'undefined' && cloud && cloud.enabled && cloud.email) ? 'ON' : 'OF';
+    const baseDate = (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) ? dateStr : nowParts().date;
+    const yymmdd = baseDate.slice(2, 4) + baseDate.slice(5, 7) + baseDate.slice(8, 10);
+    const usedIds = new Set([
+      ...((typeof state !== 'undefined' && Array.isArray(state.transactions)) ? state.transactions.map(x => String(x.id || '')) : []),
+      ...((typeof state !== 'undefined' && Array.isArray(state.deletedTransactions)) ? state.deletedTransactions.map(x => String(x.id || '')) : [])
+    ]);
+    const sameDayCount = ((typeof state !== 'undefined' && Array.isArray(state.transactions)) ? state.transactions : [])
+      .filter(x => x && x.date === baseDate).length;
+    let seq = sameDayCount + 1;
+    let candidate = `CR-${modeTag}-${yymmdd}-${String(seq).padStart(2, '0')}`;
+    while (usedIds.has(candidate)) {
+      seq += 1;
+      candidate = `CR-${modeTag}-${yymmdd}-${String(seq).padStart(2, '0')}`;
+    }
+    return candidate;
+  }
+
+  function formatShortId(id) {
+    const sId = String(id || '');
+    if (/^CR-(ON|OF)-\d{6}-\d+$/.test(sId)) return sId;
+    if (/^DR-(ON|OF)-\d{6}-\d+$/.test(sId)) return sId;
+    return sId.slice(-13) || '-';
+  }
   const parseNum = (v) => {
     if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
     const cleaned = String(v ?? '').replace(/,/g, '').trim();
@@ -6132,7 +6182,7 @@
   }
 
 
-  // === v1.22: Billing Cycle Precision Helper ===
+  // === v1.24: Billing Cycle Precision Helper ===
   function getTxBillingYM(tx, card) {
     if (!tx || !tx.date || tx.channel === 'cash' || tx.cardId === 'cash' || !card || !card.cutoffDay) {
       return (tx?.date || '').slice(0, 7);
@@ -7085,6 +7135,7 @@
       </div>
       <div class="card" style="background:var(--surface-2); box-shadow:none; padding:12px;">
         <div class="setting-row"><span class="desc">${(tx.channel === 'cash' || tx.cardId === 'cash') ? 'ช่องทางชำระ' : (c && isPayLater(c) ? 'วงเงินที่ใช้' : 'บัตรที่ใช้')}</span>${(tx.channel === 'cash' || tx.cardId === 'cash') ? `<span class="bank-badge-pill" style="background:#0F766E; color:#FFFFFF;">💵 เงินสด/โอน</span>` : `<span class="bank-badge-pill" style="background:${(c ? getCardVisual(c) : b).color}; ${(c ? getCardVisual(c) : b).lightInk ? 'color:#0F172A;' : ''}">${esc(c ? getCardBadgeText(c) : 'ไม่ระบุ')}</span>`}</div>
+        <div class="setting-row"><span class="desc">รหัสรายการ</span><span class="lbl" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px;">${esc(formatShortId(tx.id))}</span></div>
         <div class="setting-row"><span class="desc">วันที่ / เวลา</span><span class="lbl">${formatThaiDate(tx.date)} เวลา ${esc(tx.time)} น.</span></div>
         <div class="setting-row"><span class="desc">เจ้าของยอด</span><span class="lbl">${isTxSplit(tx) ? `👥 แชร์ ${tx.splits.length} คน` : `${owner.emoji} ${esc(owner.name)}`}</span></div>
         ${isTxSplit(tx) ? tx.splits.map(sp => {
@@ -7630,7 +7681,7 @@
     const payType = isCashTx ? 'full' : document.getElementById('txPayType').value;
     const cashPayerVal = isCashTx ? (document.getElementById('logCashPayer')?.value || 'me') : 'me';
     const payload = {
-      id: ui.editingTxId || uid('tx'),
+      id: ui.editingTxId || createRecordId(dateEl.value),
       channel: isCashTx ? 'cash' : 'card',
       cardId: isCashTx ? 'cash' : ui.selectedCardId,
       cashPayerId: (isCashTx && cashPayerVal !== 'me') ? cashPayerVal : null,
