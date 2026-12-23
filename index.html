@@ -4476,7 +4476,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.78</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.79</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5171,7 +5171,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.78</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.79</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -5721,12 +5721,31 @@
   ];
 
   const PAYLATER_PROVIDERS = [
-    { id: 'spaylater',      name: 'SPayLater (Shopee)',    short: 'SPayLater',   emoji: '🧡', color: '#EE4D2D', dark: '#C7381B', rgb: '238, 77, 45',  grad: 'linear-gradient(135deg, #FF6633 0%, #D93E1F 100%)', lightInk: false, inkOnLight: '#C7381B', inkOnDark: '#FFA08C' },
-    { id: 'tiktokpaylater', name: 'TikTok PayLater',       short: 'TikTok PL',   emoji: '🎵', color: '#111827', dark: '#030712', rgb: '17, 24, 39',   grad: 'linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #0284C7 100%)', lightInk: false, inkOnLight: '#0F172A', inkOnDark: '#38BDF8' },
-    { id: 'lazpaylater',    name: 'LazPayLater (Lazada)',  short: 'LazPayLater', emoji: '💙', color: '#0F146D', dark: '#0A0E4D', rgb: '15, 20, 109',  grad: 'linear-gradient(135deg, #1D4ED8 0%, #0F146D 100%)', lightInk: false, inkOnLight: '#1D4ED8', inkOnDark: '#93C5FD' },
-    { id: 'grabpaylater',   name: 'Grab PayLater',         short: 'Grab PL',     emoji: '💚', color: '#00B14F', dark: '#008A3E', rgb: '0, 177, 79',   grad: 'linear-gradient(135deg, #00C853 0%, #008A3E 100%)', lightInk: false, inkOnLight: '#008A3E', inkOnDark: '#4ADE80' },
-    { id: 'paynext',        name: 'PayNext (TrueMoney)',   short: 'PayNext',     emoji: '🟠', color: '#F58220', dark: '#D96B0D', rgb: '245, 130, 32', grad: 'linear-gradient(135deg, #FF9933 0%, #E65100 100%)', lightInk: false, inkOnLight: '#C2410C', inkOnDark: '#FDBA74' },
-    { id: 'custom_pl',      name: 'วงเงินแอพอื่นๆ',        short: 'PayLater',    emoji: '🛍️', color: '#475569', dark: '#334155', rgb: '71, 85, 105',  grad: 'linear-gradient(135deg, #64748B 0%, #334155 100%)', lightInk: false, inkOnLight: '#334155', inkOnDark: '#CBD5E1' }
+    // Shopee ecosystem
+    { id: 'spaylater',            name: 'SPayLater (Shopee)',                 short: 'SPayLater',     emoji: '🧡', color: '#EE4D2D', dark: '#C7381B', rgb: '238, 77, 45',  grad: 'linear-gradient(135deg, #FF6633 0%, #D93E1F 100%)', lightInk: false, inkOnLight: '#C7381B', inkOnDark: '#FFA08C' },
+    { id: 'spaylater_xtra',       name: 'SPayLater Limit Xtra (Shopee)',      short: 'SPay Xtra',     emoji: '🔥', color: '#D9381E', dark: '#9A2512', rgb: '217, 56, 30',  grad: 'linear-gradient(135deg, #FF512F 0%, #B91C1C 100%)', lightInk: false, inkOnLight: '#B91C1C', inkOnDark: '#FCA5A5' },
+    { id: 'seasycash',            name: 'SEasyCash (Shopee)',                 short: 'SEasyCash',     emoji: '💰', color: '#EA580C', dark: '#9A3412', rgb: '234, 88, 12',  grad: 'linear-gradient(135deg, #F97316 0%, #C2410C 100%)', lightInk: false, inkOnLight: '#C2410C', inkOnDark: '#FDBA74' },
+    { id: 'seasycash_xtra',       name: 'SEasyCash Xtra (Shopee)',            short: 'SEasy Xtra',    emoji: '💸', color: '#C2410C', dark: '#7C2D12', rgb: '194, 65, 12',  grad: 'linear-gradient(135deg, #EA580C 0%, #7C2D12 100%)', lightInk: false, inkOnLight: '#9A3412', inkOnDark: '#FDBA74' },
+    // TikTok ecosystem
+    { id: 'tiktokpaylater',       name: 'TikTok PayLater',                    short: 'TikTok PL',     emoji: '🎵', color: '#111827', dark: '#030712', rgb: '17, 24, 39',   grad: 'linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #0284C7 100%)', lightInk: false, inkOnLight: '#0F172A', inkOnDark: '#38BDF8' },
+    { id: 'tiktok_trustloan',     name: 'สินเชื่อวางใจ TrustLoan (TikTok)',   short: 'TrustLoan',     emoji: '🤝', color: '#0284C7', dark: '#0369A1', rgb: '2, 132, 199',  grad: 'linear-gradient(135deg, #0EA5E9 0%, #0F172A 100%)', lightInk: false, inkOnLight: '#0369A1', inkOnDark: '#7DD3FC' },
+    // Lazada ecosystem
+    { id: 'lazpaylater',          name: 'LazPayLater (Lazada)',               short: 'LazPayLater',   emoji: '💙', color: '#0F146D', dark: '#0A0E4D', rgb: '15, 20, 109',  grad: 'linear-gradient(135deg, #1D4ED8 0%, #0F146D 100%)', lightInk: false, inkOnLight: '#1D4ED8', inkOnDark: '#93C5FD' },
+    { id: 'lazada_fastcash',      name: 'Lazada FastCash (Lazada)',           short: 'Laz FastCash',  emoji: '⚡', color: '#2563EB', dark: '#1E3A8A', rgb: '37, 99, 235',  grad: 'linear-gradient(135deg, #3B82F6 0%, #1E3A8A 100%)', lightInk: false, inkOnLight: '#1D4ED8', inkOnDark: '#93C5FD' },
+    // Grab ecosystem
+    { id: 'grabpaylater',         name: 'Grab PayLater',                      short: 'Grab PL',       emoji: '💚', color: '#00B14F', dark: '#008A3E', rgb: '0, 177, 79',   grad: 'linear-gradient(135deg, #00C853 0%, #008A3E 100%)', lightInk: false, inkOnLight: '#008A3E', inkOnDark: '#4ADE80' },
+    { id: 'grab_quickcash',       name: 'Grab Quick Cash (เงินสดทันใจ)',      short: 'Grab Cash',     emoji: '💵', color: '#047857', dark: '#064E3B', rgb: '4, 120, 87',   grad: 'linear-gradient(135deg, #10B981 0%, #065F46 100%)', lightInk: false, inkOnLight: '#047857', inkOnDark: '#6EE7B7' },
+    // TrueMoney ecosystem
+    { id: 'paynext',              name: 'PayNext (TrueMoney)',                short: 'PayNext',       emoji: '🟠', color: '#F58220', dark: '#D96B0D', rgb: '245, 130, 32', grad: 'linear-gradient(135deg, #FF9933 0%, #E65100 100%)', lightInk: false, inkOnLight: '#C2410C', inkOnDark: '#FDBA74' },
+    { id: 'paynext_extra',        name: 'PayNext Extra (TrueMoney)',          short: 'PayNext Extra', emoji: '✨', color: '#E11D48', dark: '#9F1239', rgb: '225, 29, 72',  grad: 'linear-gradient(135deg, #F58220 0%, #E11D48 100%)', lightInk: false, inkOnLight: '#BE123C', inkOnDark: '#FDA4AF' },
+    // Bank & other Thai BNPL / Digital Loans
+    { id: 'kpaylater',            name: 'K PAY LATER (กสิกรไทย / K PLUS)',    short: 'K PAY LATER',   emoji: '🟢', color: '#138F2D', dark: '#0B661F', rgb: '19, 143, 45',  grad: 'linear-gradient(135deg, #16A34A 0%, #065F46 100%)', lightInk: false, inkOnLight: '#15803D', inkOnDark: '#86EFAC' },
+    { id: 'atome',                name: 'Atome (ผ่อน 3 งวด 0%)',              short: 'Atome',         emoji: '💛', color: '#CA8A04', dark: '#854D0E', rgb: '202, 138, 4',  grad: 'linear-gradient(135deg, #FACC15 0%, #A16207 100%)', lightInk: true,  inkOnLight: '#A16207', inkOnDark: '#FDE047' },
+    { id: 'linebk',               name: 'LINE BK (วงเงินให้ยืม / นาโน)',       short: 'LINE BK',       emoji: '💬', color: '#06C755', dark: '#048A3B', rgb: '6, 199, 85',   grad: 'linear-gradient(135deg, #06C755 0%, #047857 100%)', lightInk: false, inkOnLight: '#047857', inkOnDark: '#6EE7B7' },
+    { id: 'finnix',               name: 'FINNIX (ฟินนิกซ์)',                  short: 'FINNIX',        emoji: '🟣', color: '#7C3AED', dark: '#5B21B6', rgb: '124, 58, 237', grad: 'linear-gradient(135deg, #8B5CF6 0%, #5B21B6 100%)', lightInk: false, inkOnLight: '#6D28D9', inkOnDark: '#C4B5FD' },
+    { id: 'moneythunder',         name: 'MoneyThunder (มันนี่ทันเดอร์)',      short: 'MoneyThunder',  emoji: '⛈️', color: '#0E7490', dark: '#155E75', rgb: '14, 116, 144', grad: 'linear-gradient(135deg, #06B6D4 0%, #155E75 100%)', lightInk: false, inkOnLight: '#0E7490', inkOnDark: '#67E8F9' },
+    { id: 'rabbitcash',           name: 'Rabbit Cash (แรบบิทแคช)',            short: 'Rabbit Cash',   emoji: '🐰', color: '#EA580C', dark: '#9A3412', rgb: '234, 88, 12',  grad: 'linear-gradient(135deg, #FB923C 0%, #C2410C 100%)', lightInk: false, inkOnLight: '#C2410C', inkOnDark: '#FDBA74' },
+    { id: 'custom_pl',            name: 'วงเงินแอพอื่นๆ',                     short: 'PayLater',      emoji: '🛍️', color: '#475569', dark: '#334155', rgb: '71, 85, 105',  grad: 'linear-gradient(135deg, #64748B 0%, #334155 100%)', lightInk: false, inkOnLight: '#334155', inkOnDark: '#CBD5E1' }
   ];
 
   // === v1.73 Official Thai Bank Installment Conversion Rates ===
@@ -6093,11 +6112,24 @@
     const raw = String(id || (card && (card.providerId || card.bankId)) || '').toLowerCase().trim();
     if (PAYLATER_PROVIDERS.some(p => p.id === raw)) return raw;
     const hint = (raw + ' ' + String((card && (card.type || card.shortLabel || '')) || '')).toLowerCase();
+    if (hint.includes('trustloan') || hint.includes('วางใจ')) return 'tiktok_trustloan';
     if (hint.includes('tiktok')) return 'tiktokpaylater';
+    if (hint.includes('seasy') && (hint.includes('xtra') || hint.includes('extra'))) return 'seasycash_xtra';
+    if (hint.includes('seasy')) return 'seasycash';
+    if (hint.includes('spay') && (hint.includes('xtra') || hint.includes('extra') || hint.includes('limit'))) return 'spaylater_xtra';
     if (hint.includes('spay') || hint.includes('shopee')) return 'spaylater';
+    if (hint.includes('fastcash') || (hint.includes('laz') && hint.includes('cash'))) return 'lazada_fastcash';
     if (hint.includes('laz')) return 'lazpaylater';
+    if (hint.includes('grab') && (hint.includes('quick') || hint.includes('cash'))) return 'grab_quickcash';
     if (hint.includes('grab')) return 'grabpaylater';
+    if (hint.includes('paynext') && (hint.includes('extra') || hint.includes('xtra'))) return 'paynext_extra';
     if (hint.includes('paynext') || hint.includes('truemoney') || hint.includes('true money')) return 'paynext';
+    if (hint.includes('k pay') || hint.includes('kpay')) return 'kpaylater';
+    if (hint.includes('atome')) return 'atome';
+    if (hint.includes('line bk') || hint.includes('linebk')) return 'linebk';
+    if (hint.includes('finnix') || hint.includes('ฟินนิกซ์')) return 'finnix';
+    if (hint.includes('thunder') || hint.includes('ทันเดอร์')) return 'moneythunder';
+    if (hint.includes('rabbit') || hint.includes('แรบบิท')) return 'rabbitcash';
     return 'custom_pl';
   }
   const getPayLater = (id) => PAYLATER_PROVIDERS.find(p => p.id === normalizePayLaterId(id)) || PAYLATER_PROVIDERS[PAYLATER_PROVIDERS.length - 1];
