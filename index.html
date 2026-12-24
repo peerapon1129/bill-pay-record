@@ -4533,7 +4533,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.83</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.84</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -4670,6 +4670,13 @@
         <div class="field" id="logCashPayerWrap" style="display:none;">
           <label for="logCashPayer" style="display:flex; justify-content:space-between; align-items:center;"><span>ใครเป็นคนออกเงินก้อนนี้?</span><button type="button" class="card-link" id="btnQuickAddCashPayer" style="padding:0;">+ เพิ่ม/แก้ไขชื่อ</button></label>
           <select class="select" id="logCashPayer"></select>
+          <div style="margin-top:9px;">
+            <label for="logCashDueDate" style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+              <span>กำหนดคืนเงิน (เว้นว่าง = ไม่มีกำหนด)</span>
+              <button type="button" class="card-link" id="btnClearCashDueDate" style="padding:0; font-size:11.5px;">ล้างวันที่</button>
+            </label>
+            <input type="date" class="input" id="logCashDueDate">
+          </div>
         </div>
 
         <div class="field" id="logCardFieldWrap">
@@ -5236,7 +5243,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.83</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.84</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -7031,6 +7038,7 @@
     setVal('txPayType', 'full');
     setVal('txMonths', '3');
     setVal('logCashPayer', 'me');
+    setVal('logCashDueDate', '');
     const rEl = document.getElementById('txReimbursed');
     if (rEl) rEl.checked = false;
     const n = new Date();
@@ -7485,7 +7493,13 @@
         const unnotifiedCount = activeItems.filter(it => !it.notified).length;
         const earliestDue = activeItems.map(it => it.dueDate).filter(Boolean).sort()[0] || '';
         return { pid, activeItems, futureItems, paidItems: paidItems || [], net, futureNet, unnotifiedAmt, notifiedAmt, unnotifiedCount, earliestDue };
-      }).filter(r => r.activeItems.length > 0 || r.futureItems.length > 0 || (ui.recentlyPaidPids.has(r.pid) && r.paidItems.length > 0));
+      }).filter(r => {
+        if (!(r.activeItems.length > 0 || r.futureItems.length > 0 || (ui.recentlyPaidPids.has(r.pid) && r.paidItems.length > 0))) return false;
+        const onlyCashToRepay = r.activeItems.length > 0
+          && r.futureItems.length === 0
+          && r.activeItems.every(it => (it.tx.channel === 'cash' || it.tx.cardId === 'cash') && it.dir === '-');
+        return !onlyCashToRepay;
+      });
 
       if (!netRows.length) {
         debtCard.style.display = 'none';
@@ -8281,7 +8295,10 @@
   // === v1.73 Actual Due Date & 3-State Notify Helpers ===
   function getTxActualDueDate(tx, card) {
     if (!tx) return '';
-    if (tx.channel === 'cash' || tx.cardId === 'cash' || !card || !card.dueDay) {
+    if (tx.channel === 'cash' || tx.cardId === 'cash') {
+      return tx.cashDueDate ? normDate(tx.cashDueDate) : '';
+    }
+    if (!card || !card.dueDay) {
       return normDate(tx.date);
     }
     const billYM = getTxBillingYM(tx, card); // YYYY-MM of cutoff month
@@ -9108,8 +9125,18 @@
     bodyEl.innerHTML = `<div class="mini-tx-list">${items.slice(0, 8).map(it => {
       const p = getPerson(it.otherId);
       const pName = p ? `${p.emoji || ''} ${p.name}` : 'ไม่ระบุ';
-      const ageCls = it.ageDays >= 7 ? 'age-danger' : (it.ageDays >= 3 ? 'age-warn' : 'age-ok');
-      const ageLbl = it.ageDays === 0 ? 'วันนี้' : `ค้าง ${it.ageDays} วัน`;
+      let ageCls = it.ageDays >= 7 ? 'age-danger' : (it.ageDays >= 3 ? 'age-warn' : 'age-ok');
+      let ageLbl = it.ageDays === 0 ? 'วันนี้' : `ค้าง ${it.ageDays} วัน`;
+      if (it.tx.cashDueDate) {
+        const dDue = new Date(String(it.tx.cashDueDate).slice(0, 10) + 'T00:00:00');
+        const dNow = new Date(nowParts().date + 'T00:00:00');
+        const left = Math.round((dDue - dNow) / 86400000);
+        if (left < 0) { ageCls = 'age-danger'; ageLbl = `เลยกำหนด ${Math.abs(left)} วัน`; }
+        else if (left === 0) { ageCls = 'age-danger'; ageLbl = 'ครบคืนวันนี้'; }
+        else if (left <= 2) { ageCls = 'age-danger'; ageLbl = `คืนภายใน ${formatThaiDate(it.tx.cashDueDate)}`; }
+        else if (left <= 7) { ageCls = 'age-warn'; ageLbl = `คืนภายใน ${formatThaiDate(it.tx.cashDueDate)}`; }
+        else { ageCls = 'age-ok'; ageLbl = `คืนภายใน ${formatThaiDate(it.tx.cashDueDate)}`; }
+      }
       const cat = getCat(it.tx.category);
       const col = it.dir === '+' ? '#059669' : '#D97706';
       const roleLbl = it.dir === '+' ? 'เก็บคืน' : 'ต้องคืน';
@@ -10198,6 +10225,8 @@
       if (tx.channel === 'cash') {
         const pSel = document.getElementById('logCashPayer');
         if (pSel) pSel.value = tx.cashPayerId || 'me';
+        const dEl = document.getElementById('logCashDueDate');
+        if (dEl) dEl.value = tx.cashDueDate ? normDate(tx.cashDueDate) : '';
       }
       if (isTxSplit(tx)) {
         ui.ownerMode = 'split';
@@ -10350,6 +10379,7 @@
       window.location.replace(`${base}?v=${Date.now()}`);
     }, 480);
   }
+  document.getElementById('btnClearCashDueDate')?.addEventListener('click', () => { const el = document.getElementById('logCashDueDate'); if (el) el.value = ''; });
   document.getElementById('syncTopBtn').addEventListener('click', forceReloadLatestApp);
   document.getElementById('btnReloginSync').addEventListener('click', connectGoogle);
   document.getElementById('btnGoogleConnect').addEventListener('click', connectGoogle);
@@ -10739,6 +10769,7 @@
       channel: isCashTx ? 'cash' : 'card',
       cardId: isCashTx ? 'cash' : ui.selectedCardId,
       cashPayerId: (isCashTx && cashPayerVal !== 'me') ? cashPayerVal : null,
+      cashDueDate: isCashTx ? (normDate(document.getElementById('logCashDueDate')?.value || '') || '') : '',
       date: normDate(dateEl.value),
       time: timeEl.value,
       title: titleEl.value.trim(),
