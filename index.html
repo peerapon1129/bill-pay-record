@@ -4539,7 +4539,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.09</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.11</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5303,7 +5303,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.09</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.11</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -7926,7 +7926,16 @@
     const monthTxs = state.transactions.filter(t => getTxMonthAmt(t, ym) > 0.0001);
     const totalMonth = monthTxs.reduce((s, t) => s + getTxMonthAmt(t, ym), 0);
     const selfIds = new Set(state.people.filter(p => p.isSelf).map(p => p.id));
-    const mineTotal = monthTxs.filter(t => selfIds.has(t.ownerId)).reduce((s, t) => s + getTxMonthAmt(t, ym), 0);
+    const getSelfMonthAmtLocal = (t, targetYm) => {
+      const mAmt = getTxMonthAmt(t, targetYm);
+      if (mAmt <= 0.0001) return 0;
+      const base = parseNum(t.amount) || 1;
+      const selfShare = getTxShares(t)
+        .filter(sp => selfIds.has(sp.ownerId))
+        .reduce((a, sp) => a + parseNum(sp.amount), 0);
+      return mAmt * (selfShare / base);
+    };
+    const mineTotal = monthTxs.reduce((s, t) => s + getSelfMonthAmtLocal(t, ym), 0);
     const poolsSum = getAllPoolsSummary();
     const totalLimit = poolsSum.totalLimit;
     const totalUsed = poolsSum.totalUsed;
@@ -7983,11 +7992,11 @@
 
     const budget = Number(state.settings.monthlyBudget) || 0;
     if (budget > 0) {
-      const bLeft = budget - totalMonth;
+      const bLeft = budget - mineTotal;
       const bEl = document.getElementById('kpiBudgetLeft');
       bEl.textContent = fmtMoneyExact(bLeft);
       bEl.style.color = bLeft < 0 ? 'var(--danger)' : 'var(--ok)';
-      document.getElementById('kpiBudgetPct').textContent = `ใช้ไป ${((totalMonth / budget) * 100).toFixed(1)}% ของ ${fmtMoneyExact(budget)}`;
+      document.getElementById('kpiBudgetPct').textContent = `ของตัวเอง ${((mineTotal / budget) * 100).toFixed(1)}% ของ ${fmtMoneyExact(budget)}`;
     } else {
       document.getElementById('kpiBudgetLeft').textContent = '-';
       document.getElementById('kpiBudgetPct').textContent = 'ตั้งงบในหน้าตั้งค่า';
@@ -8007,12 +8016,12 @@
       dCard.classList.remove('glow-danger', 'glow-warn');
     }
     const bCard = document.getElementById('kpiCardBudget');
-    bCard.classList.toggle('glow-danger', budget > 0 && totalMonth > budget);
-    bCard.classList.toggle('glow-warn', budget > 0 && totalMonth >= budget * 0.8 && totalMonth <= budget);
+    bCard.classList.toggle('glow-danger', budget > 0 && mineTotal > budget);
+    bCard.classList.toggle('glow-warn', budget > 0 && mineTotal >= budget * 0.8 && mineTotal <= budget);
 
     const alerts = [];
-    if (budget > 0 && totalMonth > budget) alerts.push(`<div class="alert-banner danger" data-alert-go="budget">⚠️ ยอดใช้จ่ายเดือนนี้เกินงบแล้ว ${fmtMoneyExact(totalMonth - budget)} ›</div>`);
-    else if (budget > 0 && totalMonth >= budget * 0.8) alerts.push(`<div class="alert-banner warn" data-alert-go="budget">🔔 ยอดใช้จ่ายถึง ${((totalMonth/budget)*100).toFixed(0)}% ของงบที่ตั้งไว้แล้ว ›</div>`);
+    if (budget > 0 && mineTotal > budget) alerts.push(`<div class="alert-banner danger" data-alert-go="budget">⚠️ ยอดใช้จ่ายของตัวเองเกินงบแล้ว ${fmtMoneyExact(mineTotal - budget)} ›</div>`);
+    else if (budget > 0 && mineTotal >= budget * 0.8) alerts.push(`<div class="alert-banner warn" data-alert-go="budget">🔔 ยอดใช้จ่ายของตัวเองถึง ${((mineTotal/budget)*100).toFixed(0)}% ของงบที่ตั้งไว้แล้ว ›</div>`);
     state.cards.forEach(c => {
       const w = isPayLater(c) ? null : getExpiryWarning(c.expiry);
       if (w) {
@@ -9981,10 +9990,15 @@
         catBudCard.style.display = 'none';
       } else {
         catBudCard.style.display = 'block';
+        const _selfIdsCat = new Set(state.people.filter(p => p.isSelf).map(p => p.id));
         const spentByCat = {};
         state.transactions.forEach(t => {
-          const amt = getTxMonthAmt(t, ym);
-          if (amt > 0.0001) spentByCat[t.category] = (spentByCat[t.category] || 0) + amt;
+          const mAmt = getTxMonthAmt(t, ym);
+          if (mAmt <= 0.0001) return;
+          const base = parseNum(t.amount) || 1;
+          const selfShare = getTxShares(t).filter(sp => _selfIdsCat.has(sp.ownerId)).reduce((a, sp) => a + parseNum(sp.amount), 0);
+          const selfAmt = mAmt * (selfShare / base);
+          if (selfAmt > 0.0001) spentByCat[t.category] = (spentByCat[t.category] || 0) + selfAmt;
         });
         document.getElementById('summaryCatBudgetBody').innerHTML = budgeted.map(c => {
           const bud = Number(c.monthlyBudget);
@@ -10022,9 +10036,20 @@
         selectedCalDate = todayStr.startsWith(calYm) ? todayStr : `${calYm}-01`;
       }
       {
+        // === v2.10 Scope Calendar to Selected Card (cycleCardId or filterCard) ===
+        const _activeCalCardId = (ui.summaryPeriod === 'cycle' && ui.cycleCardId)
+          ? ui.cycleCardId
+          : ((ui.filterCard && ui.filterCard !== 'all') ? ui.filterCard : 'all');
+        const _calTxs = _activeCalCardId === 'all'
+          ? state.transactions
+          : state.transactions.filter(t => _activeCalCardId === 'cash' ? (t.channel === 'cash' || t.cardId === 'cash') : t.cardId === _activeCalCardId);
+        const _calCards = _activeCalCardId === 'all'
+          ? state.cards
+          : state.cards.filter(c => c.id === _activeCalCardId);
+
         const dayTotals = {};
         const dayCounts = {};
-        state.transactions.forEach(t => {
+        _calTxs.forEach(t => {
           const amt = getTxMonthAmt(t, calYm);
           if (amt <= 0.0001) return;
           const _isInst = t.payType === 'installment' && Number(t.months) > 1;
@@ -10039,8 +10064,8 @@
           }
         });
         const maxAmt = Math.max(0, ...Object.values(dayTotals));
-        const cutoffDays = new Set(state.cards.filter(c => Number(c.cutoffDay) > 0).map(c => Number(c.cutoffDay)));
-        const dueDays = new Set(state.cards.filter(c => Number(c.dueDay) > 0).map(c => Number(c.dueDay)));
+        const cutoffDays = new Set(_calCards.filter(c => Number(c.cutoffDay) > 0).map(c => Number(c.cutoffDay)));
+        const dueDays = new Set(_calCards.filter(c => Number(c.dueDay) > 0).map(c => Number(c.dueDay)));
 
         let cells = '';
         for (let i = 0; i < firstDow; i++) cells += '<div class="cal-cell empty"></div>';
@@ -10071,9 +10096,9 @@
         const det = document.getElementById('summaryCalDetail');
         if (selectedCalDate && selectedCalDate.startsWith(calYm)) {
           const dNum = Number(selectedCalDate.slice(8, 10));
-          const dayTxs = state.transactions.filter(t => t.date === selectedCalDate);
-          const cutCards = state.cards.filter(c => Number(c.cutoffDay) === dNum);
-          const dueCards = state.cards.filter(c => Number(c.dueDay) === dNum);
+          const dayTxs = _calTxs.filter(t => t.date === selectedCalDate);
+          const cutCards = _calCards.filter(c => Number(c.cutoffDay) === dNum);
+          const dueCards = _calCards.filter(c => Number(c.dueDay) === dNum);
           let parts = [`<strong>${formatThaiDate(selectedCalDate)}</strong> • รวม ${fmtMoneyExact(dayTotals[dNum] || 0)} (${dayCounts[dNum] || dayTxs.length} รายการ)`];
           if (cutCards.length) parts.push(`<span style="color:#2563EB;">ตัดรอบ: ${cutCards.map(c => esc(getCardBadgeText(c))).join(', ')}</span>`);
           if (dueCards.length) parts.push(`<span style="color:#DC2626;">ครบกำหนดจ่าย: ${dueCards.map(c => esc(getCardBadgeText(c))).join(', ')}</span>`);
