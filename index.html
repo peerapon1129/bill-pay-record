@@ -7,6 +7,41 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Credit Card Record">
 <meta name="theme-color" id="metaThemeColor" content="#FFFFFF">
+<script>
+(function(){
+  try {
+    var root = document.documentElement;
+    root.classList.add('cc-booting');
+    var cRaw = localStorage.getItem('card_record_google_v2') || '{}';
+    var c = JSON.parse(cRaw);
+    var em = (c && c.email) ? String(c.email).toLowerCase().trim().replace(/[^a-z0-9._-]/g, '_') : '';
+    var stRaw = (em ? localStorage.getItem('card_record_acc_' + em) : null) || localStorage.getItem('card_record_app_v3_clean');
+    var st = stRaw ? JSON.parse(stRaw) : null;
+    var s = (st && st.settings) ? st.settings : {};
+    var isDark = !!s.darkMode;
+    root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    root.style.colorScheme = isDark ? 'dark' : 'light';
+    var bg = isDark ? '#0B1220' : '#F4F6F9';
+    var tb = isDark ? '#0B1220' : '#FFFFFF';
+    root.style.setProperty('background-color', bg, 'important');
+    var mt = document.getElementById('metaThemeColor');
+    if (mt) mt.content = tb;
+    if (s.themeColor && /^#[0-9a-fA-F]{6}$/.test(s.themeColor)) {
+      var h = s.themeColor.slice(1);
+      var r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+      var dr = Math.round(r*0.78), dg = Math.round(g*0.78), db = Math.round(b*0.78);
+      var dHex = '#' + [dr,dg,db].map(function(v){return v.toString(16).padStart(2,'0');}).join('');
+      root.style.setProperty('--primary', s.themeColor);
+      root.style.setProperty('--primary-dark', dHex);
+      root.style.setProperty('--primary-rgb', r+', '+g+', '+b);
+    }
+    setTimeout(function(){ root.classList.remove('cc-booting'); }, 1500);
+  } catch(e) {
+    document.documentElement.classList.remove('cc-booting');
+  }
+})();
+</script>
+<style>html.cc-booting body{opacity:0!important;}</style>
 <link rel="apple-touch-icon" href="data:image/jpeg;base64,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">
 <title>Credit Card Record — บันทึกรายจ่ายบัตรเครดิต</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -4374,26 +4409,6 @@
   [data-theme="dark"] .cash-age-pill.age-ok { background: rgba(45, 212, 191, 0.18); color: #5EEAD4; }
   [data-theme="dark"] .cash-age-pill.age-warn { background: rgba(251, 191, 36, 0.20); color: #FDE68A; }
   [data-theme="dark"] .cash-age-pill.age-danger { background: rgba(248, 113, 113, 0.22); color: #FCA5A5; }
-  .nav-btn { position: relative; }
-  .nav-badge-dot {
-    position: absolute;
-    top: 4px;
-    right: calc(50% - 20px);
-    min-width: 16px;
-    height: 16px;
-    padding: 0 4px;
-    border-radius: 999px;
-    background: #F59E0B;
-    color: #FFFFFF;
-    font-size: 10px;
-    font-weight: 800;
-    line-height: 16px;
-    text-align: center;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.28);
-    pointer-events: none;
-    z-index: 3;
-  }
-  .nav-badge-dot.danger { background: #EF4444; }
   #homeCashPendingCard.age-ok-card {
     border: 1.5px solid rgba(13, 148, 136, 0.48) !important;
   }
@@ -4518,7 +4533,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.80</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.83</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -4603,7 +4618,7 @@
 
     <div class="card" id="homeCashPendingCard" style="display:none; margin-bottom:12px;">
       <div class="card-head" style="margin-bottom:8px; gap:6px; flex-wrap:wrap;">
-        <h2 class="card-title" style="margin:0;">💸 เงินสด/โอนรอเก็บคืน</h2>
+        <h2 class="card-title" id="homeCashPendingTitle" style="margin:0;">💸 เงินสด/โอน ค้างเคลียร์</h2>
         <span class="tx-tag" id="homeCashPendingBadge" style="font-weight:800;">0 รายการ</span>
       </div>
       <div id="homeCashPendingBody"></div>
@@ -5221,7 +5236,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.80</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.83</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -5254,7 +5269,6 @@
       <span>บัตร</span>
     </button>
     <button type="button" class="nav-btn" data-tab="history">
-      <span class="nav-badge-dot" id="navHistoryCashBadge" style="display:none;">0</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
       <span>ประวัติ</span>
     </button>
@@ -9055,23 +9069,10 @@
   function renderHomeCashPendingCard() {
     const items = getPendingCashItems();
     const cardEl = document.getElementById('homeCashPendingCard');
+    const titleEl = document.getElementById('homeCashPendingTitle');
     const bodyEl = document.getElementById('homeCashPendingBody');
     const badgeEl = document.getElementById('homeCashPendingBadge');
-    const navBadge = document.getElementById('navHistoryCashBadge');
 
-    // 3) History nav badge dot
-    if (navBadge) {
-      if (items.length > 0) {
-        const maxAge = items[0].ageDays;
-        navBadge.textContent = items.length > 99 ? '99+' : String(items.length);
-        navBadge.classList.toggle('danger', maxAge >= 7);
-        navBadge.style.display = 'inline-block';
-      } else {
-        navBadge.style.display = 'none';
-      }
-    }
-
-    // 1) Home pending cash aging card
     if (!cardEl || !bodyEl) return;
     if (!items.length) {
       cardEl.style.display = 'none';
@@ -9079,18 +9080,29 @@
       return;
     }
     cardEl.style.display = 'block';
-    const total = items.reduce((s, x) => s + (x.dir === '+' ? x.amt : -x.amt), 0);
-    const absTotal = Math.abs(total);
+    const hasCollect = items.some(x => x.dir === '+');
+    const hasPayBack = items.some(x => x.dir === '-');
+    if (titleEl) {
+      if (hasCollect && hasPayBack) titleEl.textContent = '💸 เงินสด/โอน ค้างเคลียร์';
+      else if (hasPayBack) titleEl.textContent = '💸 เงินสด/โอน ต้องจ่ายคืน';
+      else titleEl.textContent = '💸 เงินสด/โอน รอเก็บคืน';
+    }
+    const collectTotal = items.filter(x => x.dir === '+').reduce((s, x) => s + x.amt, 0);
+    const payBackTotal = items.filter(x => x.dir === '-').reduce((s, x) => s + x.amt, 0);
     const maxAge = items[0].ageDays;
     cardEl.classList.toggle('glow-danger', maxAge >= 7);
     cardEl.classList.toggle('glow-warn', maxAge >= 3 && maxAge < 7);
     cardEl.classList.toggle('age-ok-card', maxAge < 3);
 
     if (badgeEl) {
-      const cls = maxAge >= 7 ? 'danger' : (maxAge >= 3 ? 'warn' : 'ok');
+      const cls = maxAge >= 7 ? 'danger' : (maxAge >= 3 ? 'warn' : (hasPayBack && !hasCollect ? 'warn' : 'ok'));
       badgeEl.className = `tx-tag ${cls}`;
       badgeEl.style.fontWeight = '800';
-      badgeEl.textContent = `${items.length} รายการ • ${fmtMoneyExact(absTotal)}${maxAge > 0 ? ` • นานสุด ${maxAge} วัน` : ' • วันนี้'}`;
+      const ageTxt = maxAge > 0 ? ` • นานสุด ${maxAge} วัน` : ' • วันนี้';
+      const amtTxt = (hasCollect && hasPayBack)
+        ? `เก็บ ${fmtMoneyExact(collectTotal)} / คืน ${fmtMoneyExact(payBackTotal)}`
+        : fmtMoneyExact(hasCollect ? collectTotal : payBackTotal);
+      badgeEl.textContent = `${items.length} รายการ • ${amtTxt}${ageTxt}`;
     }
 
     bodyEl.innerHTML = `<div class="mini-tx-list">${items.slice(0, 8).map(it => {
@@ -9100,6 +9112,7 @@
       const ageLbl = it.ageDays === 0 ? 'วันนี้' : `ค้าง ${it.ageDays} วัน`;
       const cat = getCat(it.tx.category);
       const col = it.dir === '+' ? '#059669' : '#D97706';
+      const roleLbl = it.dir === '+' ? 'เก็บคืน' : 'ต้องคืน';
       return `<button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
         <span class="mini-tx-left">
           <span class="mini-tx-ic">${cat.icon}</span>
@@ -9108,9 +9121,12 @@
             <small>${esc(pName)} • ${formatThaiDate(it.tx.date)} <span class="cash-age-pill ${ageCls}">${ageLbl}</span></small>
           </span>
         </span>
-        <span class="mini-tx-amt" style="color:${col};">${it.dir}${fmtMoneyExact(it.amt)} ›</span>
+        <span class="mini-tx-amt" style="color:${col};">${roleLbl} ${fmtMoneyExact(it.amt)} ›</span>
       </button>`;
     }).join('')}</div>${items.length > 8 ? `<div style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:6px;">แสดง 8 รายการที่ค้างนานสุด จากทั้งหมด ${items.length} รายการ (ดูครบได้ในแท็บประวัติ)</div>` : ''}`;
+    bodyEl.querySelectorAll('[data-open-tx-id]').forEach(btn => {
+      btn.addEventListener('click', () => openTxDetail(btn.dataset.openTxId));
+    });
   }
 
   function renderHomeDuePrepCard() {
@@ -12100,6 +12116,7 @@
     loadGisScript().catch(() => {});
   }
   renderAll();
+  document.documentElement.classList.remove('cc-booting');
   syncTopbarHeight();
   if (!getAppMode() && !cloud.enabled) showWelcomeGate();
 })();
