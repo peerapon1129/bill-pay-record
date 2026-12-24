@@ -4337,25 +4337,25 @@
   }
   .mc-row strong { font-variant-numeric: tabular-nums; }
 
-  /* === Restored Glowing Alerts (Delivery Record concept, zero !important blocking keyframes) === */
+  /* === Synchronized Alternating Glowing Alerts (2.8s shared cycle — Red then Amber, zero overlap) === */
   @keyframes cardRedGlow {
-    0%, 100% {
-      border-color: rgba(239, 68, 68, 0.75);
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22), 0 4px 12px rgba(239, 68, 68, 0.20);
+    0%, 48%, 100% {
+      border-color: rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 2px 8px rgba(239, 68, 68, 0.08);
     }
-    50% {
+    24% {
       border-color: #EF4444;
-      box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.42), 0 6px 24px rgba(239, 68, 68, 0.48);
+      box-shadow: 0 0 0 4.5px rgba(239, 68, 68, 0.36), 0 6px 22px rgba(239, 68, 68, 0.42);
     }
   }
   @keyframes cardAmberGlow {
-    0%, 100% {
-      border-color: rgba(245, 158, 11, 0.70);
-      box-shadow: 0 0 0 1.5px rgba(245, 158, 11, 0.22), 0 3px 10px rgba(245, 158, 11, 0.16);
+    0%, 50%, 98%, 100% {
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), 0 2px 8px rgba(245, 158, 11, 0.08);
     }
-    50% {
+    74% {
       border-color: #FBBF24;
-      box-shadow: 0 0 0 4.5px rgba(245, 158, 11, 0.40), 0 6px 22px rgba(245, 158, 11, 0.38);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.36), 0 6px 20px rgba(245, 158, 11, 0.34);
     }
   }
   .kpi-box.glow-danger,
@@ -4365,7 +4365,7 @@
     border-style: solid;
     border-color: #EF4444;
     background: #FEF2F2 !important;
-    animation: cardRedGlow 1.75s ease-in-out infinite !important;
+    animation: cardRedGlow 2.8s ease-in-out infinite !important;
     will-change: box-shadow, border-color;
   }
   [data-theme="dark"] .kpi-box.glow-danger,
@@ -4381,7 +4381,7 @@
     border-style: solid;
     border-color: rgba(245, 158, 11, 0.78);
     background: #FFFBEB !important;
-    animation: cardAmberGlow 2.0s ease-in-out infinite !important;
+    animation: cardAmberGlow 2.8s ease-in-out infinite !important;
     will-change: box-shadow, border-color;
   }
   [data-theme="dark"] .kpi-box.glow-warn,
@@ -4402,6 +4402,7 @@
     line-height: 1.4;
     margin-left: 4px;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .cash-age-pill.age-ok { background: rgba(13, 148, 136, 0.14); color: #0F766E; }
   .cash-age-pill.age-warn { background: rgba(245, 158, 11, 0.18); color: #B45309; }
@@ -4533,7 +4534,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.84</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.85</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -4617,9 +4618,9 @@
     </div>
 
     <div class="card" id="homeCashPendingCard" style="display:none; margin-bottom:12px;">
-      <div class="card-head" style="margin-bottom:8px; gap:6px; flex-wrap:wrap;">
-        <h2 class="card-title" id="homeCashPendingTitle" style="margin:0;">💸 เงินสด/โอน ค้างเคลียร์</h2>
-        <span class="tx-tag" id="homeCashPendingBadge" style="font-weight:800;">0 รายการ</span>
+      <div class="card-head" style="margin-bottom:8px; gap:6px; flex-direction:column; align-items:flex-start;">
+        <h2 class="card-title" id="homeCashPendingTitle" style="margin:0; white-space:nowrap;">💸 เงินสด/โอน ค้างเคลียร์</h2>
+        <span class="tx-tag" id="homeCashPendingBadge" style="font-weight:800; white-space:normal; line-height:1.35;">0 รายการ</span>
       </div>
       <div id="homeCashPendingBody"></div>
     </div>
@@ -5243,7 +5244,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.84</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.85</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -9131,11 +9132,11 @@
         const dDue = new Date(String(it.tx.cashDueDate).slice(0, 10) + 'T00:00:00');
         const dNow = new Date(nowParts().date + 'T00:00:00');
         const left = Math.round((dDue - dNow) / 86400000);
-        if (left < 0) { ageCls = 'age-danger'; ageLbl = `เลยกำหนด ${Math.abs(left)} วัน`; }
-        else if (left === 0) { ageCls = 'age-danger'; ageLbl = 'ครบคืนวันนี้'; }
-        else if (left <= 2) { ageCls = 'age-danger'; ageLbl = `คืนภายใน ${formatThaiDate(it.tx.cashDueDate)}`; }
-        else if (left <= 7) { ageCls = 'age-warn'; ageLbl = `คืนภายใน ${formatThaiDate(it.tx.cashDueDate)}`; }
-        else { ageCls = 'age-ok'; ageLbl = `คืนภายใน ${formatThaiDate(it.tx.cashDueDate)}`; }
+        if (left < 0) { ageCls = 'age-danger'; ageLbl = `เลย ${Math.abs(left)} วัน`; }
+        else if (left === 0) { ageCls = 'age-danger'; ageLbl = 'ครบวันนี้'; }
+        else if (left <= 2) { ageCls = 'age-danger'; ageLbl = `คืน ${formatThaiDate(it.tx.cashDueDate)}`; }
+        else if (left <= 7) { ageCls = 'age-warn'; ageLbl = `คืน ${formatThaiDate(it.tx.cashDueDate)}`; }
+        else { ageCls = 'age-ok'; ageLbl = `คืน ${formatThaiDate(it.tx.cashDueDate)}`; }
       }
       const cat = getCat(it.tx.category);
       const col = it.dir === '+' ? '#059669' : '#D97706';
@@ -10099,6 +10100,8 @@
         }).join('') : ''}
         <div class="setting-row"><span class="desc">หมวดหมู่</span><span class="lbl">${cat.icon} ${esc(cat.name)}</span></div>
         <div class="setting-row"><span class="desc">รูปแบบการจ่าย</span><span class="lbl">${(tx.channel === 'cash' || tx.cardId === 'cash') ? 'เงินสด/โอน' : (() => { const info = getInstallmentInfo(tx, ui.summaryMonth); return info ? `ผ่อน ${info.total} งวด (${fmtMoneyExact(info.monthlyAmt)}/ด.) • งวด ${Math.max(1, Math.min(info.total, info.index))}/${info.total}` : 'รูดเต็มจำนวน'; })()}</span></div>
+        ${(tx.channel === 'cash' || tx.cardId === 'cash') ? `<div class="setting-row"><span class="desc">คนออกเงินก้อนนี้</span><span class="lbl">${(() => { const cp = tx.cashPayerId ? getPerson(tx.cashPayerId) : null; return (cp && cp.id !== 'me' && !cp.isSelf) ? `🤝 ${esc(cp.name)} (ยืมเงิน / ต้องคืน)` : '🙋 ตัวเอง (ออกเงินเอง)'; })()}</span></div>
+        <div class="setting-row"><span class="desc">กำหนดคืนเงิน</span><span class="lbl" style="${tx.cashDueDate ? 'color:#D97706; font-weight:700;' : 'color:var(--text-muted);'}">${tx.cashDueDate ? formatThaiDate(tx.cashDueDate) : 'ไม่มีกำหนด'}</span></div>` : ''}
         ${(tx.channel !== 'cash' && tx.cardId !== 'cash' && c) ? `<div class="setting-row"><span class="desc">รอบเรียกเก็บ</span><span class="lbl" style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;"><span>${formatThaiYM(getTxBillingYM(tx, c))}</span><button type="button" class="tx-tag ${tx.shiftNextCycle ? 'ok' : 'warn'}" id="btnToggleShiftCycle" style="cursor:pointer; font-family:inherit; padding:3px 9px; border:1px solid ${tx.shiftNextCycle ? 'rgba(99,102,241,0.45)' : 'rgba(245,158,11,0.45)'}; background:${tx.shiftNextCycle ? 'rgba(99,102,241,0.12)' : ''}; color:${tx.shiftNextCycle ? '#4F46E5' : ''};">${tx.shiftNextCycle ? '↩ ย้ายกลับรอบเดิม' : '↪ ยกยอดไปรอบถัดไป'}</button></span></div>` : ''}
         ${isTxSplit(tx) ? `<div class="setting-row"><span class="desc">คนจ่ายเงินบิลนี้</span><span class="lbl">${(() => { const sp = getPerson(tx.splitPayerId || 'me'); return sp ? `${sp.emoji} ${esc(sp.name)}` : 'ตัวเอง'; })()}</span></div>` : ''}
         ${!isTxSplit(tx) ? `<div class="setting-row"><span class="desc">สถานะการจ่าย</span><span class="tx-tag ${tx.reimbursed ? 'ok' : 'warn'}">${tx.reimbursed ? '✓ จ่ายแล้ว' : '⏳ ยังไม่จ่าย'}</span></div>` : ''}
