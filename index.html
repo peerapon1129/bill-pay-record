@@ -41,7 +41,12 @@
   }
 })();
 </script>
-<style>html.cc-booting body{opacity:0!important;}</style>
+<style>html.cc-booting body{opacity:0!important;}
+  /* === v1.89 Prevent iOS Safari auto-zoom on input/select focus === */
+  input.input, select.select, textarea.textarea, #txInstRate, #txInstRateType, #ciRate, #ciRateType {
+    font-size: 16px !important;
+  }
+</style>
 <link rel="apple-touch-icon" href="data:image/jpeg;base64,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">
 <title>Credit Card Record — บันทึกรายจ่ายบัตรเครดิต</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -4534,7 +4539,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.85</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.08</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -4691,6 +4696,7 @@
         <div class="field">
           <label for="txAmount"><span>ยอดเงิน (บาท) <span class="req">*</span></span></label>
           <input type="text" inputmode="decimal" class="input amount-input" id="txAmount" placeholder="0.00" autocomplete="off">
+          <div id="txAmountLimitWarn" style="display:none; margin-top:6px; padding:7px 10px; border-radius:10px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.42); color:#DC2626; font-size:12px; font-weight:700; line-height:1.4;"></div>
         </div>
 
         <div class="field">
@@ -4764,18 +4770,25 @@
             <label for="txPayType">รูปแบบการจ่าย</label>
             <select class="select" id="txPayType">
               <option value="full">รูดเต็มจำนวน</option>
-              <option value="installment">ผ่อนชำระ (รายเดือน)</option>
+              <option value="installment">ผ่อนชำระ (0% / มีดอกเบี้ย)</option>
             </select>
           </div>
           <div class="field" id="installmentWrap" style="display:none;">
             <label for="txMonths">จำนวนงวด (เดือน)</label>
             <select class="select" id="txMonths">
+              <option value="2">2 เดือน</option>
               <option value="3">3 เดือน</option>
               <option value="4">4 เดือน</option>
+              <option value="5">5 เดือน</option>
               <option value="6">6 เดือน</option>
+              <option value="9">9 เดือน</option>
               <option value="10" selected>10 เดือน</option>
               <option value="12">12 เดือน</option>
+              <option value="18">18 เดือน</option>
               <option value="24">24 เดือน</option>
+              <option value="36">36 เดือน</option>
+              <option value="48">48 เดือน</option>
+              <option value="60">60 เดือน</option>
             </select>
           </div>
           <div class="field" id="cashbackWrap">
@@ -4787,6 +4800,44 @@
               <input type="text" inputmode="decimal" class="input" id="txCashback" placeholder="จำนวนเงินคืน (฿)" autocomplete="off">
             </div>
           </div>
+        </div>
+
+        <div id="installmentInterestWrap" style="display:none; margin-bottom:10px;">
+          <div class="form-row" style="margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="txInstRate" style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+                <span id="txInstRateLbl">ดอกเบี้ย (%/ปี)</span>
+                <button type="button" class="cp-quick-btn" id="txBtnZeroRate" style="flex:0 0 auto; width:auto; padding:2px 9px; font-size:10.5px; line-height:1.35; border-radius:999px;">0%</button>
+              </label>
+              <input type="text" inputmode="decimal" class="input" id="txInstRate" placeholder="0 = ปลอดดอกเบี้ย" autocomplete="off">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="txInstRateType">รูปแบบดอกเบี้ย</label>
+              <select class="select" id="txInstRateType">
+                <option value="flat">คงที่ (%/เดือน)</option>
+                <option value="eff">ลดต้นลดดอก (%/ปี)</option>
+              </select>
+            </div>
+          </div>
+          <div id="txInstPlanHint" style="font-size:11px; color:var(--text-muted); margin-top:4px;"></div>
+          <details id="txInstStmtDetails" style="margin-top:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:7px 10px;">
+            <summary style="font-size:11.5px; font-weight:700; color:var(--text-muted); cursor:pointer;">🧾 เทียบยอดตามใบแจ้งยอดจริง (ถ้าไม่ตรงสูตร)</summary>
+            <div style="font-size:10.5px; color:var(--text-muted); margin:5px 0 8px; line-height:1.4;">กรอกเฉพาะเมื่อแอปจริงคิดดอกรายวัน (÷365) หรือวันตัดรอบต่างจากเดือนปฏิทิน — เว้นว่าง = คำนวณอัตโนมัติ</div>
+            <div class="form-row" style="margin-bottom:6px;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="txInstPaidOverride" style="font-size:11px;">จ่ายแล้ว (งวด)</label>
+                <input type="text" inputmode="numeric" class="input" id="txInstPaidOverride" pattern="[0-9]*" placeholder="อัตโนมัติ" autocomplete="off">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="txInstMonthlyOverride" style="font-size:11px;">ค่างวดจริง (฿/ด.)</label>
+                <input type="text" inputmode="decimal" class="input" id="txInstMonthlyOverride" placeholder="อัตโนมัติ" autocomplete="off">
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="txInstBalanceOverride" style="font-size:11px;">เงินต้นคงเหลือตามใบแจ้งยอด (฿)</label>
+              <input type="text" inputmode="decimal" class="input" id="txInstBalanceOverride" placeholder="เว้นว่าง = คำนวณตามงวด" autocomplete="off">
+            </div>
+          </details>
         </div>
 
         <div id="installmentPreview" style="display:none; font-size:12px; color:var(--info); background:var(--info-bg); padding:8px 11px; border-radius:10px; margin-bottom:12px; font-weight:700;"></div>
@@ -4946,7 +4997,15 @@
 
     <div class="card" id="summaryCalendarCard" style="display:none; margin-bottom:12px;">
       <div class="card-head" style="margin-bottom:6px;">
-        <h2 class="card-title" style="margin:0;">📅 ปฏิทิน <span id="summaryCalMonthLbl" style="color:var(--primary);"></span></h2>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <h2 class="card-title" style="margin:0; font-size:14.5px;">📅 ปฏิทิน</h2>
+          <button type="button" id="calPrevMonthBtn" aria-label="เดือนก่อนหน้า" style="width:26px; height:26px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:15px; font-weight:800; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0;">‹</button>
+          <span style="position:relative; display:inline-flex; align-items:center; justify-content:center; min-width:98px;">
+            <span id="summaryCalMonthLbl" style="color:var(--primary); font-size:14px; font-weight:800; text-align:center;"></span>
+            <input type="month" id="calMonthJumpInput" aria-label="เลือกเดือนและปี" style="position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; border:0; background:transparent; padding:0; margin:0;">
+          </span>
+          <button type="button" id="calNextMonthBtn" aria-label="เดือนถัดไป" style="width:26px; height:26px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:15px; font-weight:800; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0;">›</button>
+        </div>
         <div style="display:flex; gap:8px; font-size:10px; color:var(--text-muted); font-weight:700;">
           <span><span class="cal-dot cutoff" style="display:inline-block; vertical-align:middle; margin-right:2px;"></span>ตัดรอบ</span>
           <span><span class="cal-dot due" style="display:inline-block; vertical-align:middle; margin-right:2px;"></span>จ่าย</span>
@@ -5122,11 +5181,11 @@
         <div class="form-row">
           <div class="field">
             <label for="setDefaultApr">ดอกเบี้ยต่อปี (%)</label>
-            <input type="number" step="0.01" min="0" max="36" class="input" id="setDefaultApr" placeholder="16">
+            <input type="number" step="0.01" min="0" max="36" class="input" id="setDefaultApr" inputmode="decimal" placeholder="16">
           </div>
           <div class="field">
             <label for="setDefaultMinPayRate">จ่ายขั้นต่ำ (%)</label>
-            <input type="number" step="0.1" min="0" max="100" class="input" id="setDefaultMinPayRate" placeholder="8">
+            <input type="number" step="0.1" min="0" max="100" class="input" id="setDefaultMinPayRate" inputmode="decimal" placeholder="8">
           </div>
         </div>
         <div class="form-row">
@@ -5244,7 +5303,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.85</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.08</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -5416,7 +5475,7 @@
         </div>
         <div class="field" id="cLast4Wrap">
           <label for="cLast4"><span>เลขท้าย 4 หลัก <span class="req">*</span></span></label>
-          <input type="text" class="input" id="cLast4" maxlength="4" inputmode="numeric" placeholder="1234">
+          <input type="text" class="input" id="cLast4" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="1234">
         </div>
       </div>
 
@@ -5446,11 +5505,11 @@
       <div class="form-row">
         <div class="field" id="cCutoffWrap">
           <label for="cCutoff"><span>วันสรุปยอด <span class="req" id="cCutoffReq">*</span></span></label>
-          <input type="number" class="input" id="cCutoff" min="1" max="31" placeholder="15">
+          <input type="number" class="input" id="cCutoff" inputmode="numeric" pattern="[0-9]*" min="1" max="31" placeholder="15">
         </div>
         <div class="field">
           <label for="cDue"><span>วันครบกำหนดจ่าย <span class="req">*</span></span></label>
-          <input type="number" class="input" id="cDue" min="1" max="31" placeholder="5">
+          <input type="number" class="input" id="cDue" inputmode="numeric" pattern="[0-9]*" min="1" max="31" placeholder="5">
         </div>
       </div>
 
@@ -5477,11 +5536,11 @@
           <div class="form-row">
             <div class="field" style="margin-bottom:6px;">
               <label for="cApr" style="font-size:11.5px;">ดอกเบี้ย/ปี (%)</label>
-              <input type="number" step="0.01" min="0" max="36" class="input" id="cApr" placeholder="ใช้ค่ากลาง">
+              <input type="number" step="0.01" min="0" max="36" class="input" id="cApr" inputmode="decimal" placeholder="ใช้ค่ากลาง">
             </div>
             <div class="field" style="margin-bottom:6px;">
               <label for="cMinPayRate" style="font-size:11.5px;">ขั้นต่ำ (%)</label>
-              <input type="number" step="0.1" min="0" max="100" class="input" id="cMinPayRate" placeholder="ใช้ค่ากลาง">
+              <input type="number" step="0.1" min="0" max="100" class="input" id="cMinPayRate" inputmode="decimal" placeholder="ใช้ค่ากลาง">
             </div>
           </div>
           <div class="field" style="margin-bottom:0;">
@@ -5553,6 +5612,7 @@
   <div class="modal-sheet">
     <h3 class="modal-title" id="confirmTitle" style="margin-bottom:8px; font-size:16px; font-weight:800; line-height:1.35;">ยืนยันการทำรายการ</h3>
     <p id="confirmDesc" style="margin:0; color:var(--text-muted); font-size:13px; line-height:1.55; white-space:pre-line; max-height:52vh; overflow-y:auto;"></p>
+    <div id="confirmExtra" style="margin-top:8px;"></div>
     <div class="confirm-actions">
       <button type="button" class="btn btn-secondary btn-sm" id="confirmCancelBtn">ยกเลิก</button>
       <button type="button" class="btn btn-danger btn-sm" id="confirmOkBtn">ยืนยัน</button>
@@ -5950,6 +6010,216 @@
         { months: 3, rate: 0.74, type: 'flat' },
         { months: 6, rate: 0.74, type: 'flat' },
         { months: 10, rate: 0.74, type: 'flat' }
+      ]
+    }
+  };
+
+  // === v1.86 Official Thai PayLater, Extra & Digital Cash-Loan Installment Rates ===
+  const PAYLATER_INSTALLMENT_PLANS = {
+    spaylater: {
+      program: 'SPayLater (Shopee)',
+      minAmt: 1,
+      note: 'ลดต้นลดดอก 0%–25%/ปี (จ่ายเต็มรอบถัดไป 0% • ผ่อน 2/3/5/12 เดือน)',
+      options: [
+        { months: 1, rate: 0, type: 'eff' },
+        { months: 2, rate: 25, type: 'eff' },
+        { months: 3, rate: 25, type: 'eff' },
+        { months: 5, rate: 25, type: 'eff' },
+        { months: 12, rate: 25, type: 'eff' }
+      ]
+    },
+    spaylater_xtra: {
+      program: 'SPayLater Limit Xtra',
+      minAmt: 3000,
+      note: 'Term Loan ลดต้นลดดอก 0%–15%/ปี ผ่อน 5–36 เดือน ขั้นต่ำ ฿3,000.00',
+      options: [
+        { months: 5, rate: 15, type: 'eff' },
+        { months: 12, rate: 15, type: 'eff' },
+        { months: 18, rate: 15, type: 'eff' },
+        { months: 24, rate: 15, type: 'eff' },
+        { months: 36, rate: 15, type: 'eff' }
+      ]
+    },
+    seasycash: {
+      program: 'SEasyCash (กดเงินสด)',
+      minAmt: 0,
+      note: 'ลดต้นลดดอก P-Loan สูงสุด 25%/ปี (Nano สูงสุด 33%/ปี แก้ไข % ตามสัญญาจริงได้)',
+      options: [
+        { months: 2, rate: 25, type: 'eff' },
+        { months: 3, rate: 25, type: 'eff' },
+        { months: 5, rate: 25, type: 'eff' },
+        { months: 6, rate: 25, type: 'eff' },
+        { months: 9, rate: 25, type: 'eff' },
+        { months: 12, rate: 25, type: 'eff' }
+      ]
+    },
+    seasycash_xtra: {
+      program: 'SEasyCash Xtra (กดเงินสดก้อนใหญ่)',
+      minAmt: 0,
+      note: 'Term Loan ลดต้นลดดอก 0%–25%/ปี เบิกครั้งเดียว ผ่อน 12–36 เดือน',
+      options: [
+        { months: 12, rate: 25, type: 'eff' },
+        { months: 18, rate: 25, type: 'eff' },
+        { months: 24, rate: 25, type: 'eff' },
+        { months: 36, rate: 25, type: 'eff' }
+      ]
+    },
+    tiktokpaylater: {
+      program: 'TikTok PayLater',
+      minAmt: 0,
+      note: 'คงที่ 2.08%/เดือน (≈25%/ปี) ผ่อน 1, 2, 3, 5 เดือน (โปร 0% กดปุ่ม 0% ได้)',
+      options: [
+        { months: 1, rate: 0, type: 'flat' },
+        { months: 2, rate: 2.08, type: 'flat' },
+        { months: 3, rate: 2.08, type: 'flat' },
+        { months: 5, rate: 2.08, type: 'flat' }
+      ]
+    },
+    tiktok_trustloan: {
+      program: 'สินเชื่อวางใจ TrustLoan (TikTok)',
+      minAmt: 0,
+      note: 'สินเชื่อเงินสด ลดต้นลดดอกสูงสุด 25%/ปี (แก้ไข % และงวดตามหน้าแอปได้)',
+      options: [
+        { months: 3, rate: 25, type: 'eff' },
+        { months: 6, rate: 25, type: 'eff' },
+        { months: 9, rate: 25, type: 'eff' },
+        { months: 12, rate: 25, type: 'eff' }
+      ]
+    },
+    lazpaylater: {
+      program: 'LazPayLater (Lazada)',
+      minAmt: 0,
+      note: 'จ่ายเต็มใน 40 วัน 0% • แผนผ่อน 3/6/12 เดือน ดอกเบี้ยลดต้นลดดอก 0%–15%/ปี',
+      options: [
+        { months: 1, rate: 0, type: 'eff' },
+        { months: 3, rate: 15, type: 'eff' },
+        { months: 6, rate: 15, type: 'eff' },
+        { months: 12, rate: 15, type: 'eff' }
+      ]
+    },
+    lazada_fastcash: {
+      program: 'Lazada FastCash (กดเงินสด)',
+      minAmt: 0,
+      note: 'ลดต้นลดดอกไม่เกิน 33%/ปี สูงสุด 12 เดือน',
+      options: [
+        { months: 3, rate: 33, type: 'eff' },
+        { months: 6, rate: 33, type: 'eff' },
+        { months: 12, rate: 33, type: 'eff' }
+      ]
+    },
+    grabpaylater: {
+      program: 'Grab PayLater',
+      minAmt: 0,
+      note: 'รวมบิลจ่ายเต็มรอบหน้า 0% หรือแบ่ง 4 งวด (แก้ไข % ได้หากมีค่าธรรมเนียม)',
+      options: [
+        { months: 1, rate: 0, type: 'eff' },
+        { months: 4, rate: 0, type: 'eff' }
+      ]
+    },
+    grab_quickcash: {
+      program: 'Grab Quick Cash (เงินสดทันใจ)',
+      minAmt: 5000,
+      note: 'ลดต้นลดดอก ~2.75%/เดือน (33%/ปี) เบิกขั้นต่ำ ฿5,000.00',
+      options: [
+        { months: 3, rate: 33, type: 'eff' },
+        { months: 6, rate: 33, type: 'eff' },
+        { months: 12, rate: 33, type: 'eff' }
+      ]
+    },
+    paynext: {
+      program: 'PayNext (TrueMoney)',
+      minAmt: 0,
+      note: 'ลดต้นลดดอกสูงสุด 25%/ปี (ไม่เสียดอกเมื่อจ่ายเต็มตรงกำหนด)',
+      options: [
+        { months: 1, rate: 0, type: 'eff' },
+        { months: 3, rate: 25, type: 'eff' },
+        { months: 5, rate: 25, type: 'eff' }
+      ]
+    },
+    paynext_extra: {
+      program: 'PayNext Extra (TrueMoney)',
+      minAmt: 0,
+      note: 'ลดต้นลดดอก 18%–25%/ปี ผ่อนสินค้าหรือเบิกเงินสดได้สูงสุด 48 เดือน',
+      options: [
+        { months: 3, rate: 25, type: 'eff' },
+        { months: 6, rate: 25, type: 'eff' },
+        { months: 12, rate: 25, type: 'eff' },
+        { months: 24, rate: 25, type: 'eff' },
+        { months: 36, rate: 25, type: 'eff' },
+        { months: 48, rate: 25, type: 'eff' }
+      ]
+    },
+    kpaylater: {
+      program: 'K PAY LATER (กสิกรไทย / K PLUS)',
+      minAmt: 0,
+      note: 'ลดต้นลดดอกสูงสุด 25%/ปี ระยะเวลาผ่อน 1, 3 หรือ 5 เดือน',
+      options: [
+        { months: 1, rate: 0, type: 'eff' },
+        { months: 3, rate: 25, type: 'eff' },
+        { months: 5, rate: 25, type: 'eff' }
+      ]
+    },
+    atome: {
+      program: 'Atome',
+      minAmt: 0,
+      note: 'แบ่งจ่าย 3 งวด 0% เมื่อจ่ายตรงกำหนด (ตามประกาศ 0%–15%/ปี)',
+      options: [
+        { months: 3, rate: 0, type: 'eff' }
+      ]
+    },
+    linebk: {
+      program: 'LINE BK (วงเงินให้ยืม / นาโน)',
+      minAmt: 0,
+      note: 'ลดต้นลดดอก 18%–25%/ปี (นาโน 33%/ปี) ผ่อนสูงสุด 60 เดือน',
+      options: [
+        { months: 6, rate: 25, type: 'eff' },
+        { months: 12, rate: 25, type: 'eff' },
+        { months: 24, rate: 25, type: 'eff' },
+        { months: 36, rate: 25, type: 'eff' },
+        { months: 60, rate: 25, type: 'eff' }
+      ]
+    },
+    finnix: {
+      program: 'FINNIX (ฟินนิกซ์)',
+      minAmt: 0,
+      note: 'นาโนไฟแนนซ์ ลดต้นลดดอกสูงสุด 33%/ปี สูงสุด 12 เดือน',
+      options: [
+        { months: 3, rate: 33, type: 'eff' },
+        { months: 6, rate: 33, type: 'eff' },
+        { months: 12, rate: 33, type: 'eff' }
+      ]
+    },
+    moneythunder: {
+      program: 'MoneyThunder (มันนี่ทันเดอร์)',
+      minAmt: 0,
+      note: 'ลดต้นลดดอก 25%/ปี (นาโน 33%/ปี) ผ่อนสูงสุด 60 เดือน',
+      options: [
+        { months: 6, rate: 25, type: 'eff' },
+        { months: 12, rate: 25, type: 'eff' },
+        { months: 24, rate: 25, type: 'eff' },
+        { months: 36, rate: 25, type: 'eff' },
+        { months: 60, rate: 25, type: 'eff' }
+      ]
+    },
+    rabbitcash: {
+      program: 'Rabbit Cash (แรบบิทแคช)',
+      minAmt: 0,
+      note: 'ลดต้นลดดอกสูงสุด 33%/ปี ผ่อนสูงสุด 36 เดือน',
+      options: [
+        { months: 6, rate: 33, type: 'eff' },
+        { months: 12, rate: 33, type: 'eff' },
+        { months: 24, rate: 33, type: 'eff' },
+        { months: 36, rate: 33, type: 'eff' }
+      ]
+    },
+    custom_pl: {
+      program: 'PayLater / สินเชื่อเงินสดอื่นๆ',
+      minAmt: 0,
+      note: 'กรอก % ดอกเบี้ยและเลือกรูปแบบ (คงที่หรือลดต้นลดดอก) ตามสัญญาจริงได้เอง',
+      options: [
+        { months: 3, rate: 25, type: 'eff' },
+        { months: 6, rate: 25, type: 'eff' },
+        { months: 12, rate: 25, type: 'eff' }
       ]
     }
   };
@@ -6379,9 +6649,11 @@
   }
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-  function askConfirm(title, desc, onOk, okLabel = 'ยืนยัน', okClass = 'btn-danger', onCancel = null, cancelLabel = 'ยกเลิก') {
+  function askConfirm(title, desc, onOk, okLabel = 'ยืนยัน', okClass = 'btn-danger', onCancel = null, cancelLabel = 'ยกเลิก', extraHtml = '') {
     document.getElementById('confirmTitle').textContent = title;
     document.getElementById('confirmDesc').textContent = desc;
+    const _ce = document.getElementById('confirmExtra');
+    if (_ce) { _ce.innerHTML = extraHtml || ''; _ce.style.display = extraHtml ? 'block' : 'none'; }
     const okBtn = document.getElementById('confirmOkBtn');
     if (okBtn) {
       okBtn.textContent = okLabel;
@@ -7040,6 +7312,11 @@
     setVal('txMonths', '3');
     setVal('logCashPayer', 'me');
     setVal('logCashDueDate', '');
+    const _ir = document.getElementById('txInstRate'); if (_ir) { _ir.value = ''; _ir.dataset.touched = ''; }
+    const _poR = document.getElementById('txInstPaidOverride'); if (_poR) _poR.value = '';
+    const _boR = document.getElementById('txInstBalanceOverride'); if (_boR) _boR.value = '';
+    const _moR = document.getElementById('txInstMonthlyOverride'); if (_moR) _moR.value = '';
+    const _detR = document.getElementById('txInstStmtDetails'); if (_detR) _detR.open = false;
     const rEl = document.getElementById('txReimbursed');
     if (rEl) rEl.checked = false;
     const n = new Date();
@@ -7132,27 +7409,257 @@
     return (b.y - a.y) * 12 + (b.m - a.m);
   }
 
+  function addMonthsYM(ym, delta) {
+    const p = String(ym || '2026-12').slice(0, 7).split('-').map(Number);
+    const d = new Date(p[0], (p[1] - 1) + (Number(delta) || 0), 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  // === v1.90 Unified Installment Amortization (0% / Flat / Effective) ===
+  function getDueDateForYM(ym, dueDay) {
+    const p = String(ym || '2026-12').slice(0, 7).split('-').map(Number);
+    const maxD = new Date(p[0], p[1], 0).getDate();
+    return `${p[0]}-${String(p[1]).padStart(2, '0')}-${String(Math.min(Math.max(1, Number(dueDay) || 1), maxD)).padStart(2, '0')}`;
+  }
+  function diffDaysISO(d1, d2) {
+    const a = String(d1 || '').slice(0, 10).split('-').map(Number);
+    const b = String(d2 || '').slice(0, 10).split('-').map(Number);
+    if (a.length !== 3 || b.length !== 3 || a.some(isNaN) || b.some(isNaN)) return 30;
+    return Math.round((new Date(b[0], b[1] - 1, b[2]) - new Date(a[0], a[1] - 1, a[2])) / 86400000);
+  }
+
+  function getInstallmentAmortization(tx, paidCountInput, currentIdxInput, opts = {}) {
+    const P = Math.max(0, parseNum(tx.amount));
+    const n = Math.max(1, parseInt(tx.months, 10) || 1);
+    const rawRate = (tx.instRate !== undefined && tx.instRate !== null && tx.instRate !== '') ? Math.max(0, parseNum(tx.instRate)) : 0;
+    const rType = tx.instRateType === 'flat' ? 'flat' : 'eff';
+    const savedPmt = (tx.instMonthlyAmt !== undefined && tx.instMonthlyAmt !== null && parseNum(tx.instMonthlyAmt) > 0)
+      ? Math.round(parseNum(tx.instMonthlyAmt) * 100) / 100
+      : ((tx.convertedFromFull && parseNum(tx.convertedFromFull.monthlyPayment) > 0)
+        ? Math.round(parseNum(tx.convertedFromFull.monthlyPayment) * 100) / 100
+        : 0);
+    const calc = calcInstallmentPlan(P, n, rawRate, rType);
+    const monthlyAmt = savedPmt > 0 ? savedPmt : Math.round(calc.monthlyAmt * 100) / 100;
+    const paidCount = Math.max(0, Math.min(n, parseInt(paidCountInput, 10) || 0));
+    const curIdx = Math.max(1, Math.min(n, parseInt(currentIdxInput, 10) || Math.max(1, paidCount)));
+    const hasInterest = rawRate > 0.00001 || (monthlyAmt * n - P) > 0.5;
+
+    let rem = P;
+    let interestPaidSoFar = 0;
+    let curMonthPrincipal = P / n;
+    let curMonthInterest = 0;
+
+    if (!hasInterest) {
+      const pPer = P / n;
+      rem = Math.max(0, P - pPer * paidCount);
+      curMonthPrincipal = curIdx === n ? Math.max(0, P - pPer * (n - 1)) : pPer;
+      curMonthInterest = 0;
+    } else if (rType === 'flat') {
+      const pPer = P / n;
+      const iPer = Math.max(0, monthlyAmt - pPer);
+      rem = Math.max(0, P - pPer * paidCount);
+      interestPaidSoFar = iPer * paidCount;
+      curMonthPrincipal = curIdx === n ? Math.max(0, P - pPer * (n - 1)) : pPer;
+      curMonthInterest = iPer;
+    } else {
+      // === v2.04 Actual Daily Interest (÷365) when dueDay or paidMonthDates exist ===
+      const _card = opts.card || (tx.cardId ? state.cards.find(x => x.id === tx.cardId) : null);
+      const _firstDueYM = opts.firstDueYM || (tx.date || '2026-12').slice(0, 7);
+      const _useDaily = !!(tx.date && ((_card && Number(_card.dueDay) > 0) || (tx.paidMonthDates && Object.keys(tx.paidMonthDates).length > 0)));
+      const _dueDay = (_card && Number(_card.dueDay) > 0) ? Number(_card.dueDay) : (Number(String(tx.date || '').slice(8, 10)) || 1);
+      const _dailyRate = (rawRate / 100) / 365;
+      const _mRate = (rawRate / 100) / 12;
+      let _prevDate = normDate(tx.date || '');
+      let _curDays = 30;
+      let _paidRem = P;
+      let _paidInt = 0;
+      let _pendingLateInt = 0;
+      let _curLateCarryIn = 0;
+
+      for (let m = 1; m <= n; m++) {
+        const _ymM = addMonthsYM(_firstDueYM, m - 1);
+        const _actualPD = (tx.paidMonthDates && tx.paidMonthDates[_ymM]) ? normDate(tx.paidMonthDates[_ymM]) : '';
+        const _dueD = getDueDateForYM(_ymM, _dueDay);
+        // Ascend Nano rule: cap current installment's normal interest accrual at dueDate if paid late; carry late days to next bill
+        const _lateDays = (_useDaily && _actualPD && _actualPD > _dueD) ? diffDaysISO(_dueD, _actualPD) : 0;
+        const _payDate = _lateDays > 0 ? _dueD : (_actualPD || _dueD);
+        const _days = _useDaily ? Math.max(1, diffDaysISO(_prevDate, _payDate)) : 30;
+        const _carryIn = _pendingLateInt;
+        const _ovPay = (tx.monthlyOverrides && tx.monthlyOverrides[_ymM] !== undefined && parseNum(tx.monthlyOverrides[_ymM]) > 0.009)
+          ? Math.round(parseNum(tx.monthlyOverrides[_ymM]) * 100) / 100
+          : Math.round((monthlyAmt + _carryIn) * 100) / 100;
+        const intM = _useDaily ? Math.round(rem * _dailyRate * _days * 100) / 100 : (rem * _mRate);
+        const prinM = (m === n) ? rem : Math.max(0, Math.min(rem, Math.round(((_ovPay - _carryIn) - intM) * 100) / 100));
+        if (m === curIdx) {
+          curMonthPrincipal = prinM;
+          curMonthInterest = Math.round((intM + _carryIn) * 100) / 100;
+          _curDays = _days;
+          _curLateCarryIn = _carryIn;
+        }
+        rem = Math.max(0, Math.round((rem - prinM) * 100) / 100);
+        if (m <= paidCount) {
+          _paidRem = rem;
+          _paidInt = Math.round((_paidInt + intM + _carryIn) * 100) / 100;
+        }
+        // v2.08: Carry late-payment daily interest on this installment's principal to the NEXT installment
+        _pendingLateInt = (_lateDays > 0 && prinM > 0)
+          ? Math.round(prinM * _dailyRate * _lateDays * 100) / 100
+          : 0;
+        _prevDate = _payDate;
+      }
+      rem = _paidRem;
+      interestPaidSoFar = _paidInt;
+      var _isDaily365 = _useDaily;
+      var _curMonthDays = _curDays;
+    }
+
+    const hasBalOverride = tx.instBalanceOverride !== undefined && tx.instBalanceOverride !== null && tx.instBalanceOverride !== '';
+    const remainingPrincipal = hasBalOverride
+      ? Math.max(0, Math.round(parseNum(tx.instBalanceOverride) * 100) / 100)
+      : Math.round(rem * 100) / 100;
+    const principalRestored = Math.max(0, Math.round((P - remainingPrincipal) * 100) / 100);
+    return {
+      monthlyAmt,
+      totalInterest: Math.round(Math.max(0, calc.totalInterest) * 100) / 100,
+      remainingPrincipal,
+      principalRestored,
+      interestPaidSoFar: Math.round(interestPaidSoFar * 100) / 100,
+      curMonthPrincipal: Math.round(curMonthPrincipal * 100) / 100,
+      curMonthInterest: Math.round(curMonthInterest * 100) / 100,
+      instRate: rawRate,
+      instRateType: rType,
+      hasInterest,
+      isDaily365: typeof _isDaily365 !== 'undefined' ? !!_isDaily365 : false,
+      curMonthDays: typeof _curMonthDays !== 'undefined' ? _curMonthDays : 30,
+      lateCarryIn: typeof _curLateCarryIn !== 'undefined' ? _curLateCarryIn : 0
+    };
+  }
+
   function getInstallmentInfo(tx, targetYM) {
     const total = Number(tx.months) || 1;
     const isInst = tx.payType === 'installment' && total > 1;
     if (!isInst) return null;
-    const txYM = (tx.date || '2026-12').slice(0, 7);
-    const diff = getMonthDiff(txYM, targetYM);
+    // === v1.98 True First Due Month from Card cutoffDay & dueDay ===
+    let firstDueYM = (tx.date || '2026-12').slice(0, 7);
+    const _instCard = tx.cardId ? state.cards.find(x => x.id === tx.cardId) : null;
+    if (_instCard && Number(_instCard.cutoffDay) > 0 && Number(_instCard.dueDay) > 0 && tx.date) {
+      const _cut = Number(_instCard.cutoffDay);
+      const _due = Number(_instCard.dueDay);
+      const _txD = Number(String(tx.date).slice(8, 10)) || 1;
+      let _stmtYM = String(tx.date).slice(0, 7);
+      if (_txD > _cut) _stmtYM = addMonthsYM(_stmtYM, 1);
+      firstDueYM = (_due < _cut) ? addMonthsYM(_stmtYM, 1) : _stmtYM;
+    }
+    const diff = getMonthDiff(firstDueYM, targetYM);
     const idx = diff + 1; // 1-based installment number in targetYM
-    const monthlyAmt = Math.round((parseNum(tx.amount) / total) * 100) / 100;
-    const paidCount = Math.max(0, Math.min(total, idx));
+    const hasOverride = tx.instPaidCountOverride !== undefined && tx.instPaidCountOverride !== null && tx.instPaidCountOverride !== '';
+    const hasPaidMonthsArr = Array.isArray(tx.paidMonths);
+    const autoPaid = Math.max(0, Math.min(total, idx));
+    // v2.06: Respect explicit override > actual paidMonths tracked > legacy auto-by-month fallback
+    const paidCount = hasOverride
+      ? Math.max(0, Math.min(total, parseInt(tx.instPaidCountOverride, 10) || 0))
+      : (hasPaidMonthsArr ? Math.min(total, tx.paidMonths.length) : autoPaid);
     const remainingMonths = Math.max(0, total - paidCount);
-    const remainingAmt = Math.max(0, Math.round((parseNum(tx.amount) - (monthlyAmt * paidCount)) * 100) / 100);
+    const amort = getInstallmentAmortization(tx, paidCount, idx, { card: _instCard, firstDueYM });
+    const _ovRaw = (tx.monthlyOverrides && targetYM && tx.monthlyOverrides[targetYM] !== undefined) ? parseNum(tx.monthlyOverrides[targetYM]) : 0;
+    const _hasMonthOv = _ovRaw > 0.009;
+    const _effMonthly = _hasMonthOv
+      ? Math.round(_ovRaw * 100) / 100
+      : Math.round((amort.monthlyAmt + (amort.lateCarryIn || 0)) * 100) / 100;
     return {
       index: idx,
       total,
-      monthlyAmt,
+      monthlyAmt: _effMonthly,
+      baseMonthlyAmt: amort.monthlyAmt,
+      hasMonthOverride: _hasMonthOv,
       paidCount,
       remainingMonths,
-      remainingAmt,
+      remainingAmt: amort.remainingPrincipal,
+      principalRestored: amort.principalRestored,
+      totalInterest: amort.totalInterest,
+      interestPaidSoFar: amort.interestPaidSoFar,
+      curMonthPrincipal: amort.curMonthPrincipal,
+      curMonthInterest: amort.curMonthInterest,
+      instRate: amort.instRate,
+      instRateType: amort.instRateType,
+      hasInterest: amort.hasInterest,
+      isDaily365: amort.isDaily365,
+      curMonthDays: amort.curMonthDays,
+      lateCarryIn: amort.lateCarryIn || 0,
+      isStmtSynced: (tx.instBalanceOverride !== undefined && tx.instBalanceOverride !== null && tx.instBalanceOverride !== '') || hasOverride,
       isActiveInMonth: idx >= 1 && idx <= total,
       isCompleted: idx > total,
       isFuture: idx < 1
+    };
+  }
+
+  // === v1.94 Per-Month Installment Paid Tracking ===
+  function isInstallmentMonthPaid(tx, ym) {
+    if (!tx) return false;
+    if (tx.reimbursed) return true;
+    const total = Number(tx.months) || 1;
+    if (tx.payType !== 'installment' || total <= 1) return !!tx.reimbursed;
+    const target = ym || (typeof getCurrentYM === 'function' ? getCurrentYM() : (ui.summaryMonth || '2026-12'));
+    return Array.isArray(tx.paidMonths) && tx.paidMonths.includes(target);
+  }
+
+  function toggleInstallmentMonthPaid(tx, ym, isPaid) {
+    if (!tx) return;
+    if (!Array.isArray(tx.paidMonths)) tx.paidMonths = [];
+    const target = ym || (typeof getCurrentYM === 'function' ? getCurrentYM() : (ui.summaryMonth || '2026-12'));
+    const set = new Set(tx.paidMonths);
+    if (isPaid) set.add(target);
+    else set.delete(target);
+    tx.paidMonths = Array.from(set).sort();
+    const total = Number(tx.months) || 1;
+    tx.reimbursed = tx.paidMonths.length >= total;
+    if (!isPaid && tx.paidMonthDates && typeof tx.paidMonthDates === 'object') {
+      delete tx.paidMonthDates[target];
+    }
+  }
+
+  // === v1.96 Actual Payment Date Timing (Early / On-Time / Late) ===
+  function getInstallmentPayTiming(tx, card, paidDateStr, info) {
+    if (!paidDateStr || !card || !Number(card.dueDay)) return null;
+    const dueDay = Math.max(1, Math.min(31, Number(card.dueDay)));
+    const pParts = normDate(paidDateStr).split('-').map(Number);
+    if (pParts.length !== 3 || pParts.some(isNaN)) return null;
+    const pDate = new Date(pParts[0], pParts[1] - 1, pParts[2]);
+    // Find nearest dueDate (prev month, same month, or next month)
+    const cands = [-1, 0, 1].map(offset => {
+      const d = new Date(pParts[0], pParts[1] - 1 + offset, 1);
+      const maxD = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      return new Date(d.getFullYear(), d.getMonth(), Math.min(dueDay, maxD));
+    });
+    let best = cands[1];
+    let bestAbs = Math.abs(pDate - best);
+    cands.forEach(cd => {
+      const a = Math.abs(pDate - cd);
+      if (a < bestAbs) { bestAbs = a; best = cd; }
+    });
+    const diffDays = Math.round((pDate - best) / 86400000); // <0 early, 0 on-time, >0 late
+    const isEff = info && info.hasInterest && info.instRateType === 'eff' && info.instRate > 0;
+    const prinPart = info ? Math.max(0, info.curMonthPrincipal || 0) : 0;
+    const dailyInt = isEff ? (prinPart * (info.instRate / 100) / 365) : 0;
+    const estDelta = Math.round(Math.abs(diffDays) * dailyInt * 100) / 100;
+    if (diffDays === 0) {
+      return { diffDays: 0, cls: 'ok', text: 'จ่ายตรงกำหนด' };
+    }
+    if (diffDays < 0) {
+      return {
+        diffDays,
+        cls: 'ok',
+        text: isEff && estDelta > 0.009
+          ? `ก่อนกำหนด ${Math.abs(diffDays)} วัน (ประหยัดดอก ≈ ${fmtMoneyExact(estDelta)})`
+          : `ก่อนกำหนด ${Math.abs(diffDays)} วัน`
+      };
+    }
+    return {
+      diffDays,
+      cls: 'warn',
+      text: isEff && estDelta > 0.009
+        ? `ช้า ${diffDays} วัน (ดอกเพิ่ม ≈ ${fmtMoneyExact(estDelta)})`
+        : `ช้า ${diffDays} วัน (ระวังค่าทวงถาม)`
     };
   }
 
@@ -7172,12 +7679,22 @@
     const sp = shares.find(x => x.ownerId === ownerId);
     if (!sp) return null;
     const ratio = sp.amount / baseTotal;
+    const _isInstPeriod = period !== 'all' && tx.payType === 'installment' && Number(tx.months) > 1 && !isTxSplit(tx);
+    const _effReimb = _isInstPeriod ? isInstallmentMonthPaid(tx, ym) : !!sp.reimbursed;
     return {
       ownerId: sp.ownerId,
       fullAmount: sp.amount,
       periodAmount: Math.round((effTotal * ratio) * 100) / 100,
-      reimbursed: sp.reimbursed
+      reimbursed: _effReimb
     };
+  }
+
+  function isSharePaidForPeriod(tx, sp, period, ym) {
+    if (!tx) return false;
+    if (period !== 'all' && tx.payType === 'installment' && Number(tx.months) > 1 && !isTxSplit(tx)) {
+      return isInstallmentMonthPaid(tx, ym);
+    }
+    return !!sp?.reimbursed;
   }
 
   function getCycleDateRange(card, ym) {
@@ -7235,11 +7752,72 @@
   const getCardUsed = (cardId) => {
     const _c = state.cards.find(x => x.id === cardId);
     const _rolled = new Set(Array.isArray(_c?.revolving?.rolledTxIds) ? _c.revolving.rolledTxIds : []);
+    const _curYM = typeof getCurrentYM === 'function' ? getCurrentYM() : (ui.summaryMonth || '2026-12');
     return state.transactions
       .filter(t => t.cardId === cardId && t.channel !== 'cash' && !_rolled.has(t.id))
-      .reduce((s, t) => s + getTxUnpaidAfterPrepaid(t), 0);
+      .reduce((s, t) => {
+        if (t.payType === 'installment' && Number(t.months) > 1) {
+          if (t.reimbursed) return s;
+          const info = getInstallmentInfo(t, _curYM);
+          if (info) return s + Math.max(0, info.remainingAmt - getTxPrepaid(t));
+        }
+        return s + getTxUnpaidAfterPrepaid(t);
+      }, 0);
   };
   const getCardTotalUsedActive = (cardId) => getCardUsed(cardId);
+
+  // === v1.92 Credit Limit Guard (single + shared pool + edit-aware) ===
+  function getTxTiedUpForLimit(tx) {
+    if (!tx || tx.channel === 'cash' || tx.cardId === 'cash' || tx.reimbursed) return 0;
+    const _c = state.cards.find(x => x.id === tx.cardId);
+    const _rolled = new Set(Array.isArray(_c?.revolving?.rolledTxIds) ? _c.revolving.rolledTxIds : []);
+    if (_rolled.has(tx.id)) return 0;
+    if (tx.payType === 'installment' && Number(tx.months) > 1) {
+      const _curYM = typeof getCurrentYM === 'function' ? getCurrentYM() : (ui.summaryMonth || '2026-12');
+      const info = getInstallmentInfo(tx, _curYM);
+      if (info) return Math.max(0, info.remainingAmt - getTxPrepaid(tx));
+    }
+    return getTxUnpaidAfterPrepaid(tx);
+  }
+
+  function getAvailableCreditForTx(card, editingTxId = null) {
+    if (!card) return { poolLimit: 0, avail: Infinity, isShared: false };
+    const pool = getCardPoolInfo(card);
+    if (!pool || pool.poolLimit <= 0) return { poolLimit: 0, avail: Infinity, isShared: false };
+    let avail = pool.poolAvail;
+    if (editingTxId) {
+      const oldTx = state.transactions.find(t => t.id === editingTxId);
+      if (oldTx && oldTx.channel !== 'cash') {
+        const oldCard = state.cards.find(x => x.id === oldTx.cardId);
+        const oldRoot = oldCard ? getPoolRootCard(oldCard) : null;
+        if (oldRoot && oldRoot.id === pool.poolId) {
+          avail += getTxTiedUpForLimit(oldTx);
+        }
+      }
+    }
+    return { poolLimit: pool.poolLimit, avail: Math.max(0, Math.round(avail * 100) / 100), isShared: pool.isShared };
+  }
+
+  function updateAmountLimitWarn() {
+    const el = document.getElementById('txAmountLimitWarn');
+    if (!el) return;
+    const isCash = ui.logChannel === 'cash';
+    const card = !isCash ? state.cards.find(c => c.id === ui.selectedCardId) : null;
+    const amt = parseNum(document.getElementById('txAmount')?.value || 0);
+    const isPaid = ui.ownerMode === 'single' ? !!document.getElementById('txReimbursed')?.checked : false;
+    if (isCash || !card || isPaid || amt <= 0) {
+      el.style.display = 'none';
+      return;
+    }
+    const { poolLimit, avail, isShared } = getAvailableCreditForTx(card, ui.editingTxId);
+    if (poolLimit > 0 && amt > avail + 0.01) {
+      const over = amt - avail;
+      el.style.display = 'block';
+      el.textContent = `⚠️ ยอดเกินวงเงินคงเหลือ${isShared ? ' (วงเงินร่วม)' : ''} ${fmtMoneyExact(avail)} อยู่ ${fmtMoneyExact(over)} — กรุณาแก้ยอดหรือปรับวงเงินบัตรก่อนบันทึก`;
+    } else {
+      el.style.display = 'none';
+    }
+  }
 
   function txRowHtml(tx, withSwitch = false, opts = {}) {
     const card = state.cards.find(c => c.id === tx.cardId);
@@ -7289,7 +7867,7 @@
       ownerBadge = `<span class="tx-tag">${owner.emoji} ${esc(owner.name)}</span>`;
       showSwitch = withSwitch;
       switchTargetOwner = owner.id;
-      switchChecked = !!tx.reimbursed;
+      switchChecked = (inst && period !== 'all') ? isInstallmentMonthPaid(tx, targetYM) : !!tx.reimbursed;
     }
 
     let instHtml = '';
@@ -7311,7 +7889,7 @@
     const switchHtml = showSwitch
       ? `<div class="reimb-inline" data-stop-prop="1">
            <span class="reimb-inline-lbl ${switchChecked ? 'paid' : ''}">${switchChecked ? 'จ่ายแล้ว' : 'รอจ่าย'}</span>
-           <label class="switch sm"><input type="checkbox" data-reimb-toggle="${esc(tx.id)}" data-reimb-owner="${esc(switchTargetOwner)}" ${switchChecked ? 'checked' : ''}><span></span></label>
+           <label class="switch sm"><input type="checkbox" data-reimb-toggle="${esc(tx.id)}" data-reimb-owner="${esc(switchTargetOwner)}" data-reimb-ym="${esc((inst && period !== 'all') ? targetYM : '')}" ${switchChecked ? 'checked' : ''}><span></span></label>
          </div>`
       : '';
 
@@ -7736,7 +8314,7 @@
     }).join('') : `<div class="empty-state" style="width:100%;">ยังไม่มีบัตรเครดิต กด "จัดการบัตร" เพื่อเพิ่มได้เลย</div>`;
 
     const recent = [...state.transactions].sort((a,b) => (b.date + b.time).localeCompare(a.date + a.time)).slice(0, 6);
-    document.getElementById('homeRecentList').innerHTML = recent.length ? recent.map(t => txRowHtml(t, false)).join('') : `<div class="empty-state"><div class="big">🧾</div>ยังไม่มีรายการใช้จ่าย</div>`;
+    document.getElementById('homeRecentList').innerHTML = recent.length ? recent.map(t => txRowHtml(t, false, { period: 'month', ym: (typeof getCurrentYM === 'function' ? getCurrentYM() : ui.summaryMonth) })).join('') : `<div class="empty-state"><div class="big">🧾</div>ยังไม่มีรายการใช้จ่าย</div>`;
   }
 
   // ============ RENDER LOG ============
@@ -7875,15 +8453,47 @@
   }
 
   function updateInstallmentUI() {
+    if (typeof updateAmountLimitWarn === 'function') updateAmountLimitWarn();
     const isInst = document.getElementById('txPayType').value === 'installment';
     document.getElementById('installmentWrap').style.display = isInst ? 'block' : 'none';
     document.getElementById('cashbackWrap').style.display = isInst ? 'none' : 'block';
+    const intWrap = document.getElementById('installmentInterestWrap');
+    if (intWrap) intWrap.style.display = isInst ? 'block' : 'none';
     const prev = document.getElementById('installmentPreview');
     if (isInst) {
+      const card = state.cards.find(c => c.id === ui.selectedCardId);
+      const rateEl = document.getElementById('txInstRate');
+      const typeEl = document.getElementById('txInstRateType');
+      const hintEl = document.getElementById('txInstPlanHint');
+      if (card) {
+        const plan = isPayLater(card)
+          ? (PAYLATER_INSTALLMENT_PLANS[normalizePayLaterId(card.providerId || card.bankId, card)] || PAYLATER_INSTALLMENT_PLANS.custom_pl)
+          : (BANK_INSTALLMENT_PLANS[card.bankId] || BANK_INSTALLMENT_PLANS.ktc);
+        if (hintEl) hintEl.textContent = `อ้างอิง ${plan.program}: ${plan.note}`;
+        if (rateEl && rateEl.dataset.touched !== '1' && !rateEl.value.trim()) {
+          const defOpt = plan.options.find(o => o.months === (Number(document.getElementById('txMonths').value) || 10)) || plan.options[plan.options.length - 1];
+          if (defOpt) {
+            rateEl.value = String(defOpt.rate);
+            if (typeEl) typeEl.value = defOpt.type;
+          }
+        }
+      }
       const amt = parseNum(document.getElementById('txAmount').value);
       const m = Number(document.getElementById('txMonths').value) || 10;
+      const rate = Math.max(0, parseFloat(String(rateEl?.value || '0').replace(/,/g, '')) || 0);
+      const rType = typeEl?.value === 'eff' ? 'eff' : 'flat';
+      const calc = (amt > 0 && typeof calcInstallmentPlan === 'function')
+        ? calcInstallmentPlan(amt, m, rate, rType)
+        : { monthlyAmt: amt / m, totalInterest: 0, totalPay: amt };
+      const rLbl = document.getElementById('txInstRateLbl');
+      if (rLbl) rLbl.textContent = rType === 'flat' ? 'ดอกเบี้ย (%/เดือน)' : 'ดอกเบี้ย (%/ปี)';
+      const flatWarn = (rType === 'flat' && rate > 5)
+        ? `<div style="margin-top:6px; padding:6px 8px; border-radius:8px; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.45); color:#B45309; font-size:11px; font-weight:700; line-height:1.4;">⚠️ คุณเลือก <b>คงที่ (%/เดือน)</b> ทำให้ ${rate}%/เดือน = ${(rate * 12).toFixed(0)}%/ปี — หากหมายถึง ${rate}%/ปี ให้เปลี่ยนเป็น <b>ลดต้นลดดอก (%/ปี)</b> หรือกรอก ${(rate / 12).toFixed(2)}%/เดือน</div>`
+        : '';
       prev.style.display = 'block';
-      prev.textContent = amt > 0 ? `💡 เฉลี่ยผ่อนงวดละ ${fmtMoneyExact(amt / m)} / เดือน (${m} งวด)` : `กรอกยอดเงินเพื่อคำนวณค่างวดอัตโนมัติ`;
+      prev.innerHTML = amt > 0
+        ? `💡 ผ่อนงวดละ <strong>${fmtMoneyExact(calc.monthlyAmt)}</strong> / เดือน (${m} งวด)${calc.totalInterest > 0.009 ? `<br><span style="font-weight:600; font-size:11px;">ต้น ${fmtMoneyExact(amt)} + ดอกเบี้ยรวม ${fmtMoneyExact(calc.totalInterest)} = รวม ${fmtMoneyExact(calc.totalPay)}</span>` : ' • ปลอดดอกเบี้ย 0%'}${flatWarn}`
+        : `กรอกยอดเงินเพื่อคำนวณค่างวดและดอกเบี้ยอัตโนมัติ${flatWarn}`;
     } else prev.style.display = 'none';
   }
 
@@ -8024,8 +8634,8 @@
       const relevantShares = hasOwnerFilter ? shares.filter(sh => ui.filterOwners.includes(sh.ownerId)) : shares;
       if (hasOwnerFilter && relevantShares.length === 0) return false;
 
-      if (ui.filterStatus === 'unpaid' && relevantShares.every(sh => sh.reimbursed)) return false;
-      if (ui.filterStatus === 'paid' && !relevantShares.every(sh => sh.reimbursed)) return false;
+      if (ui.filterStatus === 'unpaid' && relevantShares.every(sh => isSharePaidForPeriod(t, sh, ui.summaryPeriod, ui.summaryMonth))) return false;
+      if (ui.filterStatus === 'paid' && !relevantShares.every(sh => isSharePaidForPeriod(t, sh, ui.summaryPeriod, ui.summaryMonth))) return false;
       if (q && !txMatchesQuery(t, q)) return false;
       return true;
     }).sort((a,b) => (b.date + b.time).localeCompare(a.date + a.time));
@@ -8037,14 +8647,15 @@
       const shares = getTxShares(t);
       const targetShares = hasOwnerFilter ? shares.filter(sh => ui.filterOwners.includes(sh.ownerId)) : shares;
       const tPrep = getTxPrepaid(t);
-      const tRawUnpaid = targetShares.filter(s => !s.reimbursed).reduce((a, s) => a + parseNum(s.amount), 0);
+      const tRawUnpaid = targetShares.filter(s => !isSharePaidForPeriod(t, s, ui.summaryPeriod, ui.summaryMonth)).reduce((a, s) => a + parseNum(s.amount), 0);
       targetShares.forEach(sp => {
-        if (ui.filterStatus === 'unpaid' && sp.reimbursed) return;
-        if (ui.filterStatus === 'paid' && !sp.reimbursed) return;
+        const _spPaid = isSharePaidForPeriod(t, sp, ui.summaryPeriod, ui.summaryMonth);
+        if (ui.filterStatus === 'unpaid' && _spPaid) return;
+        if (ui.filterStatus === 'paid' && !_spPaid) return;
         const sh = getShareForOwner(t, sp.ownerId, ui.summaryPeriod, ui.summaryMonth);
         if (sh) {
           sumTotal += sh.periodAmount;
-          if (!sp.reimbursed) {
+          if (!_spPaid) {
             const shareRatio = tRawUnpaid > 0.009 ? (parseNum(sp.amount) / tRawUnpaid) : 0;
             sumUnpaid += Math.max(0, sh.periodAmount - (tPrep * shareRatio));
           }
@@ -8147,18 +8758,32 @@
           unpaidItems,
           pUnpaid
         );
+        const _bulkDateHtml = `<div style="padding:9px 11px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <label for="bulkPayDateInput" style="font-size:12px; font-weight:700; color:var(--text); white-space:nowrap;">📅 วันที่จ่ายจริง</label>
+          <input type="date" class="input" id="bulkPayDateInput" value="${nowParts().date}" style="width:auto; max-width:170px; padding:5px 8px; height:auto;">
+        </div>`;
         askConfirm(`ยืนยันจ่ายเงินครบแล้ว?`, desc, () => {
+          const _payDateEl = document.getElementById('bulkPayDateInput');
+          const _chosenDate = (_payDateEl && _payDateEl.value) ? normDate(_payDateEl.value) : nowParts().date;
           filtered.forEach(t => {
             if (isTxSplit(t)) {
               t.splits.forEach(sp => { if (!hasOwnerFilter || ui.filterOwners.includes(sp.ownerId)) sp.reimbursed = true; });
             } else if (!hasOwnerFilter || ui.filterOwners.includes(t.ownerId)) {
-              t.reimbursed = true;
+              if (ui.summaryPeriod !== 'all' && t.payType === 'installment' && Number(t.months) > 1) {
+                toggleInstallmentMonthPaid(t, ui.summaryMonth, true);
+                if (!t.paidMonthDates || typeof t.paidMonthDates !== 'object') t.paidMonthDates = {};
+                t.paidMonthDates[ui.summaryMonth] = _chosenDate;
+              } else {
+                t.reimbursed = true;
+                t.paidDate = _chosenDate;
+              }
             }
           });
-          addAudit(`ติ๊กจ่ายครบแล้ว: ${plainNames} (${periodLbl}) ${unpaidItems.length} รายการ ${fmtMoneyExact(pUnpaid)}`);
+          addAudit(`ติ๊กจ่ายครบแล้ว: ${plainNames} (${periodLbl}) ${unpaidItems.length} รายการ ${fmtMoneyExact(pUnpaid)} • จ่ายเมื่อ ${formatThaiDate(_chosenDate)}`);
+          saveState();
           renderAll();
-          showToast('อัปเดตสถานะจ่ายครบแล้ว ✅');
-        }, 'ยืนยันจ่ายครบทั้งหมด', 'btn-primary');
+          showToast(`อัปเดตสถานะจ่ายครบแล้ว (${formatThaiDate(_chosenDate)}) ✅`);
+        }, 'ยืนยันจ่ายครบทั้งหมด', 'btn-primary', null, 'ยกเลิก', _bulkDateHtml);
       });
     }
 
@@ -8168,8 +8793,9 @@
     filtered.forEach(t => {
       getTxShares(t).forEach(sp => {
         if (hasOwnerFilter && !ui.filterOwners.includes(sp.ownerId)) return;
-        if (ui.filterStatus === 'unpaid' && sp.reimbursed) return;
-        if (ui.filterStatus === 'paid' && !sp.reimbursed) return;
+        const _spPaid = isSharePaidForPeriod(t, sp, ui.summaryPeriod, ui.summaryMonth);
+        if (ui.filterStatus === 'unpaid' && _spPaid) return;
+        if (ui.filterStatus === 'paid' && !_spPaid) return;
         const sh = getShareForOwner(t, sp.ownerId, ui.summaryPeriod, ui.summaryMonth);
         if (!sh) return;
         if (!map[sp.ownerId]) map[sp.ownerId] = { person: { id: sp.ownerId, name: 'อื่นๆ', emoji: '👤', color: '#64748B', isSelf: false }, total: 0, count: 0, unpaid: 0 };
@@ -8179,16 +8805,20 @@
       });
     });
     const pRows = Object.values(map).filter(r => r.count > 0).sort((a,b) => b.total - a.total);
-    document.getElementById('summaryByPersonList').innerHTML = pRows.length ? pRows.map(r => `
-      <div class="tx-item" data-filter-owner="${esc(r.person.id)}" style="${ui.filterOwners.includes(r.person.id) ? 'border-color:var(--primary);' : ''}">
+    document.getElementById('summaryByPersonList').innerHTML = pRows.length ? pRows.map(r => {
+      const _isSel = ui.filterOwners.includes(r.person.id);
+      const _selStyle = _isSel ? 'border:2px solid var(--primary); background:rgba(var(--primary-rgb),0.09); box-shadow:0 0 0 3px rgba(var(--primary-rgb),0.14);' : '';
+      return `
+      <div class="tx-item" data-filter-owner="${esc(r.person.id)}" style="${_selStyle}">
         <div class="tx-badge" style="background:${r.person.color}; font-size:17px;">${r.person.emoji}</div>
         <div class="tx-body">
-          <div class="tx-title">${esc(r.person.name)}</div>
+          <div class="tx-title" style="display:flex; align-items:center; gap:6px;">${esc(r.person.name)}${_isSel ? '<span class="tx-tag ok" style="font-size:10px; padding:1px 6px;">✓ กำลังเลือก</span>' : ''}</div>
           <div class="tx-meta"><span>${fmtInt(r.count)} รายการ</span>${r.unpaid > 0 ? `<span class="tx-tag warn">ค้างจ่าย ${fmtMoneyExact(r.unpaid)}</span>` : `<span class="tx-tag ok">จ่ายครบ</span>`}</div>
         </div>
-        <div class="tx-right"><div class="tx-amt">${fmtMoneyExact(r.total)}</div><div class="tx-time">แตะเลือก/ยกเลิก ›</div></div>
+        <div class="tx-right"><div class="tx-amt">${fmtMoneyExact(r.total)}</div><div class="tx-time">${_isSel ? 'แตะเพื่อยกเลิก ›' : 'แตะเลือก ›'}</div></div>
       </div>
-    `).join('') : `<div class="empty-state">ไม่มีรายการที่ตรงเงื่อนไข</div>`;
+    `;
+    }).join('') : `<div class="empty-state">ไม่มีรายการที่ตรงเงื่อนไข</div>`;
 
     const focusOwnerForRow = ui.filterOwners.length === 1 ? ui.filterOwners[0] : 'all';
     const sumTxEl = document.getElementById('summaryTxList');
@@ -8384,6 +9014,21 @@
     const dueNowTxIds = [];
     state.transactions.forEach(tx => {
       if (tx.channel === 'cash' || tx.cardId !== card.id) return;
+      const isInst = tx.payType === 'installment' && Number(tx.months) > 1;
+      if (isInst) {
+        if (tx.reimbursed) return;
+        const info = getInstallmentInfo(tx, curYM);
+        if (!info || info.isCompleted) return;
+        if (info.isActiveInMonth) {
+          if (!isInstallmentMonthPaid(tx, curYM)) {
+            dueNow += info.monthlyAmt;
+            dueNowTxIds.push(tx.id);
+          }
+        } else if (info.isFuture) {
+          nextBill += info.monthlyAmt;
+        }
+        return;
+      }
       const unpaidAmt = getTxUnpaidAfterPrepaid(tx);
       if (unpaidAmt <= 0.009) return;
       const billYM = getTxBillingYM(tx, card);
@@ -8838,7 +9483,9 @@
       .map(tx => {
         const pObj = state.people.find(x => x.id === tx.ownerId);
         const tag = isTxSplit(tx) ? `แชร์ ${tx.splits.length} คน` : (pObj ? pObj.name : '');
-        return { date: tx.date, title: tx.title, tag, amount: getTxUnpaidAfterPrepaid(tx) };
+        const _curYM = getCurrentBillYM();
+        const _inst = (tx.payType === 'installment' && Number(tx.months) > 1) ? getInstallmentInfo(tx, _curYM) : null;
+        return { date: tx.date, title: _inst ? `${tx.title} (งวด ${_inst.index}/${_inst.total})` : tx.title, tag, amount: _inst ? _inst.monthlyAmt : getTxUnpaidAfterPrepaid(tx) };
       });
     const billDesc = buildBulkPayConfirmDesc(
       `เปลี่ยนสถานะยอดรอบนี้เป็น "จ่ายแล้ว" ทั้งหมด`,
@@ -8853,9 +9500,16 @@
         const idSet = new Set(dueNowTxIds);
         state.transactions.forEach(tx => {
           if (!idSet.has(tx.id)) return;
-          tx.reimbursed = true;
-          if (Array.isArray(tx.splits)) {
-            tx.splits.forEach(sp => { sp.reimbursed = true; });
+          if (tx.payType === 'installment' && Number(tx.months) > 1) {
+            const _pYM = getCurrentBillYM();
+            toggleInstallmentMonthPaid(tx, _pYM, true);
+            if (!tx.paidMonthDates || typeof tx.paidMonthDates !== 'object') tx.paidMonthDates = {};
+            tx.paidMonthDates[_pYM] = nowParts().date;
+          } else {
+            tx.reimbursed = true;
+            if (Array.isArray(tx.splits)) {
+              tx.splits.forEach(sp => { sp.reimbursed = true; });
+            }
           }
         });
         addAudit(`จ่ายปิดบิล ${cardLabel}: ${dueNowTxIds.length} รายการ (${fmtMoneyExact(dueNow)})`, 'tx');
@@ -9191,10 +9845,13 @@
       const txItemsHtml = x.dueNowTxIds.map(tid => {
         const tx = state.transactions.find(t => t.id === tid);
         if (!tx) return '';
-        const unpaidAmt = getTxUnpaidAfterPrepaid(tx);
+        const _curYM = getCurrentBillYM();
+        const _inst = (tx.payType === 'installment' && Number(tx.months) > 1) ? getInstallmentInfo(tx, _curYM) : null;
+        const unpaidAmt = _inst ? _inst.monthlyAmt : getTxUnpaidAfterPrepaid(tx);
         const cat = getCat(tx.category);
+        const subTxt = _inst ? `งวด ${_inst.index}/${_inst.total} • ยอดเต็ม ${fmtMoney(tx.amount)}` : formatThaiDate(tx.date);
         return `<button type="button" class="mini-tx-row" data-open-tx-id="${esc(tx.id)}">
-          <span class="mini-tx-left"><span class="mini-tx-ic">${cat.icon}</span><span class="mini-tx-title">${esc(tx.title)}<small>${formatThaiDate(tx.date)}</small></span></span>
+          <span class="mini-tx-left"><span class="mini-tx-ic">${cat.icon}</span><span class="mini-tx-title">${esc(tx.title)}<small>${subTxt}</small></span></span>
           <span class="mini-tx-amt">${fmtMoneyExact(unpaidAmt)} ›</span>
         </button>`;
       }).join('');
@@ -9352,9 +10009,11 @@
     // 3. Monthly Expense Calendar (always visible in Summary & auto-selects today!)
     if (calCard) {
       calCard.style.display = 'block';
-      const calYm = isMonthMode ? ym : nowParts().date.slice(0, 7);
+      const calYm = (isMonthMode || ui.summaryPeriod === 'cycle') ? ym : nowParts().date.slice(0, 7);
       const calLblEl = document.getElementById('summaryCalMonthLbl');
       if (calLblEl) calLblEl.textContent = formatThaiYM(calYm);
+      const _jumpEl = document.getElementById('calMonthJumpInput');
+      if (_jumpEl && _jumpEl.value !== calYm) _jumpEl.value = calYm;
       const { y, m } = parseYM(calYm);
       const firstDow = new Date(y, m - 1, 1).getDay();
       const daysInMonth = new Date(y, m, 0).getDate();
@@ -9368,7 +10027,12 @@
         state.transactions.forEach(t => {
           const amt = getTxMonthAmt(t, calYm);
           if (amt <= 0.0001) return;
-          const d = getTxDay(t);
+          const _isInst = t.payType === 'installment' && Number(t.months) > 1;
+          const _card = _isInst ? state.cards.find(x => x.id === t.cardId) : null;
+          let d = getTxDay(t);
+          if (_isInst && _card && Number(_card.dueDay) > 0) {
+            d = Math.min(Number(_card.dueDay), daysInMonth);
+          }
           if (d >= 1 && d <= daysInMonth) {
             dayTotals[d] = (dayTotals[d] || 0) + amt;
             dayCounts[d] = (dayCounts[d] || 0) + 1;
@@ -9386,12 +10050,12 @@
           const intensity = maxAmt > 0 ? (tot / maxAmt) : 0;
           const bgStyle = tot > 0 ? `background:rgba(var(--primary-rgb), ${(0.08 + intensity * 0.24).toFixed(2)});` : '';
           const cls = `cal-cell${dateStr === todayStr ? ' today' : ''}${selectedCalDate === dateStr ? ' selected' : ''}`;
-          const shortAmt = tot >= 1000 ? `${(tot / 1000).toFixed(1)}k` : (tot > 0 ? Math.round(tot) : '');
+          const shortAmt = tot >= 1000 ? `${(tot / 1000).toFixed(2)}k` : (tot > 0 ? tot.toFixed(2) : '');
           const hasCut = cutoffDays.has(d);
           const hasDue = dueDays.has(d);
           cells += `<div class="${cls}" style="${bgStyle}" data-cal-date="${dateStr}">
             <div class="cal-day-num">${d}</div>
-            ${shortAmt ? `<div class="cal-amt">${shortAmt}</div>` : ''}
+            ${shortAmt ? `<div class="cal-amt" style="font-size:8.5px; letter-spacing:-0.2px;">${shortAmt}</div>` : ''}
             <div class="cal-dots">${hasCut ? '<span class="cal-dot cutoff"></span>' : ''}${hasDue ? '<span class="cal-dot due"></span>' : ''}</div>
           </div>`;
         }
@@ -9410,7 +10074,7 @@
           const dayTxs = state.transactions.filter(t => t.date === selectedCalDate);
           const cutCards = state.cards.filter(c => Number(c.cutoffDay) === dNum);
           const dueCards = state.cards.filter(c => Number(c.dueDay) === dNum);
-          let parts = [`<strong>${formatThaiDate(selectedCalDate)}</strong> • รวม ${fmtMoneyExact(dayTotals[dNum] || 0)} (${dayTxs.length} รายการ)`];
+          let parts = [`<strong>${formatThaiDate(selectedCalDate)}</strong> • รวม ${fmtMoneyExact(dayTotals[dNum] || 0)} (${dayCounts[dNum] || dayTxs.length} รายการ)`];
           if (cutCards.length) parts.push(`<span style="color:#2563EB;">ตัดรอบ: ${cutCards.map(c => esc(getCardBadgeText(c))).join(', ')}</span>`);
           if (dueCards.length) parts.push(`<span style="color:#DC2626;">ครบกำหนดจ่าย: ${dueCards.map(c => esc(getCardBadgeText(c))).join(', ')}</span>`);
           det.style.display = 'block';
@@ -10087,7 +10751,15 @@
       <div style="text-align:center; padding:6px 0 12px;">
         <div style="width:52px; height:52px; border-radius:16px; background:${cat.color}; display:inline-flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:6px;">${cat.icon}</div>
         <div style="font-size:16.5px; font-weight:800;">${esc(tx.title)}</div>
-        <div style="font-size:28px; font-weight:800; color:var(--primary); margin-top:3px;">${fmtMoneyExact(tx.amount)}</div>
+        ${(() => {
+          const _di = (tx.channel !== 'cash' && tx.cardId !== 'cash' && tx.payType === 'installment' && Number(tx.months) > 1) ? getInstallmentInfo(tx, ui.summaryMonth) : null;
+          if (_di) {
+            const _dIdx = Math.max(1, Math.min(_di.total, _di.index));
+            return `<div style="font-size:28px; font-weight:800; color:var(--primary); margin-top:3px;">${fmtMoneyExact(_di.monthlyAmt)}<span style="font-size:13px; font-weight:700; color:var(--text-muted);"> / ด.</span></div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">ยอดเต็ม ${fmtMoneyExact(tx.amount)} • งวด ${_dIdx}/${_di.total}</div>`;
+          }
+          return `<div style="font-size:28px; font-weight:800; color:var(--primary); margin-top:3px;">${fmtMoneyExact(tx.amount)}</div>`;
+        })()}
       </div>
       <div class="card" style="background:var(--surface-2); box-shadow:none; padding:12px;">
         <div class="setting-row"><span class="desc">${(tx.channel === 'cash' || tx.cardId === 'cash') ? 'ช่องทางชำระ' : (c && isPayLater(c) ? 'วงเงินที่ใช้' : 'บัตรที่ใช้')}</span>${(tx.channel === 'cash' || tx.cardId === 'cash') ? `<span class="bank-badge-pill" style="background:#0F766E; color:#FFFFFF;">💵 เงินสด/โอน</span>` : `<span class="bank-badge-pill" style="background:${(c ? getCardVisual(c) : b).color}; ${(c ? getCardVisual(c) : b).lightInk ? 'color:#0F172A;' : ''}">${esc(c ? getCardBadgeText(c) : 'ไม่ระบุ')}</span>`}</div>
@@ -10100,11 +10772,60 @@
         }).join('') : ''}
         <div class="setting-row"><span class="desc">หมวดหมู่</span><span class="lbl">${cat.icon} ${esc(cat.name)}</span></div>
         <div class="setting-row"><span class="desc">รูปแบบการจ่าย</span><span class="lbl">${(tx.channel === 'cash' || tx.cardId === 'cash') ? 'เงินสด/โอน' : (() => { const info = getInstallmentInfo(tx, ui.summaryMonth); return info ? `ผ่อน ${info.total} งวด (${fmtMoneyExact(info.monthlyAmt)}/ด.) • งวด ${Math.max(1, Math.min(info.total, info.index))}/${info.total}` : 'รูดเต็มจำนวน'; })()}</span></div>
+        ${(tx.channel !== 'cash' && tx.cardId !== 'cash' && tx.payType === 'installment' && Number(tx.months) > 1) ? (() => {
+          const info = getInstallmentInfo(tx, ui.summaryMonth);
+          if (!info) return '';
+          const rateTxt = info.hasInterest
+            ? (info.instRateType === 'flat' ? `${info.instRate}%/เดือน (คงที่)` : `${info.instRate}%/ปี (ลดต้นลดดอก)`)
+            : 'ปลอดดอกเบี้ย 0%';
+          return `
+            <div class="setting-row"><span class="desc">อัตราดอกเบี้ยผ่อน</span><span class="lbl">${rateTxt}</span></div>
+            <div class="setting-row"><span class="desc">แยกยอดงวดนี้${info.isDaily365 ? ` (${info.curMonthDays} วัน • ÷365)` : ''}</span><span class="lbl" style="font-size:12px;">ต้น ${fmtMoneyExact(info.curMonthPrincipal)} + ดอก ${fmtMoneyExact(info.curMonthInterest)}${info.lateCarryIn > 0.009 ? ` <span class="tx-tag warn" style="font-size:9.5px; padding:1px 5px;">รวมจ่ายช้า +${fmtMoneyExact(info.lateCarryIn)}</span>` : ''}</span></div>
+            <div class="setting-row"><span class="desc">คืนวงเงินแล้ว (${info.paidCount} งวด)</span><span class="lbl" style="color:var(--ok); font-weight:700;">+${fmtMoneyExact(info.principalRestored)}</span></div>
+            <div class="setting-row"><span class="desc">เงินต้นคงเหลือ${info.isStmtSynced ? ' <span class="tx-tag ok" style="font-size:10px; padding:1px 6px;">ตรงใบแจ้งยอด</span>' : ''}</span><span class="lbl" style="color:var(--warn); font-weight:800;">${fmtMoneyExact(info.remainingAmt)}</span></div>
+            <div class="setting-row" style="flex-direction:column; align-items:stretch; gap:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="desc">ยอดบิลเฉพาะงวดนี้${info.hasMonthOverride ? ' <span class="tx-tag ok" style="font-size:10px; padding:1px 6px;">ปรับแล้ว</span>' : ''}</span>
+                <button type="button" class="tx-tag warn" id="btnToggleMonthOv" style="cursor:pointer; font-family:inherit; padding:3px 9px; border:1px solid rgba(245,158,11,0.45);">✏️ ${info.hasMonthOverride ? `แก้ (${fmtMoneyExact(info.monthlyAmt)})` : 'ปรับเฉพาะงวดนี้'}</button>
+              </div>
+              <div id="monthOvEditor" style="display:none; gap:6px; align-items:center; flex-wrap:wrap; padding-top:2px;">
+                <input type="text" inputmode="decimal" class="input" id="txInstCurMonthAmt" value="${fmtInputComma(info.monthlyAmt, true)}" placeholder="เช่น 533.97" style="flex:1; min-width:120px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveMonthOv" style="padding:8px 12px;">บันทึกงวดนี้</button>
+                ${info.hasMonthOverride ? `<button type="button" class="btn btn-secondary btn-sm" id="btnClearMonthOv" style="padding:8px 10px;">คืน ${fmtMoneyExact(info.baseMonthlyAmt)}</button>` : ''}
+              </div>
+            </div>`;
+        })() : ''}
         ${(tx.channel === 'cash' || tx.cardId === 'cash') ? `<div class="setting-row"><span class="desc">คนออกเงินก้อนนี้</span><span class="lbl">${(() => { const cp = tx.cashPayerId ? getPerson(tx.cashPayerId) : null; return (cp && cp.id !== 'me' && !cp.isSelf) ? `🤝 ${esc(cp.name)} (ยืมเงิน / ต้องคืน)` : '🙋 ตัวเอง (ออกเงินเอง)'; })()}</span></div>
         <div class="setting-row"><span class="desc">กำหนดคืนเงิน</span><span class="lbl" style="${tx.cashDueDate ? 'color:#D97706; font-weight:700;' : 'color:var(--text-muted);'}">${tx.cashDueDate ? formatThaiDate(tx.cashDueDate) : 'ไม่มีกำหนด'}</span></div>` : ''}
-        ${(tx.channel !== 'cash' && tx.cardId !== 'cash' && c) ? `<div class="setting-row"><span class="desc">รอบเรียกเก็บ</span><span class="lbl" style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;"><span>${formatThaiYM(getTxBillingYM(tx, c))}</span><button type="button" class="tx-tag ${tx.shiftNextCycle ? 'ok' : 'warn'}" id="btnToggleShiftCycle" style="cursor:pointer; font-family:inherit; padding:3px 9px; border:1px solid ${tx.shiftNextCycle ? 'rgba(99,102,241,0.45)' : 'rgba(245,158,11,0.45)'}; background:${tx.shiftNextCycle ? 'rgba(99,102,241,0.12)' : ''}; color:${tx.shiftNextCycle ? '#4F46E5' : ''};">${tx.shiftNextCycle ? '↩ ย้ายกลับรอบเดิม' : '↪ ยกยอดไปรอบถัดไป'}</button></span></div>` : ''}
+        ${(tx.channel !== 'cash' && tx.cardId !== 'cash' && c) ? (() => {
+          const _ci = (tx.payType === 'installment' && Number(tx.months) > 1) ? getInstallmentInfo(tx, ui.summaryMonth) : null;
+          if (_ci) {
+            const _cIdx = Math.max(1, Math.min(_ci.total, _ci.index));
+            return `<div class="setting-row"><span class="desc">รอบเรียกเก็บงวด ${_cIdx}/${_ci.total}</span><span class="lbl">${formatThaiYM(ui.summaryMonth)}${c.dueDay ? ` (จ่ายวันที่ ${c.dueDay})` : ''}</span></div>`;
+          }
+          return `<div class="setting-row"><span class="desc">รอบเรียกเก็บ</span><span class="lbl" style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;"><span>${formatThaiYM(getTxBillingYM(tx, c))}</span><button type="button" class="tx-tag ${tx.shiftNextCycle ? 'ok' : 'warn'}" id="btnToggleShiftCycle" style="cursor:pointer; font-family:inherit; padding:3px 9px; border:1px solid ${tx.shiftNextCycle ? 'rgba(99,102,241,0.45)' : 'rgba(245,158,11,0.45)'}; background:${tx.shiftNextCycle ? 'rgba(99,102,241,0.12)' : ''}; color:${tx.shiftNextCycle ? '#4F46E5' : ''};">${tx.shiftNextCycle ? '↩ ย้ายกลับรอบเดิม' : '↪ ยกยอดไปรอบถัดไป'}</button></span></div>`;
+        })() : ''}
         ${isTxSplit(tx) ? `<div class="setting-row"><span class="desc">คนจ่ายเงินบิลนี้</span><span class="lbl">${(() => { const sp = getPerson(tx.splitPayerId || 'me'); return sp ? `${sp.emoji} ${esc(sp.name)}` : 'ตัวเอง'; })()}</span></div>` : ''}
-        ${!isTxSplit(tx) ? `<div class="setting-row"><span class="desc">สถานะการจ่าย</span><span class="tx-tag ${tx.reimbursed ? 'ok' : 'warn'}">${tx.reimbursed ? '✓ จ่ายแล้ว' : '⏳ ยังไม่จ่าย'}</span></div>` : ''}
+        ${!isTxSplit(tx) ? (() => {
+          const _si = (tx.payType === 'installment' && Number(tx.months) > 1) ? getInstallmentInfo(tx, ui.summaryMonth) : null;
+          if (_si) {
+            const _mPaid = isInstallmentMonthPaid(tx, ui.summaryMonth);
+            const _pDate = (_mPaid && tx.paidMonthDates && tx.paidMonthDates[ui.summaryMonth]) ? tx.paidMonthDates[ui.summaryMonth] : '';
+            const _timing = _pDate ? getInstallmentPayTiming(tx, c, _pDate, _si) : null;
+            return `<div class="setting-row"><span class="desc">สถานะงวด ${_si.index}/${_si.total}</span><span class="tx-tag ${_mPaid ? 'ok' : 'warn'}">${_mPaid ? '✓ งวดนี้จ่ายแล้ว' : '⏳ งวดนี้รอจ่าย'}</span></div>
+              ${_mPaid ? `<div class="setting-row" style="flex-direction:column; align-items:stretch; gap:4px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="desc">วันที่จ่ายจริง</span>
+                  <span style="display:flex; align-items:center; gap:6px;">
+                    <input type="date" class="input" id="txInstEditPayDate" value="${_pDate || nowParts().date}" style="width:auto; max-width:162px; padding:4px 8px; height:auto;">
+                  </span>
+                </div>
+                ${_timing ? `<div style="text-align:right;"><span class="tx-tag ${_timing.cls}" style="font-size:10px; padding:1px 7px;">${_timing.text}</span></div>` : ''}
+              </div>` : ''}
+              ${!_mPaid ? `<div class="setting-row" style="gap:8px;"><span class="desc" style="white-space:nowrap;">วันที่จ่ายจริง</span><input type="date" class="input" id="txInstPayDate" value="${nowParts().date}" style="width:auto; max-width:170px; padding:5px 8px; height:auto;"></div>` : ''}`;
+          }
+          return `<div class="setting-row"><span class="desc">สถานะการจ่าย</span><span class="tx-tag ${tx.reimbursed ? 'ok' : 'warn'}">${tx.reimbursed ? '✓ จ่ายแล้ว' : '⏳ ยังไม่จ่าย'}</span></div>`;
+        })() : ''}
         ${(!isTxSplit(tx) && !owner.isSelf) ? `<div class="setting-row"><span class="desc">สถานะแจ้งยอด</span><span class="tx-tag ${tx.notified ? 'ok' : 'warn'}">${tx.notified ? '📣 แจ้งแล้ว' : 'ยังไม่แจ้ง'}</span></div>` : ''}
         ${tx.cashback > 0 ? `<div class="setting-row"><span class="desc">เครดิตเงินคืน</span><span class="lbl" style="color:var(--ok);">+${fmtMoneyExact(tx.cashback)}</span></div>` : ''}
         ${getTxPrepaid(tx) > 0.009 ? `<div class="setting-row"><span class="desc">จ่ายก่อนตัดรอบแล้ว</span><span class="lbl" style="color:var(--ok);">-${fmtMoneyExact(getTxPrepaid(tx))}</span></div>
@@ -10116,11 +10837,18 @@
         ${tx.note ? `<div class="setting-row"><span class="desc">หมายเหตุ</span><span class="lbl" style="text-align:right;">${esc(tx.note)}</span></div>` : ''}
       </div>
       <div style="display:grid; grid-template-columns:${!tx.reimbursed ? '1fr 1fr 1fr' : '1fr 1fr'}; gap:6px; margin-bottom:8px;">
-        <button type="button" class="btn ${tx.reimbursed ? 'btn-secondary' : 'btn-ok'} btn-sm" id="btnToggleReimb" style="padding:7px 6px; font-size:11.5px;">${tx.reimbursed ? 'เปลี่ยนเป็นรอจ่าย' : '✓ จ่ายแล้ว'}</button>
+        ${(() => {
+          const _bi = (tx.payType === 'installment' && Number(tx.months) > 1) ? getInstallmentInfo(tx, ui.summaryMonth) : null;
+          if (_bi) {
+            const _mPaid = isInstallmentMonthPaid(tx, ui.summaryMonth);
+            return `<button type="button" class="btn ${_mPaid ? 'btn-secondary' : 'btn-ok'} btn-sm" id="btnToggleReimb" style="padding:7px 6px; font-size:11.5px;">${_mPaid ? 'งวดนี้รอจ่าย' : `✓ จ่ายงวด ${_bi.index}/${_bi.total}`}</button>`;
+          }
+          return `<button type="button" class="btn ${tx.reimbursed ? 'btn-secondary' : 'btn-ok'} btn-sm" id="btnToggleReimb" style="padding:7px 6px; font-size:11.5px;">${tx.reimbursed ? 'เปลี่ยนเป็นรอจ่าย' : '✓ จ่ายแล้ว'}</button>`;
+        })()}
         ${!tx.reimbursed ? `<button type="button" class="btn btn-secondary btn-sm" id="btnTxPrepay" style="padding:7px 6px; font-size:11.5px;">💵 จ่ายบางส่วน</button>` : ''}
         <button type="button" class="btn btn-primary btn-sm" id="btnEditTx" style="padding:7px 6px; font-size:11.5px;">✏️ แก้ไข</button>
       </div>
-      ${(!tx.reimbursed && tx.channel !== 'cash' && tx.cardId !== 'cash' && c && !isPayLater(c) && tx.payType !== 'installment') ? `<button type="button" class="btn btn-secondary btn-block btn-sm" id="btnOpenConvertInst" style="margin-bottom:8px; border-color:rgba(var(--primary-rgb),0.35); color:var(--primary); font-weight:700;">📆 ทำรายการผ่อนชำระจากยอดนี้</button>` : ''}
+      ${(!tx.reimbursed && tx.channel !== 'cash' && tx.cardId !== 'cash' && c && tx.payType !== 'installment') ? `<button type="button" class="btn btn-secondary btn-block btn-sm" id="btnOpenConvertInst" style="margin-bottom:8px; border-color:rgba(var(--primary-rgb),0.35); color:var(--primary); font-weight:700;">${isPayLater(c) ? '📆 แปลงผ่อน / คำนวณงวดกดเงินสด' : '📆 ทำรายการผ่อนชำระจากยอดนี้'}</button>` : ''}
       ${(tx.convertedFromFull && tx.payType === 'installment') ? `<button type="button" class="btn btn-secondary btn-block btn-sm" id="btnUndoConvertInst" style="margin-bottom:8px;">↩ ยกเลิกการผ่อน (กลับเป็นยอดเต็ม ${fmtMoneyExact(tx.convertedFromFull.originalAmount)})</button>` : ''}
       <button type="button" class="btn btn-danger btn-block btn-sm" id="btnDeleteTx">🗑 ลบรายการ</button>
     `;
@@ -10150,8 +10878,68 @@
       openTxDetail(tx.id);
       showToast(tx.shiftNextCycle ? `ย้ายไปรอบ ${newBillYM} แล้ว ↪` : `ย้ายกลับรอบ ${newBillYM} แล้ว ↩`);
     });
+    document.getElementById('txInstEditPayDate')?.addEventListener('change', (e) => {
+      if (!guardWriteAction()) return;
+      const newD = normDate(e.target.value || '');
+      if (!newD) return;
+      if (!tx.paidMonthDates || typeof tx.paidMonthDates !== 'object') tx.paidMonthDates = {};
+      tx.paidMonthDates[ui.summaryMonth] = newD;
+      addAudit(`แก้ไขวันจ่ายจริงงวด ${formatThaiYM(ui.summaryMonth)} "${tx.title}" → ${formatThaiDate(newD)}`, 'tx');
+      saveState();
+      renderAll();
+      openTxDetail(tx.id);
+      showToast(`อัปเดตวันจ่ายจริงเป็น ${formatThaiDate(newD)} แล้ว ✅`);
+    });
+    document.getElementById('btnToggleMonthOv')?.addEventListener('click', () => {
+      const ed = document.getElementById('monthOvEditor');
+      if (!ed) return;
+      ed.style.display = ed.style.display === 'none' ? 'flex' : 'none';
+      const inp = document.getElementById('txInstCurMonthAmt');
+      if (ed.style.display === 'flex' && inp) { inp.focus(); inp.select?.(); }
+    });
+    document.getElementById('txInstCurMonthAmt')?.addEventListener('blur', (e) => {
+      const num = parseNum(e.target.value);
+      e.target.value = e.target.value.trim() && !isNaN(num) && num > 0 ? fmtInputComma(num, true) : '';
+    });
+    document.getElementById('btnSaveMonthOv')?.addEventListener('click', () => {
+      if (!guardWriteAction()) return;
+      const val = Math.round(parseNum(document.getElementById('txInstCurMonthAmt')?.value || 0) * 100) / 100;
+      if (val <= 0) return showToast('กรุณากรอกยอดมากกว่า 0');
+      if (!tx.monthlyOverrides || typeof tx.monthlyOverrides !== 'object') tx.monthlyOverrides = {};
+      tx.monthlyOverrides[ui.summaryMonth] = val;
+      addAudit(`ปรับยอดเฉพาะงวด ${formatThaiYM(ui.summaryMonth)} "${tx.title}" → ${fmtMoneyExact(val)}`, 'tx');
+      saveState();
+      renderAll();
+      openTxDetail(tx.id);
+      showToast(`บันทึกยอดเฉพาะงวด ${formatThaiYM(ui.summaryMonth)} = ${fmtMoneyExact(val)} ✅`);
+    });
+    document.getElementById('btnClearMonthOv')?.addEventListener('click', () => {
+      if (!guardWriteAction()) return;
+      if (tx.monthlyOverrides) delete tx.monthlyOverrides[ui.summaryMonth];
+      addAudit(`คืนค่างวดปกติ ${formatThaiYM(ui.summaryMonth)} "${tx.title}"`, 'tx');
+      saveState();
+      renderAll();
+      openTxDetail(tx.id);
+      showToast('คืนค่างวดปกติแล้ว');
+    });
     document.getElementById('btnToggleReimb')?.addEventListener('click', () => {
       if (!guardWriteAction()) return;
+      if (tx.payType === 'installment' && Number(tx.months) > 1 && !isTxSplit(tx)) {
+        const curPaid = isInstallmentMonthPaid(tx, ui.summaryMonth);
+        const nextPaid = !curPaid;
+        const _chosenDate = document.getElementById('txInstPayDate')?.value ? normDate(document.getElementById('txInstPayDate').value) : nowParts().date;
+        toggleInstallmentMonthPaid(tx, ui.summaryMonth, nextPaid);
+        if (nextPaid) {
+          if (!tx.paidMonthDates || typeof tx.paidMonthDates !== 'object') tx.paidMonthDates = {};
+          tx.paidMonthDates[ui.summaryMonth] = _chosenDate;
+        }
+        addAudit(`เปลี่ยนสถานะงวด ${formatThaiYM(ui.summaryMonth)} "${tx.title}" → ${nextPaid ? `จ่ายแล้ว (${formatThaiDate(_chosenDate)})` : 'รอจ่าย'}`, 'tx');
+        saveState();
+        renderAll();
+        openTxDetail(tx.id);
+        showToast(nextPaid ? `จ่ายงวด ${formatThaiYM(ui.summaryMonth)} แล้ว ✅` : `เปลี่ยนงวด ${formatThaiYM(ui.summaryMonth)} เป็นรอจ่าย`);
+        return;
+      }
       const nextState = isTxSplit(tx) ? !tx.splits.every(x => x.reimbursed) : !tx.reimbursed;
       tx.reimbursed = nextState;
       if (isTxSplit(tx)) {
@@ -10250,6 +11038,26 @@
       document.getElementById('txReimbursed').checked = !!tx.reimbursed;
       document.getElementById('txPayType').value = tx.payType || 'full';
       document.getElementById('txMonths').value = tx.months || 10;
+      const _irEd = document.getElementById('txInstRate');
+      const _itEd = document.getElementById('txInstRateType');
+      if (_irEd) {
+        if (tx.instRate !== undefined && tx.instRate !== null && tx.instRate !== '') {
+          _irEd.value = String(tx.instRate);
+          _irEd.dataset.touched = '1';
+        } else {
+          _irEd.value = '';
+          _irEd.dataset.touched = '';
+        }
+      }
+      if (_itEd) _itEd.value = tx.instRateType === 'flat' ? 'flat' : 'eff';
+      const _poEd = document.getElementById('txInstPaidOverride');
+      const _boEd = document.getElementById('txInstBalanceOverride');
+      const _moEd = document.getElementById('txInstMonthlyOverride');
+      const _detEd = document.getElementById('txInstStmtDetails');
+      if (_poEd) _poEd.value = (tx.instPaidCountOverride !== undefined && tx.instPaidCountOverride !== null && tx.instPaidCountOverride !== '') ? Number(tx.instPaidCountOverride).toLocaleString('en-US') : '';
+      if (_boEd) _boEd.value = (tx.instBalanceOverride !== undefined && tx.instBalanceOverride !== null && tx.instBalanceOverride !== '') ? fmtInputComma(tx.instBalanceOverride, true) : '';
+      if (_moEd) _moEd.value = (tx.instMonthlyOverride !== undefined && tx.instMonthlyOverride !== null && tx.instMonthlyOverride !== '') ? fmtInputComma(tx.instMonthlyOverride, true) : '';
+      if (_detEd) _detEd.open = !!(_poEd?.value || _boEd?.value || _moEd?.value);
       const hasCb = Number(tx.cashback || 0) > 0;
       const hcbEd = document.getElementById('txHasCashback'); if (hcbEd) hcbEd.checked = hasCb;
       const hcbWrapEd = document.getElementById('txCashbackInputWrap'); if (hcbWrapEd) hcbWrapEd.style.display = hasCb ? 'block' : 'none';
@@ -10383,6 +11191,9 @@
     }, 480);
   }
   document.getElementById('btnClearCashDueDate')?.addEventListener('click', () => { const el = document.getElementById('logCashDueDate'); if (el) el.value = ''; });
+  document.getElementById('txInstRate')?.addEventListener('input', (e) => { e.target.dataset.touched = '1'; updateInstallmentUI(); });
+  document.getElementById('txInstRateType')?.addEventListener('change', () => { const r = document.getElementById('txInstRate'); if (r) r.dataset.touched = '1'; updateInstallmentUI(); });
+  document.getElementById('txBtnZeroRate')?.addEventListener('click', () => { const r = document.getElementById('txInstRate'); if (r) { r.value = '0'; r.dataset.touched = '1'; } updateInstallmentUI(); });
   document.getElementById('syncTopBtn').addEventListener('click', forceReloadLatestApp);
   document.getElementById('btnReloginSync').addEventListener('click', connectGoogle);
   document.getElementById('btnGoogleConnect').addEventListener('click', connectGoogle);
@@ -10518,6 +11329,11 @@
           addAudit(`สลับสถานะการจ่าย (${pName}) "${tx.title}" → ${sp.reimbursed ? 'จ่ายแล้ว' : 'รอจ่าย'}`);
           showToast(sp.reimbursed ? `✅ ${pName} จ่ายยอด "${tx.title}" แล้ว` : `⏳ ${pName} รอจ่าย`);
         }
+      } else if (tx.payType === 'installment' && Number(tx.months) > 1 && tog.dataset.reimbYm) {
+        const _ym = tog.dataset.reimbYm;
+        toggleInstallmentMonthPaid(tx, _ym, tog.checked);
+        addAudit(`สลับสถานะงวด ${formatThaiYM(_ym)} "${tx.title}" → ${tog.checked ? 'จ่ายแล้ว' : 'รอจ่าย'}`);
+        showToast(tog.checked ? `✅ จ่ายงวด ${formatThaiYM(_ym)} แล้ว` : `⏳ งวด ${formatThaiYM(_ym)} รอจ่าย`);
       } else {
         tx.reimbursed = tog.checked;
         addAudit(`สลับสถานะการจ่าย "${tx.title}" → ${tx.reimbursed ? 'จ่ายแล้ว' : 'รอจ่าย'}`);
@@ -10698,7 +11514,8 @@
     if (e.target.checked && inp) setTimeout(() => inp.focus(), 60);
   });
   document.getElementById('txPayType').addEventListener('change', updateInstallmentUI);
-  document.getElementById('txAmount').addEventListener('input', () => { updateInstallmentUI(); if (ui.ownerMode === 'split') renderSplitUI(); });
+  document.getElementById('txAmount').addEventListener('input', () => { updateInstallmentUI(); updateAmountLimitWarn(); if (ui.ownerMode === 'split') renderSplitUI(); });
+  document.getElementById('txReimbursed')?.addEventListener('change', updateAmountLimitWarn);
   document.getElementById('txMonths').addEventListener('change', updateInstallmentUI);
   document.getElementById('btnCancelEditTx').addEventListener('click', () => {
     askConfirm(
@@ -10765,6 +11582,15 @@
       finalReimb = document.getElementById('txReimbursed').checked;
     }
 
+    if (!isCashTx && !finalReimb) {
+      const selCard = state.cards.find(c => c.id === ui.selectedCardId);
+      const { poolLimit, avail, isShared } = getAvailableCreditForTx(selCard, ui.editingTxId);
+      if (poolLimit > 0 && totalAmt > avail + 0.01) {
+        updateAmountLimitWarn();
+        return markError(amtEl, `ยอดเกินวงเงินคงเหลือ${isShared ? ' (วงเงินร่วม)' : ''} (${fmtMoneyExact(avail)}) เกินอยู่ ${fmtMoneyExact(totalAmt - avail)} — หากเป็นยอดที่จ่ายแล้วให้เปิดสวิตช์จ่ายแล้ว`);
+      }
+    }
+
     const payType = isCashTx ? 'full' : document.getElementById('txPayType').value;
     const cashPayerVal = isCashTx ? (document.getElementById('logCashPayer')?.value || 'me') : 'me';
     const payload = {
@@ -10784,6 +11610,33 @@
       splits: finalSplits,
       payType,
       months: payType === 'installment' ? Number(document.getElementById('txMonths').value) : 1,
+      instRate: payType === 'installment' ? Math.max(0, parseFloat(String(document.getElementById('txInstRate')?.value || '0').replace(/,/g, '')) || 0) : 0,
+      instRateType: payType === 'installment' ? (document.getElementById('txInstRateType')?.value === 'flat' ? 'flat' : 'eff') : 'eff',
+      instMonthlyAmt: (() => {
+        if (payType !== 'installment') return 0;
+        const _mo = String(document.getElementById('txInstMonthlyOverride')?.value || '').trim();
+        if (_mo && parseNum(_mo) > 0) return Math.round(parseNum(_mo) * 100) / 100;
+        const _m = Number(document.getElementById('txMonths').value) || 1;
+        const _r = Math.max(0, parseFloat(String(document.getElementById('txInstRate')?.value || '0').replace(/,/g, '')) || 0);
+        const _rt = document.getElementById('txInstRateType')?.value === 'flat' ? 'flat' : 'eff';
+        return Math.round(calcInstallmentPlan(totalAmt, _m, _r, _rt).monthlyAmt * 100) / 100;
+      })(),
+      instPaidCountOverride: (() => {
+        if (payType !== 'installment') return '';
+        const _po = String(document.getElementById('txInstPaidOverride')?.value || '').replace(/,/g, '').trim();
+        return _po !== '' && !isNaN(parseInt(_po, 10)) ? parseInt(_po, 10) : '';
+      })(),
+      instBalanceOverride: (() => {
+        if (payType !== 'installment') return '';
+        const _bo = String(document.getElementById('txInstBalanceOverride')?.value || '').trim();
+        return _bo !== '' && !isNaN(parseNum(_bo)) ? Math.round(parseNum(_bo) * 100) / 100 : '';
+      })(),
+      paidMonths: (payType === 'installment' && !ui.editingTxId) ? [] : undefined,
+      instMonthlyOverride: (() => {
+        if (payType !== 'installment') return '';
+        const _mo = String(document.getElementById('txInstMonthlyOverride')?.value || '').trim();
+        return _mo !== '' && parseNum(_mo) > 0 ? Math.round(parseNum(_mo) * 100) / 100 : '';
+      })(),
       cashback: (payType === 'full' && !isCashTx && document.getElementById('txHasCashback')?.checked) ? parseNum(document.getElementById('txCashback').value) : 0,
       note: document.getElementById('txNote').value.trim()
     };
@@ -10799,6 +11652,12 @@
           if (idx >= 0) {
             const old = state.transactions[idx];
             payload.prepaidLogs = old.prepaidLogs; payload.prepaidAmount = old.prepaidAmount;
+            if (old.convertedFromFull) payload.convertedFromFull = old.convertedFromFull;
+            if (old.shiftNextCycle) payload.shiftNextCycle = old.shiftNextCycle;
+            if (Array.isArray(old.paidMonths)) payload.paidMonths = old.paidMonths;
+            if (old.paidMonthDates && typeof old.paidMonthDates === 'object') payload.paidMonthDates = { ...old.paidMonthDates };
+            if (old.monthlyOverrides && typeof old.monthlyOverrides === 'object') payload.monthlyOverrides = { ...old.monthlyOverrides };
+
             state.transactions[idx] = payload;
             addAudit(`แก้ไขรายการ "${old.title}": ${fmtMoney(old.amount)} → "${payload.title}" ${fmtMoney(payload.amount)}`, 'tx');
           }
@@ -12067,8 +12926,14 @@
     const tx = state.transactions.find(t => t.id === txId);
     if (!tx) return;
     const card = state.cards.find(c => c.id === tx.cardId);
-    const bankKey = (card && card.bankId && BANK_INSTALLMENT_PLANS[card.bankId]) ? card.bankId : 'ktc';
-    const plan = BANK_INSTALLMENT_PLANS[bankKey];
+    let plan;
+    if (card && isPayLater(card)) {
+      const plKey = normalizePayLaterId(card.providerId || card.bankId, card);
+      plan = PAYLATER_INSTALLMENT_PLANS[plKey] || PAYLATER_INSTALLMENT_PLANS.custom_pl;
+    } else {
+      const bankKey = (card && card.bankId && BANK_INSTALLMENT_PLANS[card.bankId]) ? card.bankId : 'ktc';
+      plan = BANK_INSTALLMENT_PLANS[bankKey];
+    }
     const defaultOpt = plan.options[plan.options.length - 1] || { months: 3, rate: 0.74, type: 'flat' };
     ciState = { txId: tx.id, cardId: card ? card.id : null, months: defaultOpt.months, plan };
 
@@ -12149,6 +13014,134 @@
   if (cloud && cloud.enabled && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
     loadGisScript().catch(() => {});
   }
+
+  // === v1.93 Strict Numeric-Only Input Guard ===
+  (function initNumericOnlyGuard() {
+    const SEL = 'input[inputmode="decimal"], input[inputmode="numeric"], input[type="number"]';
+    function getMode(el) {
+      if (!el || !el.matches || !el.matches(SEL)) return null;
+      if (el.id === 'cExpiry') return 'expiry';
+      const im = (el.getAttribute('inputmode') || '').toLowerCase();
+      if (im === 'numeric') return 'int';
+      if (im === 'decimal') return 'dec';
+      return el.type === 'number' ? 'dec' : null;
+    }
+    function sanitizeValue(val, mode) {
+      if (mode === 'expiry') return String(val || '').replace(/[^0-9/]/g, '');
+      if (mode === 'int') {
+        const allowComma = String(val || '').includes(',');
+        return String(val || '').replace(allowComma ? /[^0-9,]/g : /[^0-9]/g, '');
+      }
+      // dec: digits, commas, single dot
+      const cleaned = String(val || '').replace(/[^0-9.,]/g, '');
+      const dotIdx = cleaned.indexOf('.');
+      if (dotIdx === -1) return cleaned;
+      return cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, '');
+    }
+    document.addEventListener('beforeinput', (e) => {
+      const mode = getMode(e.target);
+      if (!mode || e.inputType?.startsWith('delete') || e.inputType === 'insertLineBreak') return;
+      const data = e.data;
+      if (data === null || data === undefined) return;
+      if (mode === 'expiry') {
+        if (/[^0-9/]/.test(data)) e.preventDefault();
+        return;
+      }
+      if (mode === 'int') {
+        if (/[^0-9,]/.test(data)) e.preventDefault();
+        return;
+      }
+      // dec
+      if (/[^0-9.,]/.test(data)) { e.preventDefault(); return; }
+      if (data === '.' && String(e.target.value || '').includes('.')) {
+        const selStart = e.target.selectionStart ?? 0;
+        const selEnd = e.target.selectionEnd ?? 0;
+        const selectedText = String(e.target.value || '').slice(selStart, selEnd);
+        if (!selectedText.includes('.')) e.preventDefault();
+      }
+    }, true);
+
+    document.addEventListener('keydown', (e) => {
+      const mode = getMode(e.target);
+      if (!mode) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const allowKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      if (allowKeys.includes(e.key)) return;
+      if (e.target.type === 'number' && (e.key === 'e' || e.key === 'E' || e.key === '+' || e.key === '-')) {
+        e.preventDefault();
+        return;
+      }
+      if (e.key.length === 1) {
+        if (mode === 'expiry' && /[^0-9/]/.test(e.key)) e.preventDefault();
+        else if (mode === 'int' && /[^0-9,]/.test(e.key)) e.preventDefault();
+        else if (mode === 'dec' && /[^0-9.,]/.test(e.key)) e.preventDefault();
+      }
+    }, true);
+
+    document.addEventListener('input', (e) => {
+      const mode = getMode(e.target);
+      if (!mode || e.target.type === 'number') return;
+      const before = String(e.target.value || '');
+      const after = sanitizeValue(before, mode);
+      if (before !== after) {
+        const pos = e.target.selectionStart ?? after.length;
+        const diff = before.length - after.length;
+        e.target.value = after;
+        try {
+          const nextPos = Math.max(0, pos - diff);
+          e.target.setSelectionRange(nextPos, nextPos);
+        } catch (_) {}
+      }
+    }, true);
+  })();
+
+  // === v1.94 Live Comma & Decimal Formatting for Override Fields ===
+  (function initOverrideFormatting() {
+    const intEl = document.getElementById('txInstPaidOverride');
+    if (intEl) {
+      intEl.addEventListener('input', () => {
+        const raw = intEl.value.replace(/[^0-9]/g, '');
+        intEl.value = raw ? Number(raw).toLocaleString('en-US') : '';
+      });
+    }
+    ['txInstMonthlyOverride', 'txInstBalanceOverride'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const cleaned = el.value.replace(/[^0-9.]/g, '');
+        if (!cleaned) { el.value = ''; return; }
+        const parts = cleaned.split('.');
+        const intPart = parts[0] ? Number(parts[0]).toLocaleString('en-US') : '0';
+        el.value = parts.length > 1 ? `${intPart}.${parts.slice(1).join('').slice(0, 2)}` : intPart;
+      });
+      el.addEventListener('blur', () => {
+        const num = parseNum(el.value);
+        el.value = el.value.trim() && !isNaN(num) ? fmtInputComma(num, true) : '';
+      });
+    });
+  })();
+
+  // === v1.99 Calendar Quick Month Arrows ===
+  (function initCalMonthArrows() {
+    const stepMonth = (delta) => {
+      const base = ui.summaryMonth || nowParts().date.slice(0, 7);
+      ui.summaryMonth = addMonthsYM(base, delta);
+      if (typeof selectedCalDate !== 'undefined') selectedCalDate = '';
+      if (typeof renderSummary === 'function') renderSummary();
+    };
+    document.getElementById('calPrevMonthBtn')?.addEventListener('click', () => stepMonth(-1));
+    document.getElementById('calNextMonthBtn')?.addEventListener('click', () => stepMonth(1));
+    document.getElementById('calMonthJumpInput')?.addEventListener('change', (e) => {
+      const val = String(e.target.value || '').slice(0, 7);
+      if (/^\d{4}-\d{2}$/.test(val)) {
+        ui.summaryMonth = val;
+        if (typeof selectedCalDate !== 'undefined') selectedCalDate = '';
+        if (typeof renderSummary === 'function') renderSummary();
+      }
+    });
+  })();
+
+
   renderAll();
   document.documentElement.classList.remove('cc-booting');
   syncTopbarHeight();
