@@ -4355,6 +4355,48 @@
     border-color: #FBBF24;
     background: rgba(180, 83, 9, 0.20) !important;
   }
+
+  /* === v1.80 Cash Pending Aging Badges & History Nav Badge === */
+  .cash-age-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-left: 4px;
+    white-space: nowrap;
+  }
+  .cash-age-pill.age-ok { background: rgba(13, 148, 136, 0.14); color: #0F766E; }
+  .cash-age-pill.age-warn { background: rgba(245, 158, 11, 0.18); color: #B45309; }
+  .cash-age-pill.age-danger { background: rgba(239, 68, 68, 0.18); color: #DC2626; }
+  [data-theme="dark"] .cash-age-pill.age-ok { background: rgba(45, 212, 191, 0.18); color: #5EEAD4; }
+  [data-theme="dark"] .cash-age-pill.age-warn { background: rgba(251, 191, 36, 0.20); color: #FDE68A; }
+  [data-theme="dark"] .cash-age-pill.age-danger { background: rgba(248, 113, 113, 0.22); color: #FCA5A5; }
+  .nav-btn { position: relative; }
+  .nav-badge-dot {
+    position: absolute;
+    top: 4px;
+    right: calc(50% - 20px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #F59E0B;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 16px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.28);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .nav-badge-dot.danger { background: #EF4444; }
+  #homeCashPendingCard.age-ok-card {
+    border: 1.5px solid rgba(13, 148, 136, 0.48) !important;
+  }
 </style>
 </head>
 <body>
@@ -4476,7 +4518,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.79</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v1.80</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -4557,6 +4599,14 @@
         <span class="tx-tag warn" id="homeDuePrepBadge" style="font-weight:800;">0 บัตร</span>
       </div>
       <div id="homeDuePrepBody"></div>
+    </div>
+
+    <div class="card" id="homeCashPendingCard" style="display:none; margin-bottom:12px;">
+      <div class="card-head" style="margin-bottom:8px; gap:6px; flex-wrap:wrap;">
+        <h2 class="card-title" style="margin:0;">💸 เงินสด/โอนรอเก็บคืน</h2>
+        <span class="tx-tag" id="homeCashPendingBadge" style="font-weight:800;">0 รายการ</span>
+      </div>
+      <div id="homeCashPendingBody"></div>
     </div>
 
     <div class="card" id="homeDebtBalanceCard" style="display:none; margin-bottom:12px;">
@@ -5171,7 +5221,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.79</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v1.80</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -5204,6 +5254,7 @@
       <span>บัตร</span>
     </button>
     <button type="button" class="nav-btn" data-tab="history">
+      <span class="nav-badge-dot" id="navHistoryCashBadge" style="display:none;">0</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
       <span>ประวัติ</span>
     </button>
@@ -7463,8 +7514,15 @@
           const itemsHtml = r.activeItems.map(it => {
             const cat = getCat(it.tx.category);
             const col = it.dir === '+' ? '#059669' : '#D97706';
-            const chName = (it.tx.channel === 'cash' || it.tx.cardId === 'cash') ? 'เงินสด' : (it.card ? getCardChipLabel(it.card) : 'บัตร');
-            const dTxt = it.dueDate ? `ครบ ${formatThaiDate(it.dueDate)}` : formatThaiDate(it.tx.date);
+            const isCashItem = (it.tx.channel === 'cash' || it.tx.cardId === 'cash');
+            const chName = isCashItem ? 'เงินสด' : (it.card ? getCardChipLabel(it.card) : 'บัตร');
+            let dTxt = it.dueDate ? `ครบ ${formatThaiDate(it.dueDate)}` : formatThaiDate(it.tx.date);
+            if (isCashItem && it.tx.date) {
+              const ageD = getCashAgeDays(it.tx.date);
+              const ageCls = ageD >= 7 ? 'age-danger' : (ageD >= 3 ? 'age-warn' : 'age-ok');
+              const ageLbl = ageD === 0 ? 'วันนี้' : `ค้าง ${ageD} วัน`;
+              dTxt = `${formatThaiDate(it.tx.date)} <span class="cash-age-pill ${ageCls}">${ageLbl}</span>`;
+            }
             const showNotifyBtn = it.dir === '+';
             return `<div class="mini-tx-wrap ${showNotifyBtn ? '' : 'single-act'}">
               <button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
@@ -7626,6 +7684,7 @@
       }
     }
         renderHomeDuePrepCard();
+        renderHomeCashPendingCard();
 
     document.getElementById('homeCardsStrip').innerHTML = state.cards.length ? state.cards.map(c => {
       const b = getCardVisual(c);
@@ -8960,6 +9019,98 @@
     document.getElementById('ppDate').value = nowParts().date;
     document.getElementById('ppNote').value = '';
     openModal('partialPayModal');
+  }
+
+  function getCashAgeDays(dateStr) {
+    if (!dateStr) return 0;
+    const today = nowParts().date;
+    const d0 = new Date(String(dateStr).slice(0, 10) + 'T00:00:00');
+    const d1 = new Date(String(today).slice(0, 10) + 'T00:00:00');
+    if (isNaN(d0.getTime()) || isNaN(d1.getTime())) return 0;
+    return Math.max(0, Math.floor((d1 - d0) / 86400000));
+  }
+
+  function getPendingCashItems() {
+    const selfIds = new Set(state.people.filter(p => p.isSelf).map(p => p.id));
+    selfIds.add('me');
+    const out = [];
+    (state.transactions || []).forEach(tx => {
+      const card = tx.cardId ? getCard(tx.cardId) : null;
+      const isCashTx = tx.channel === 'cash' || tx.cardId === 'cash' || (card && isCash(card));
+      if (!isCashTx) return;
+      const payerId = tx.cashPayerId || 'me';
+      getTxShares(tx).forEach(sp => {
+        if (sp.reimbursed) return;
+        const amt = parseNum(sp.amount);
+        if (amt <= 0.009) return;
+        if (sp.ownerId === payerId) return; // cash payer already paid their own share
+        const dir = selfIds.has(payerId) ? '+' : (selfIds.has(sp.ownerId) ? '-' : '+');
+        const otherId = dir === '+' ? sp.ownerId : payerId;
+        out.push({ tx, sp, amt, dir, otherId, ageDays: getCashAgeDays(tx.date) });
+      });
+    });
+    return out.sort((a, b) => b.ageDays - a.ageDays);
+  }
+
+  function renderHomeCashPendingCard() {
+    const items = getPendingCashItems();
+    const cardEl = document.getElementById('homeCashPendingCard');
+    const bodyEl = document.getElementById('homeCashPendingBody');
+    const badgeEl = document.getElementById('homeCashPendingBadge');
+    const navBadge = document.getElementById('navHistoryCashBadge');
+
+    // 3) History nav badge dot
+    if (navBadge) {
+      if (items.length > 0) {
+        const maxAge = items[0].ageDays;
+        navBadge.textContent = items.length > 99 ? '99+' : String(items.length);
+        navBadge.classList.toggle('danger', maxAge >= 7);
+        navBadge.style.display = 'inline-block';
+      } else {
+        navBadge.style.display = 'none';
+      }
+    }
+
+    // 1) Home pending cash aging card
+    if (!cardEl || !bodyEl) return;
+    if (!items.length) {
+      cardEl.style.display = 'none';
+      cardEl.classList.remove('glow-danger', 'glow-warn', 'age-ok-card');
+      return;
+    }
+    cardEl.style.display = 'block';
+    const total = items.reduce((s, x) => s + (x.dir === '+' ? x.amt : -x.amt), 0);
+    const absTotal = Math.abs(total);
+    const maxAge = items[0].ageDays;
+    cardEl.classList.toggle('glow-danger', maxAge >= 7);
+    cardEl.classList.toggle('glow-warn', maxAge >= 3 && maxAge < 7);
+    cardEl.classList.toggle('age-ok-card', maxAge < 3);
+
+    if (badgeEl) {
+      const cls = maxAge >= 7 ? 'danger' : (maxAge >= 3 ? 'warn' : 'ok');
+      badgeEl.className = `tx-tag ${cls}`;
+      badgeEl.style.fontWeight = '800';
+      badgeEl.textContent = `${items.length} รายการ • ${fmtMoneyExact(absTotal)}${maxAge > 0 ? ` • นานสุด ${maxAge} วัน` : ' • วันนี้'}`;
+    }
+
+    bodyEl.innerHTML = `<div class="mini-tx-list">${items.slice(0, 8).map(it => {
+      const p = getPerson(it.otherId);
+      const pName = p ? `${p.emoji || ''} ${p.name}` : 'ไม่ระบุ';
+      const ageCls = it.ageDays >= 7 ? 'age-danger' : (it.ageDays >= 3 ? 'age-warn' : 'age-ok');
+      const ageLbl = it.ageDays === 0 ? 'วันนี้' : `ค้าง ${it.ageDays} วัน`;
+      const cat = getCat(it.tx.category);
+      const col = it.dir === '+' ? '#059669' : '#D97706';
+      return `<button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
+        <span class="mini-tx-left">
+          <span class="mini-tx-ic">${cat.icon}</span>
+          <span class="mini-tx-title">
+            <span class="mini-tx-title-main">${esc(it.tx.title || 'รายการเงินสด/โอน')}</span>
+            <small>${esc(pName)} • ${formatThaiDate(it.tx.date)} <span class="cash-age-pill ${ageCls}">${ageLbl}</span></small>
+          </span>
+        </span>
+        <span class="mini-tx-amt" style="color:${col};">${it.dir}${fmtMoneyExact(it.amt)} ›</span>
+      </button>`;
+    }).join('')}</div>${items.length > 8 ? `<div style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:6px;">แสดง 8 รายการที่ค้างนานสุด จากทั้งหมด ${items.length} รายการ (ดูครบได้ในแท็บประวัติ)</div>` : ''}`;
   }
 
   function renderHomeDuePrepCard() {
