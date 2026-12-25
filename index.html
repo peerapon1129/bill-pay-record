@@ -4539,7 +4539,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.19</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.20</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5314,7 +5314,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.19</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.20</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -9435,16 +9435,76 @@
     };
   }
 
+  // v2.20 Auto-rollover closed revolving billing cycles on the day AFTER cutoff (e.g. 28th for cutoff 27th)
+  function autoRolloverCardRevolvingCycles() {
+    const todayStr = nowParts().date;
+    let changed = false;
+    (state.cards || []).forEach(card => {
+      if (!card || isPayLater(card) || isCash(card) || card.hasCutoff === false) return;
+      const rev = card.revolving;
+      if (!rev || !rev.lastCutoffDate) return;
+      const carried = Math.max(0, parseNum(rev.carriedPrincipal || 0));
+      if (carried <= 0.009) return;
+      const closedCut = getNextCutoffDateStr(card, rev.lastCutoffDate);
+      if (!closedCut || closedCut <= rev.lastCutoffDate) return;
+      // Only trigger strictly AFTER cutoff day (e.g. on 28th when cutoff is 27th)
+      if (todayStr <= closedCut) return;
+
+      const terms = getCardTerms(card);
+      const ratePerDay = (terms.apr / 100) / terms.dayCountBase;
+      const oldCut = rev.lastCutoffDate;
+      const lastStmt = Math.max(0, parseNum(rev.lastStatementBalance || 0));
+      const lastPayDate = rev.lastPayDate || '';
+
+      let s1 = 0, s2 = 0, newInt = 0, newPrin = 0, instDue = 0;
+      if (terms.apr > 0) {
+        if (lastStmt > 0.009 && lastPayDate) {
+          s1 = lastStmt * ratePerDay * Math.min(45, daysBetweenDates(oldCut, lastPayDate));
+        }
+        const s2Start = (lastPayDate && parseIsoDate(lastPayDate)) ? lastPayDate : oldCut;
+        s2 = carried * ratePerDay * Math.min(45, daysBetweenDates(s2Start, closedCut));
+      }
+      const closedYM = closedCut.slice(0, 7);
+      (state.transactions || []).forEach(tx => {
+        if (tx.channel === 'cash' || tx.cardId !== card.id) return;
+        const unpaidAmt = getTxUnpaidAfterPrepaid(tx);
+        if (unpaidAmt <= 0.009) return;
+        if (tx.payType === 'installment') {
+          if (getTxBillingYM(tx, card) <= closedYM) instDue += unpaidAmt;
+        } else if (tx.date > oldCut && tx.date <= closedCut) {
+          newPrin += unpaidAmt;
+          if (terms.apr > 0) {
+            newInt += unpaidAmt * ratePerDay * Math.min(45, daysBetweenDates(tx.date, closedCut));
+          }
+        }
+      });
+
+      const newStmt = Math.round((carried + s1 + s2 + newInt + newPrin + instDue) * 100) / 100;
+      rev.lastStatementBalance = newStmt;
+      rev.carriedPrincipal = newStmt;
+      rev.lastPayAmount = 0;
+      rev.lastPayDate = '';
+      rev.interestRebate = 0;
+      rev.lastStatementMinOverride = 0;
+      rev.lastCutoffDate = closedCut;
+      rev.autoRolledFrom = oldCut;
+      addAudit(`ตัดรอบอัตโนมัติ ${getCardBadgeText(card)} (${formatThaiDate(closedCut)}): ยอดบิลคาดการณ์ ${fmtMoneyExact(newStmt)}`, 'card');
+      changed = true;
+    });
+    if (changed) saveState();
+  }
+
   let cpState = { cardId: null, mode: 'pay' };
   function openCardPayModal(cardId, mode = 'pay') {
     if (!guardWriteAction()) return;
     const card = state.cards.find(c => c.id === cardId);
     if (!card) return;
+    autoRolloverCardRevolvingCycles();
     cpState = { cardId, mode };
     const fc = getCardForecast(card);
     const rev = card.revolving || {};
     document.getElementById('cpModalTitle').textContent = mode === 'calib' ? `ตั้งต้น / เทียบบิล ${getCardBadgeText(card)}` : `บันทึกจ่าย ${getCardBadgeText(card)}`;
-    document.getElementById('cpCardSummary').innerHTML = `ดอกเบี้ย <strong>${fc.terms.apr}%/ปี</strong> • ขั้นต่ำ <strong>${fc.terms.minPayRate}%</strong> (ต่ำสุด ${fmtMoney(fc.terms.minPayFloor)}) • ตัดรอบถัดไป <strong>${formatThaiDate(fc.nextCutoffStr)}</strong>`;
+    document.getElementById('cpCardSummary').innerHTML = `ดอกเบี้ย <strong>${fc.terms.apr}%/ปี</strong> • ขั้นต่ำ <strong>${fc.terms.minPayRate}%</strong> (ต่ำสุด ${fmtMoney(fc.terms.minPayFloor)}) • ตัดรอบถัดไป <strong>${formatThaiDate(fc.nextCutoffStr)}</strong>` + (rev.autoRolledFrom ? `<div style="margin-top:4px; font-size:10.5px; color:#B45309; font-weight:700;">✨ ยอดบิลตัดรอบอัตโนมัติ (${formatThaiDate(rev.lastCutoffDate)}) — แนะนำกดแท็บ “เทียบยอด” เมื่อบิลจริงออก</div>` : '');
 
     document.getElementById('cpPayDate').value = nowParts().date;
     document.getElementById('cpPayAmount').value = '';
@@ -10737,6 +10797,7 @@
   }
 
   function renderAll() {
+    autoRolloverCardRevolvingCycles();
     if (ui.tab === 'home') renderHome();
     else if (ui.tab === 'log') renderLog();
     else if (ui.tab === 'summary') renderSummary();
@@ -12458,6 +12519,7 @@
       card.revolving.lastPayDate = paid > 0 ? pDate : '';
       card.revolving.carriedPrincipal = carried;
       card.revolving.lastCutoffDate = cut;
+      delete card.revolving.autoRolledFrom;
       if (paid > 0) {
         card.revolving.payments = Array.isArray(card.revolving.payments) ? card.revolving.payments : [];
         card.revolving.payments.unshift({
