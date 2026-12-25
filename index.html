@@ -4539,7 +4539,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.11</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.12</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5303,7 +5303,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.11</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.12</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -9734,14 +9734,18 @@
       const isCashTx = tx.channel === 'cash' || tx.cardId === 'cash' || (card && isCash(card));
       if (!isCashTx) return;
       const payerId = tx.cashPayerId || 'me';
+      const _isSingle = !isTxSplit(tx);
+      const _txPrepaid = _isSingle ? getTxPrepaid(tx) : 0;
       getTxShares(tx).forEach(sp => {
         if (sp.reimbursed) return;
-        const amt = parseNum(sp.amount);
+        const fullAmt = parseNum(sp.amount);
+        const paidAmt = _isSingle ? Math.min(fullAmt, _txPrepaid) : 0;
+        const amt = Math.max(0, fullAmt - paidAmt);
         if (amt <= 0.009) return;
         if (sp.ownerId === payerId) return; // cash payer already paid their own share
         const dir = selfIds.has(payerId) ? '+' : (selfIds.has(sp.ownerId) ? '-' : '+');
         const otherId = dir === '+' ? sp.ownerId : payerId;
-        out.push({ tx, sp, amt, dir, otherId, ageDays: getCashAgeDays(tx.date) });
+        out.push({ tx, sp, amt, fullAmt, paidAmt, dir, otherId, ageDays: getCashAgeDays(tx.date) });
       });
     });
     return out.sort((a, b) => b.ageDays - a.ageDays);
@@ -9810,6 +9814,7 @@
           <span class="mini-tx-title">
             <span class="mini-tx-title-main">${esc(it.tx.title || 'รายการเงินสด/โอน')}</span>
             <small>${esc(pName)} • ${formatThaiDate(it.tx.date)} <span class="cash-age-pill ${ageCls}">${ageLbl}</span></small>
+            ${it.paidAmt > 0.009 ? `<small style="color:var(--ok); font-weight:600; display:block; margin-top:1px;">จาก ${fmtMoneyExact(it.fullAmt)} • จ่ายแล้ว ${fmtMoneyExact(it.paidAmt)}</small>` : ''}
           </span>
         </span>
         <span class="mini-tx-amt" style="color:${col};">${roleLbl} ${fmtMoneyExact(it.amt)} ›</span>
@@ -10771,17 +10776,24 @@
     const b = c ? getBank(c.bankId) : BANKS[0];
     const cat = getCat(tx.category);
     const owner = state.people.find(p => p.id === tx.ownerId) || { name: 'ไม่ระบุ', emoji: '👤', isSelf: false };
+    const _isCashTx = tx.channel === 'cash' || tx.cardId === 'cash' || (c && isCash(c));
 
     document.getElementById('detailModalBody').innerHTML = `
       <div style="text-align:center; padding:6px 0 12px;">
         <div style="width:52px; height:52px; border-radius:16px; background:${cat.color}; display:inline-flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:6px;">${cat.icon}</div>
         <div style="font-size:16.5px; font-weight:800;">${esc(tx.title)}</div>
         ${(() => {
-          const _di = (tx.channel !== 'cash' && tx.cardId !== 'cash' && tx.payType === 'installment' && Number(tx.months) > 1) ? getInstallmentInfo(tx, ui.summaryMonth) : null;
+          const _di = (!_isCashTx && tx.payType === 'installment' && Number(tx.months) > 1) ? getInstallmentInfo(tx, ui.summaryMonth) : null;
           if (_di) {
             const _dIdx = Math.max(1, Math.min(_di.total, _di.index));
             return `<div style="font-size:28px; font-weight:800; color:var(--primary); margin-top:3px;">${fmtMoneyExact(_di.monthlyAmt)}<span style="font-size:13px; font-weight:700; color:var(--text-muted);"> / ด.</span></div>
               <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">ยอดเต็ม ${fmtMoneyExact(tx.amount)} • งวด ${_dIdx}/${_di.total}</div>`;
+          }
+          const _prepaid = getTxPrepaid(tx);
+          if (!tx.reimbursed && _prepaid > 0.009) {
+            const _rem = getTxUnpaidAfterPrepaid(tx);
+            return `<div style="font-size:28px; font-weight:800; color:var(--warn); margin-top:3px;">${fmtMoneyExact(_rem)}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">คงเหลือรอจ่าย • จาก ${fmtMoneyExact(tx.amount)} (จ่ายแล้ว ${fmtMoneyExact(_prepaid)})</div>`;
           }
           return `<div style="font-size:28px; font-weight:800; color:var(--primary); margin-top:3px;">${fmtMoneyExact(tx.amount)}</div>`;
         })()}
@@ -10853,10 +10865,10 @@
         })() : ''}
         ${(!isTxSplit(tx) && !owner.isSelf) ? `<div class="setting-row"><span class="desc">สถานะแจ้งยอด</span><span class="tx-tag ${tx.notified ? 'ok' : 'warn'}">${tx.notified ? '📣 แจ้งแล้ว' : 'ยังไม่แจ้ง'}</span></div>` : ''}
         ${tx.cashback > 0 ? `<div class="setting-row"><span class="desc">เครดิตเงินคืน</span><span class="lbl" style="color:var(--ok);">+${fmtMoneyExact(tx.cashback)}</span></div>` : ''}
-        ${getTxPrepaid(tx) > 0.009 ? `<div class="setting-row"><span class="desc">จ่ายก่อนตัดรอบแล้ว</span><span class="lbl" style="color:var(--ok);">-${fmtMoneyExact(getTxPrepaid(tx))}</span></div>
+        ${getTxPrepaid(tx) > 0.009 ? `<div class="setting-row"><span class="desc">${_isCashTx ? 'จ่ายบางส่วนแล้ว' : 'จ่ายก่อนตัดรอบแล้ว'}</span><span class="lbl" style="color:var(--ok);">-${fmtMoneyExact(getTxPrepaid(tx))}</span></div>
         <div class="setting-row"><span class="desc">คงเหลือรอจ่าย</span><span class="lbl" style="color:var(--warn); font-weight:800;">${fmtMoneyExact(getTxUnpaidAfterPrepaid(tx))}</span></div>` : ''}
         ${(Array.isArray(tx.prepaidLogs) && tx.prepaidLogs.length > 0) ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border);">
-          <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">ประวัติจ่ายก่อนตัดรอบ</div>
+          <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">${_isCashTx ? 'ประวัติการจ่ายบางส่วน' : 'ประวัติจ่ายก่อนตัดรอบ'}</div>
           ${tx.prepaidLogs.map(lg => `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11.5px; padding:3px 0;"><span>${formatThaiDate(lg.date)}${lg.note ? ' • ' + esc(lg.note) : ''}</span><span style="display:flex; align-items:center; gap:6px;"><strong>${fmtMoneyExact(lg.amount)}</strong><button type="button" class="debt-partial-del" data-del-tx-prepay="${esc(lg.id)}">ลบ</button></span></div>`).join('')}
         </div>` : ''}
         ${tx.note ? `<div class="setting-row"><span class="desc">หมายเหตุ</span><span class="lbl" style="text-align:right;">${esc(tx.note)}</span></div>` : ''}
@@ -11028,7 +11040,7 @@
         saveState();
         renderAll();
         openTxDetail(tx.id);
-        showToast('ลบประวัติจ่ายก่อนตัดรอบแล้ว');
+        showToast(_isCashTx ? 'ลบประวัติการจ่ายบางส่วนแล้ว' : 'ลบประวัติจ่ายก่อนตัดรอบแล้ว');
       });
     });
     document.getElementById('btnEditTx').addEventListener('click', () => {
@@ -12694,8 +12706,9 @@
     txPpTargetId = txId;
     const prepaid = getTxPrepaid(tx);
     const remain = getTxUnpaidAfterPrepaid(tx);
-    document.getElementById('txPpTitle').textContent = '💵 จ่ายก่อนตัดรอบ / บางส่วน';
-    document.getElementById('txPpHint').textContent = `${tx.title} • ยอดเต็ม ${fmtMoneyExact(tx.amount)}${prepaid > 0 ? ` • จ่ายก่อนแล้ว ${fmtMoneyExact(prepaid)}` : ''} • คงเหลือ ${fmtMoneyExact(remain)}`;
+    const _isCashPp = tx.channel === 'cash' || tx.cardId === 'cash';
+    document.getElementById('txPpTitle').textContent = _isCashPp ? '💵 จ่ายบางส่วน' : '💵 จ่ายก่อนตัดรอบ / บางส่วน';
+    document.getElementById('txPpHint').textContent = `${tx.title} • ยอดเต็ม ${fmtMoneyExact(tx.amount)}${prepaid > 0 ? ` • ${_isCashPp ? 'จ่ายไปแล้ว' : 'จ่ายก่อนแล้ว'} ${fmtMoneyExact(prepaid)}` : ''} • คงเหลือ ${fmtMoneyExact(remain)}`;
     document.getElementById('txPpAmount').value = '';
     document.getElementById('txPpDate').value = nowParts().date;
     document.getElementById('txPpNote').value = '';
