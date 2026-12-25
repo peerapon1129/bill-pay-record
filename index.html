@@ -4539,7 +4539,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.12</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.13</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5303,7 +5303,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.12</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.13</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -7705,13 +7705,13 @@
       const start = new Date(y, m - 1, 1);
       const end = new Date(y, m, 0, 23, 59, 59);
       const dueDate = new Date(y, m, Math.min(due, new Date(y, m + 1, 0).getDate()));
-      return { start, end, startStr: fmtD(start), endStr: fmtD(end), dueStr: fmtD(dueDate), noCutoff: true };
+      return { start, end, dueDate, startStr: fmtD(start), endStr: fmtD(end), dueStr: fmtD(dueDate), noCutoff: true };
     }
     const cutoff = Number(card.cutoffDay);
     const start = new Date(y, m - 2, cutoff + 1);
     const end = new Date(y, m - 1, cutoff, 23, 59, 59);
     const dueDate = due <= cutoff ? new Date(y, m, due) : new Date(y, m - 1, due);
-    return { start, end, startStr: fmtD(start), endStr: fmtD(end), dueStr: fmtD(dueDate), noCutoff: false };
+    return { start, end, dueDate, startStr: fmtD(start), endStr: fmtD(end), dueStr: fmtD(dueDate), noCutoff: false };
   }
 
   function txMatchesCycle(tx, card, ym) {
@@ -7971,6 +7971,7 @@
     const pendingOthers = Math.max(0, pendingSumAll - pendingMine);
     document.getElementById('kpiPendingCount').textContent = `${fmtInt(pendingTxs.length)} รายการยังไม่จ่าย`;
 
+    let nextDueCardObj = null;
     if (state.cards.length) {
       const dueCards = state.cards
         .filter(c => !isCash(c) && c.dueDay)
@@ -7979,6 +7980,7 @@
         .sort((a, b) => a.days - b.days);
       if (dueCards.length) {
         const next = dueCards[0];
+        nextDueCardObj = next;
         document.getElementById('kpiNextDue').textContent = next.days === 0 ? 'วันนี้!' : `อีก ${next.days} วัน`;
         document.getElementById('kpiNextDueCard').textContent = `${getCardChipLabel(next.c)} (วันที่ ${next.c.dueDay})`;
       } else {
@@ -8006,12 +8008,10 @@
     const pCard = document.getElementById('kpiCardPending');
     pCard.classList.toggle('glow-warn', pendingSumAll > 0);
     const dCard = document.getElementById('kpiCardDue');
-    let nextDueCardId = '';
-    if (state.cards.length) {
-      const next = state.cards.map(c => ({ c, days: getDaysUntilDay(Number(c.dueDay) || 1) })).sort((a,b) => a.days - b.days)[0];
-      nextDueCardId = next.c.id;
-      dCard.classList.toggle('glow-danger', next.days <= 2);
-      dCard.classList.toggle('glow-warn', next.days > 2 && next.days <= 7);
+    let nextDueCardId = nextDueCardObj ? nextDueCardObj.c.id : '';
+    if (nextDueCardObj) {
+      dCard.classList.toggle('glow-danger', nextDueCardObj.days <= 2);
+      dCard.classList.toggle('glow-warn', nextDueCardObj.days > 2 && nextDueCardObj.days <= 7);
     } else {
       dCard.classList.remove('glow-danger', 'glow-warn');
     }
@@ -9807,7 +9807,7 @@
       }
       const cat = getCat(it.tx.category);
       const col = it.dir === '+' ? '#059669' : '#D97706';
-      const roleLbl = it.dir === '+' ? 'เก็บคืน' : 'ต้องคืน';
+      const roleLbl = it.paidAmt > 0.009 ? (it.dir === '+' ? 'เก็บคืนอีก' : 'ต้องคืนอีก') : (it.dir === '+' ? 'เก็บคืน' : 'ต้องคืน');
       return `<button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
         <span class="mini-tx-left">
           <span class="mini-tx-ic">${cat.icon}</span>
@@ -11131,10 +11131,29 @@
   });
   document.getElementById('kpiCardDue').addEventListener('click', () => {
     const cid = document.getElementById('kpiCardDue').dataset.nextCardId;
-    if (cid) ui.cycleCardId = cid;
+    if (!cid) { showToast('ยังไม่มียอดครบกำหนดจ่าย'); return; }
+    const nextCard = state.cards.find(c => c.id === cid);
+    const todayStr = nowParts().date;
+    const today00 = new Date(todayStr + 'T00:00:00');
+    const todayYM = todayStr.slice(0, 7);
+    let targetYM = todayYM;
+    if (nextCard) {
+      const candidates = [shiftYM(todayYM, -1), todayYM, shiftYM(todayYM, 1)];
+      const match = candidates.find(ym => getCycleDateRange(nextCard, ym).dueDate >= today00);
+      if (match) targetYM = match;
+    }
+    ui.cycleCardId = cid;
     ui.summaryPeriod = 'cycle';
-    ui.summaryMonth = '2026-12';
+    ui.summaryMonth = targetYM;
+    ui.filterOwners = [];
+    ui.filterCards = [cid];
+    ui.filterCategory = 'all';
+    ui.filterStatus = 'unpaid';
     switchTab('summary');
+    setTimeout(() => {
+      const box = document.getElementById('cycleTopCardBox') || document.getElementById('summaryHero');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   });
   document.getElementById('kpiCardBudget').addEventListener('click', () => switchTab('settings'));
   document.getElementById('cardsFullList').addEventListener('click', (e) => {
