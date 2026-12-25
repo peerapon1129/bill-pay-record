@@ -4539,7 +4539,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.16</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.18</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5314,7 +5314,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.16</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.18</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -8736,6 +8736,48 @@
         });
       });
       const periodLbl = ui.summaryPeriod === 'all' ? 'ทั้งหมด' : formatThaiYM(ui.summaryMonth);
+      const _activeRevCardId = (ui.summaryPeriod === 'cycle' && ui.cycleCardId)
+        ? ui.cycleCardId
+        : (ui.filterCards.length === 1 && ui.filterCards[0] !== 'cash' ? ui.filterCards[0] : '');
+      let revSummaryHtml = '';
+      if (_activeRevCardId) {
+        const _rc = state.cards.find(x => x.id === _activeRevCardId);
+        if (_rc && !isPayLater(_rc) && !isCash(_rc)) {
+          const _fc = getCardForecast(_rc);
+          if (_fc && _fc.hasRevolving) {
+            revSummaryHtml = `<div style="margin-top:10px; padding:10px 11px; border-radius:11px; background:rgba(245,158,11,0.16); border:1px solid rgba(251,191,36,0.45);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#FDE68A; margin-bottom:5px;">
+                <span>🔄 ยอดค้างยกมาจากรอบก่อน</span>
+                <strong style="color:#FBBF24; font-size:13px;">${fmtMoneyExact(_fc.carriedPrincipal)}</strong>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px 8px; font-size:11px; color:rgba(255,255,255,0.9);">
+                <div>ดอกเบี้ยคาด ≈ <strong style="color:#FCD34D;">${fmtMoneyExact(_fc.totalEstInterest)}</strong></div>
+                <div style="text-align:right;">ยอดเต็มรวม ≈ <strong style="color:#FFFFFF;">${fmtMoneyExact(_fc.nextFullTotal)}</strong></div>
+                <div>ขั้นต่ำรอบนี้ ≈ <strong>${fmtMoneyExact(_fc.currentMinTotal)}</strong></div>
+                <div style="text-align:right;">ขั้นต่ำงวดหน้า ≈ <strong>${fmtMoneyExact(_fc.nextMinTotal)}</strong></div>
+              </div>
+              <button type="button" id="btnSumCardPayRev" data-pay-rev-card="${esc(_rc.id)}" style="margin-top:8px; width:100%; padding:7px 10px; border-radius:8px; border:1px solid rgba(251,191,36,0.5); background:rgba(245,158,11,0.22); color:#FEF3C7; font-size:11.5px; font-weight:700; font-family:inherit; cursor:pointer;">💳 บันทึกจ่าย / จัดการยอดค้างบัตรนี้ ›</button>
+            </div>`;
+          }
+        }
+      } else {
+        const _revPool = state.cards
+          .filter(c => !isPayLater(c) && !isCash(c) && (ui.filterCards.length === 0 || ui.filterCards.includes(c.id)))
+          .map(c => ({ c, fc: getCardForecast(c) }))
+          .filter(x => x.fc && x.fc.hasRevolving);
+        if (_revPool.length > 0) {
+          const _sumCar = _revPool.reduce((s, x) => s + x.fc.carriedPrincipal, 0);
+          const _sumInt = _revPool.reduce((s, x) => s + x.fc.totalEstInterest, 0);
+          const _sumFull = _revPool.reduce((s, x) => s + x.fc.nextFullTotal, 0);
+          revSummaryHtml = `<div style="margin-top:10px; padding:9px 11px; border-radius:11px; background:rgba(245,158,11,0.16); border:1px solid rgba(251,191,36,0.45); font-size:11.5px; color:#FEF3C7; line-height:1.45;">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; color:#FDE68A;">
+              <span>🔄 มียอดค้างยกมา (${_revPool.length} บัตร)</span>
+              <strong style="color:#FBBF24;">${fmtMoneyExact(_sumCar)}</strong>
+            </div>
+            <div style="font-size:11px; opacity:0.92; margin-top:2px;">ดอกเบี้ยคาด ≈ ${fmtMoneyExact(_sumInt)} • ยอดเต็มรวม ≈ <strong>${fmtMoneyExact(_sumFull)}</strong> (ยังไม่รวมในรายการรอบนี้ด้านบน)</div>
+          </div>`;
+        }
+      }
       wrap.innerHTML = `
         <div class="person-summary-card">
           <div class="person-summary-top">
@@ -8744,6 +8786,7 @@
           </div>
           <div class="person-summary-amt">${fmtMoneyExact(sumTotal)}</div>
           <div style="font-size:12px; color:${filtered.length === 0 ? '#CBD5E1' : (pUnpaid > 0 ? '#FCD34D' : '#6EE7B7')}; font-weight:700;">${filtered.length === 0 ? 'ไม่มียอดการใช้งาน' : (pUnpaid > 0 ? `⏳ ค้างจ่ายอยู่ ${fmtMoneyExact(pUnpaid)}` : '✅ จ่ายครบหมดแล้ว')}</div>
+          ${revSummaryHtml}
           ${Object.keys(byCard).length ? `<div class="person-breakdown">${Object.entries(byCard).map(([k,v]) => `<div class="person-breakdown-row"><span>${esc(k)}</span><strong>${fmtMoneyExact(v)}</strong></div>`).join('')}</div>` : ''}
           ${filtered.length > 0 ? `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
             <button type="button" class="cc-act-btn" id="btnCopyPersonSummary">📋 คัดลอกสรุปส่ง LINE</button>
@@ -8751,6 +8794,10 @@
           </div>` : ''}
         </div>
       `;
+      document.getElementById('btnSumCardPayRev')?.addEventListener('click', (e) => {
+        const rcid = e.currentTarget.dataset.payRevCard;
+        if (rcid) openCardPayModal(rcid, 'pay');
+      });
       document.getElementById('btnCopyPersonSummary')?.addEventListener('click', () => {
         const text = [
           `สรุปยอดค่าใช้จ่ายของ ${plainNames} (${periodLbl})`,
@@ -9792,7 +9839,8 @@
       if (el.open) ui.openMyDueGroups.add(el.dataset.myDueGid);
       else ui.openMyDueGroups.delete(el.dataset.myDueGid);
     });
-    const scope = ui.myDueScope || ui.debtScope || 'month';
+    if (!ui.myDueScope) ui.myDueScope = 'month';
+    const scope = ui.myDueScope;
     document.querySelectorAll('#myDueScopeSeg button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.myDueScope === scope);
     });
@@ -9820,12 +9868,48 @@
         let amt = 0;
         let fullAmt = parseNum(sp.amount);
         let paidAmt = 0;
+        let itemDueDate = dueDate;
+        let instTag = '';
         if (isInst) {
-          if (tx.reimbursed || isInstallmentMonthPaid(tx, curYM)) return;
-          const sh = getShareForOwner(tx, sp.ownerId, 'month', curYM);
+          if (tx.reimbursed) return;
+          let targetYM = null;
+          let targetInfo = null;
+          if (!isInstallmentMonthPaid(tx, curYM)) {
+            const infoCur = getInstallmentInfo(tx, curYM);
+            if (infoCur && infoCur.inRange !== false && infoCur.monthlyAmt > 0.009) {
+              targetYM = curYM;
+              targetInfo = infoCur;
+            }
+          }
+          if (!targetYM) {
+            const maxScan = Math.max(Number(tx.months) || 1, 24) + 2;
+            for (let step = 1; step <= maxScan; step++) {
+              const candYM = shiftYM(curYM, step);
+              if (isInstallmentMonthPaid(tx, candYM)) continue;
+              const infoCand = getInstallmentInfo(tx, candYM);
+              if (infoCand && infoCand.index >= 1 && infoCand.index <= infoCand.total && infoCand.monthlyAmt > 0.009) {
+                targetYM = candYM;
+                targetInfo = infoCand;
+                break;
+              }
+            }
+          }
+          if (!targetYM || !targetInfo) return;
+          const sh = getShareForOwner(tx, sp.ownerId, 'month', targetYM);
           if (!sh || sh.periodAmount <= 0.009) return;
           amt = sh.periodAmount;
           fullAmt = amt;
+          if (card && card.dueDay) {
+            const _p = parseYM(targetYM);
+            const _dd = Math.min(Number(card.dueDay), new Date(_p.y, _p.m, 0).getDate());
+            itemDueDate = `${_p.y}-${String(_p.m).padStart(2, '0')}-${String(_dd).padStart(2, '0')}`;
+          }
+          instTag = `งวด ${targetInfo.index}/${targetInfo.total}`;
+          if (scope === 'month' && targetYM > curYM) {
+            futureTotal += amt;
+            futureCount += 1;
+            return;
+          }
         } else {
           if (sp.reimbursed) return;
           paidAmt = _isSingle ? Math.min(fullAmt, _txPrepaid) : 0;
@@ -9844,8 +9928,8 @@
         }
         const g = groups.get(gid);
         g.total += amt;
-        if (dueDate && (!g.earliestDue || dueDate < g.earliestDue)) g.earliestDue = dueDate;
-        g.items.push({ tx, card, sp, amt, fullAmt, paidAmt, dueDate, isCashTx });
+        if (itemDueDate && (!g.earliestDue || itemDueDate < g.earliestDue)) g.earliestDue = itemDueDate;
+        g.items.push({ tx, card, sp, amt, fullAmt, paidAmt, dueDate: itemDueDate, instTag, isCashTx });
         grandTotal += amt;
         grandCount += 1;
       });
@@ -9869,7 +9953,7 @@
         const lenderId = (it.isCashTx && it.tx.cashPayerId && !selfIds.has(it.tx.cashPayerId)) ? it.tx.cashPayerId : null;
         const lenderP = lenderId ? getPerson(lenderId) : null;
         const lenderTag = lenderP ? ` • คืนให้ ${esc(lenderP.name)}` : '';
-        const dTxt = it.dueDate ? `ครบ ${formatThaiDate(it.dueDate)}` : formatThaiDate(it.tx.date);
+        const dTxt = (it.instTag ? `${it.instTag} • ` : '') + (it.dueDate ? `ครบ ${formatThaiDate(it.dueDate)}` : formatThaiDate(it.tx.date));
         const partialNote = it.paidAmt > 0.009 ? `<small style="color:var(--ok); font-weight:600; display:block; margin-top:1px;">จาก ${fmtMoneyExact(it.fullAmt)} • จ่ายแล้ว ${fmtMoneyExact(it.paidAmt)}</small>` : '';
         return `<button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
           <span class="mini-tx-left">
