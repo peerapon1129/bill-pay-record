@@ -4539,7 +4539,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.20</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.21</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5314,7 +5314,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.20</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.21</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -9785,46 +9785,93 @@
     const fmtNoSym = (n) => Math.round(Number(n) || 0) === (Number(n) || 0)
       ? Math.round(n).toLocaleString('en-US')
       : Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const isCashItem = (it) => it && it.tx && (it.tx.channel === 'cash' || it.tx.cardId === 'cash' || (it.card && isCash(it.card)));
 
-    const chargeItems = targetItems.filter(it => it.dir === '+');
-    const deductItems = targetItems.filter(it => it.dir === '-');
-    const chargeSum = chargeItems.reduce((s, it) => s + it.amt, 0);
-    const deductSum = deductItems.reduce((s, it) => s + it.amt, 0);
+    const cardItems = targetItems.filter(it => !isCashItem(it));
+    const cashItems = targetItems.filter(it => isCashItem(it));
+
+    const cardCharge = cardItems.filter(it => it.dir === '+');
+    const cardDeduct = cardItems.filter(it => it.dir === '-');
+    const cardChargeSum = cardCharge.reduce((s, it) => s + it.amt, 0);
+    const cardDeductSum = cardDeduct.reduce((s, it) => s + it.amt, 0);
+
+    const cashCharge = cashItems.filter(it => it.dir === '+');
+    const cashDeduct = cashItems.filter(it => it.dir === '-');
+    const cashChargeSum = cashCharge.reduce((s, it) => s + it.amt, 0);
+    const cashDeductSum = cashDeduct.reduce((s, it) => s + it.amt, 0);
+
     const partials = (state.partialPayments || []).filter(pp => pp.personId === personId);
     const partialSum = partials.reduce((s, pp) => s + parseNum(pp.amount), 0);
-    const netTotal = Math.max(0, (chargeSum - deductSum) - partialSum);
 
-    const lines = [`ยอดรวมค่าบัตร - ${pName}`];
-    if (chargeItems.length > 0) {
-      chargeItems.forEach((it, i) => {
-        lines.push(`${i + 1}. ${it.tx.title} - ${fmtNoSym(it.amt)} บาท`);
-      });
-    } else {
+    const lines = [];
+
+    if (cardItems.length > 0) {
+      lines.push(`ยอดรวมค่าบัตร - ${pName}`);
+      if (cardCharge.length > 0) {
+        cardCharge.forEach((it, i) => {
+          lines.push(`${i + 1}. ${it.tx.title} - ${fmtNoSym(it.amt)} บาท`);
+        });
+      } else {
+        lines.push('ไม่มีรายการเรียกเก็บใหม่');
+      }
+      if (cardDeduct.length > 0) {
+        lines.push('');
+        lines.push('หักยอด');
+        cardDeduct.forEach((it, i) => {
+          lines.push(`${i + 1}. ${it.tx.title} - ${fmtNoSym(it.amt)} บาท`);
+        });
+      }
+      const cardNetBeforePartial = cardChargeSum - cardDeductSum;
+      const cardPartialApply = Math.min(Math.max(0, cardNetBeforePartial), partialSum);
+      const cardNet = Math.max(0, cardNetBeforePartial - cardPartialApply);
+      if (cardPartialApply > 0.009) {
+        lines.push('');
+        lines.push(`หักยอดที่จ่ายมาแล้วบางส่วน - ${fmtNoSym(cardPartialApply)} บาท`);
+      }
+      lines.push('');
+      if (cardDeduct.length > 0 || cardPartialApply > 0.009) {
+        lines.push(`สรุปรวมค่าบัตร ${fmtNoSym(cardNet)} บาท`);
+      } else {
+        lines.push(`สรุปรวมค่าบัตร ${fmtNoSym(cardChargeSum)} บาท`);
+      }
+      if (chosenDueDate) {
+        lines.push(`ต้องจ่ายไม่เกินวันที่ ${formatThaiDate(chosenDueDate)}`);
+      }
+    }
+
+    if (cashItems.length > 0) {
+      if (lines.length > 0) lines.push('');
+      lines.push(`รายการเงินสด/โอน - ${pName}`);
+      const fmtCashLine = (it, idx) => {
+        const paid = parseNum(it.paidAmt || 0);
+        const full = parseNum(it.fullAmt || it.amt);
+        if (paid > 0.009) {
+          return `${idx + 1}. ${it.tx.title} - คงเหลือ ${fmtNoSym(it.amt)} บาท (จาก ${fmtNoSym(full)} บาท, จ่ายแล้ว ${fmtNoSym(paid)} บาท)`;
+        }
+        return `${idx + 1}. ${it.tx.title} - ${fmtNoSym(it.amt)} บาท`;
+      };
+      if (cashCharge.length > 0) {
+        cashCharge.forEach((it, i) => lines.push(fmtCashLine(it, i)));
+      }
+      if (cashDeduct.length > 0) {
+        if (cashCharge.length > 0) lines.push('หักยอดคืน');
+        cashDeduct.forEach((it, i) => lines.push(fmtCashLine(it, i)));
+      }
+      const cashNet = Math.max(0, cashChargeSum - cashDeductSum);
+      lines.push(`รวมเงินสด/โอน ${fmtNoSym(cashNet)} บาท`);
+    }
+
+    if (cardItems.length > 0 && cashItems.length > 0) {
+      const grandNet = Math.max(0, (cardChargeSum + cashChargeSum) - (cardDeductSum + cashDeductSum) - partialSum);
+      lines.push('');
+      lines.push(`รวมทั้งหมด (บัตร + เงินสด/โอน) ${fmtNoSym(grandNet)} บาท`);
+    }
+
+    if (!cardItems.length && !cashItems.length) {
+      lines.push(`ยอดรวม - ${pName}`);
       lines.push('ไม่มีรายการเรียกเก็บใหม่');
     }
 
-    if (deductItems.length > 0) {
-      lines.push('');
-      lines.push('หักยอด');
-      deductItems.forEach((it, i) => {
-        lines.push(`${i + 1}. ${it.tx.title} - ${fmtNoSym(it.amt)} บาท`);
-      });
-    }
-
-    if (partialSum > 0.009) {
-      lines.push('');
-      lines.push(`หักยอดที่จ่ายมาแล้วบางส่วน - ${fmtNoSym(partialSum)} บาท`);
-    }
-
-    lines.push('');
-    if (deductItems.length > 0 || partialSum > 0.009) {
-      lines.push(`สรุปรวมหลังหักยอดคืน ${fmtNoSym(netTotal)} บาท`);
-    } else {
-      lines.push(`สรุปรวม ${fmtNoSym(chargeSum)} บาท`);
-    }
-    if (chosenDueDate) {
-      lines.push(`ต้องจ่ายไม่เกินวันที่ ${formatThaiDate(chosenDueDate)}`);
-    }
     return lines.join('\n');
   }
 
