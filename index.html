@@ -4592,7 +4592,7 @@
   <path d="M61 66.8l4.4 4.4 8.6-8.8" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
       <div>
-        <h1>Bill & Pay Record <span class="topbar-ver" id="topbarVersionBadge">v2.27</span></h1>
+        <h1>Bill & Pay Record <span class="topbar-ver" id="topbarVersionBadge">v2.30</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่าย • บิล • เคลียร์ยอด</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5085,12 +5085,12 @@
   <!-- ============ VIEW 4: CARDS ============ -->
   <section class="view" id="view-cards">
     <div id="subViewCards">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-        <span style="font-size:13px; color:var(--text-muted); font-weight:700;" id="cardsTotalLabel">ทั้งหมด 0 บัตร</span>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" class="btn btn-secondary btn-sm cc-sort-btn" id="btnSortCardsByDue" title="เรียงบัตรใกล้ครบกำหนดขึ้นก่อน">⏰ เรียงวันจ่าย</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenCardTrash" title="ถังขยะบัตรและ PayLater"><span>🗑 ถังขยะ (<b id="cardTrashCount" style="font-weight:inherit;">0</b>)</span></button>
-          <button type="button" class="btn btn-primary btn-sm" id="btnAddCard">＋ เพิ่มบัตรใหม่</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:nowrap; margin-bottom:10px;">
+        <span style="font-size:12.5px; color:var(--text-muted); font-weight:700; min-width:0; white-space:nowrap; line-height:1.2;" id="cardsTotalLabel">ทั้งหมด 0 บัตร</span>
+        <div style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap; flex-shrink:0;">
+          <button type="button" class="btn btn-secondary btn-sm cc-sort-btn" id="btnSortCardsByDue" title="เรียงบัตรใกล้ครบกำหนดขึ้นก่อน" style="padding:5px 7px; font-size:10.5px; white-space:nowrap;">↕️ เรียงวันจ่าย</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenCardTrash" title="ถังขยะบัตรและ PayLater" style="padding:5px 7px; font-size:10.5px; white-space:nowrap;"><span>🗑 ขยะ (<b id="cardTrashCount" style="font-weight:inherit;">0</b>)</span></button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddCard" style="padding:5px 8px; font-size:10.5px; white-space:nowrap;">＋ เพิ่มบัตร</button>
         </div>
       </div>
       <div id="cardsFullList"></div>
@@ -5106,7 +5106,7 @@
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:6px;">
-            <label for="histSort" style="font-size:12px; font-weight:700; color:var(--text-muted); margin:0; white-space:nowrap;">เรียงตาม</label>
+            <label for="histSort" style="font-size:12px; font-weight:700; color:var(--text-muted); margin:0; white-space:nowrap;">↕️ เรียงตาม</label>
             <select class="select" id="histSort" style="padding:6px 10px; font-size:12.5px; max-width:140px;">
               <option value="newest">ล่าสุดก่อน</option>
               <option value="oldest">เก่าสุดก่อน</option>
@@ -5367,7 +5367,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.27</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.30</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -5566,28 +5566,28 @@
         </label>
       </div>
 
-      <div class="form-row">
-        <div class="field" id="cCutoffWrap">
+      <div class="form-row" style="align-items:start;">
+        <div class="field" id="cCutoffWrap" style="margin-bottom:4px !important;">
           <label for="cCutoff"><span>วันสรุปยอด <span class="req" id="cCutoffReq">*</span></span></label>
           <input type="number" class="input" id="cCutoff" inputmode="numeric" pattern="[0-9]*" min="1" max="31" placeholder="15">
         </div>
-        <div class="field">
-          <label for="cDue" style="display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap;">
-            <span>วันครบกำหนดจ่าย <span class="req">*</span></span>
-            <span class="debt-scope-seg" id="cDueModeSeg" style="padding:1px; border-radius:999px;">
-              <button type="button" data-due-mode="fixed" class="active" style="font-size:9.5px; padding:2px 6px;">ระบุวัน</button>
-              <button type="button" data-due-mode="offset" style="font-size:9.5px; padding:2px 6px;">+วันตัดรอบ</button>
-            </span>
-          </label>
+        <div class="field" style="margin-bottom:4px !important;">
+          <label for="cDue"><span>วันครบกำหนดจ่าย <span class="req">*</span></span></label>
           <div id="cDueFixedWrap">
             <input type="number" class="input" id="cDue" inputmode="numeric" pattern="[0-9]*" min="1" max="31" placeholder="11">
           </div>
           <div id="cDueOffsetWrap" style="display:none; align-items:center; gap:6px;">
-            <input type="number" class="input" id="cDueOffset" inputmode="numeric" pattern="[0-9]*" min="1" max="45" placeholder="15" style="flex:1;">
-            <span style="font-size:11.5px; font-weight:700; color:var(--text-soft); white-space:nowrap;">วันหลังตัดรอบ</span>
+            <input type="number" class="input" id="cDueOffset" inputmode="numeric" pattern="[0-9]*" min="1" max="45" placeholder="15" style="flex:1; min-width:0;">
+            <span style="font-size:12px; font-weight:700; color:var(--text-soft); white-space:nowrap;">วัน</span>
           </div>
-          <div id="cDueOffsetHint" style="display:none; font-size:10px; color:var(--primary); font-weight:600; margin-top:3px; line-height:1.3;"></div>
         </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin:2px 0 12px;">
+        <div id="cDueOffsetHint" style="display:none; font-size:11px; color:var(--primary); font-weight:600; line-height:1.25; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+        <span class="debt-scope-seg" id="cDueModeSeg" style="margin-left:auto; flex-shrink:0; padding:2px; border-radius:999px;">
+          <button type="button" data-due-mode="fixed" class="active" style="font-size:10.5px; padding:3px 9px;">ระบุวัน</button>
+          <button type="button" data-due-mode="offset" style="font-size:10.5px; padding:3px 9px;">+วันตัดรอบ</button>
+        </span>
       </div>
 
       <div class="form-row" id="cCreditOnlyRow">
@@ -10575,7 +10575,7 @@
     const cTrashEl = document.getElementById('cardTrashCount');
     if (cTrashEl) cTrashEl.textContent = cTrashN;
     document.getElementById('btnOpenCardTrash')?.classList.toggle('trash-has-items', cTrashN > 0);
-    document.getElementById('cardsTotalLabel').innerHTML = `ทั้งหมด ${state.cards.length} บัตร <span style="display:block; font-size:10px; font-weight:500; color:var(--text-muted); margin-top:1px;">กดค้างที่บัตรเพื่อย้ายลำดับ</span>`;
+    document.getElementById('cardsTotalLabel').innerHTML = `ทั้งหมด ${state.cards.length} บัตร <span style="display:block; font-size:9.5px; font-weight:500; color:var(--text-muted); margin-top:1px;">กดค้างย้ายลำดับ</span>`;
     const sortBtn = document.getElementById('btnSortCardsByDue');
     if (sortBtn) sortBtn.classList.toggle('active', !!ui.sortCardsByDue);
     const _orderedCards = ui.sortCardsByDue
@@ -12381,7 +12381,7 @@
     const off = Number(document.getElementById('cDueOffset')?.value || 15);
     if (!cut || cut < 1 || cut > 31 || !off || off < 1) {
       hint.style.display = 'block';
-      hint.textContent = 'กรอกวันสรุปยอดด้านซ้ายเพื่อดูตัวอย่างวันจ่าย';
+      hint.textContent = 'กรอกวันสรุปยอดเพื่อดูตัวอย่าง';
       return;
     }
     const ymNow = nowParts().date.slice(0, 7);
@@ -12390,7 +12390,7 @@
     const dueD = new Date(cutD.getFullYear(), cutD.getMonth(), cutD.getDate() + off);
     const fmt = (dt) => `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]} ${String(dt.getFullYear() + 543).slice(-2)}`;
     hint.style.display = 'block';
-    hint.textContent = `ตัวอย่าง: ตัด ${fmt(cutD)} → จ่าย ${fmt(dueD)}`;
+    hint.textContent = `ตัด ${fmt(cutD)} → จ่าย ${fmt(dueD)}`;
   }
   function setCardDueMode(mode) {
     currentCardDueMode = mode === 'offset' ? 'offset' : 'fixed';
@@ -13336,7 +13336,7 @@
   document.getElementById('btnSortCardsByDue')?.addEventListener('click', () => {
     ui.sortCardsByDue = !ui.sortCardsByDue;
     renderCardsTab();
-    showToast(ui.sortCardsByDue ? 'เรียงบัตรใกล้ครบกำหนดขึ้นก่อนแล้ว ⏰' : 'กลับไปลำดับปกติ');
+    showToast(ui.sortCardsByDue ? 'เรียงบัตรใกล้ครบกำหนดขึ้นก่อนแล้ว ↕️' : 'กลับไปลำดับปกติ');
   });
 
   let _lastMonthlyCloseText = '';
