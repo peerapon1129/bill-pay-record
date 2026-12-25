@@ -4539,7 +4539,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.13</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.14</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -4639,6 +4639,17 @@
         </div>
       </div>
       <div id="homeDebtBalanceBody"></div>
+    </div>
+
+    <div class="card" id="homeMyDueCard" style="display:none; margin-bottom:12px;">
+      <div class="card-head" style="margin-bottom:8px; gap:8px; align-items:center;">
+        <h2 class="card-title" style="margin:0; font-size:14.5px;">🙋 สรุปยอดของตัวเอง</h2>
+        <div class="debt-scope-seg" id="myDueScopeSeg">
+          <button type="button" data-my-due-scope="month" class="active">เดือนนี้</button>
+          <button type="button" data-my-due-scope="all">ทั้งหมด</button>
+        </div>
+      </div>
+      <div id="homeMyDueBody"></div>
     </div>
 
     <div class="card">
@@ -5303,7 +5314,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.13</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.14</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -8066,6 +8077,7 @@
           if (sp.reimbursed) return;
           if (!lenderId && sp.ownerId && sp.ownerId !== 'me') pidSet.add(sp.ownerId);
           else if (lenderId && sp.ownerId === 'me') pidSet.add(lenderId);
+          else if (lenderId && sp.ownerId && sp.ownerId !== 'me' && sp.ownerId !== lenderId) pidSet.add(sp.ownerId);
         });
       });
 
@@ -8081,13 +8093,7 @@
         const unnotifiedCount = activeItems.filter(it => !it.notified).length;
         const earliestDue = activeItems.map(it => it.dueDate).filter(Boolean).sort()[0] || '';
         return { pid, activeItems, futureItems, paidItems: paidItems || [], net, futureNet, unnotifiedAmt, notifiedAmt, unnotifiedCount, earliestDue };
-      }).filter(r => {
-        if (!(r.activeItems.length > 0 || r.futureItems.length > 0 || (ui.recentlyPaidPids.has(r.pid) && r.paidItems.length > 0))) return false;
-        const onlyCashToRepay = r.activeItems.length > 0
-          && r.futureItems.length === 0
-          && r.activeItems.every(it => (it.tx.channel === 'cash' || it.tx.cardId === 'cash') && it.dir === '-');
-        return !onlyCashToRepay;
-      });
+      }).filter(r => (r.activeItems.length > 0 || r.futureItems.length > 0 || (ui.recentlyPaidPids.has(r.pid) && r.paidItems.length > 0)));
 
       if (!netRows.length) {
         debtCard.style.display = 'none';
@@ -8140,9 +8146,12 @@
               dTxt = `${formatThaiDate(it.tx.date)} <span class="cash-age-pill ${ageCls}">${ageLbl}</span>`;
             }
             const showNotifyBtn = it.dir === '+';
+            const lenderPerson = (it.lenderId && it.dir === '+') ? getPerson(it.lenderId) : null;
+            const lenderNote = lenderPerson ? ` <span class="mini-tx-due">• ออกโดย ${esc(lenderPerson.name)}</span>` : '';
+            const partialNote = (it.paidAmt > 0.009) ? `<small style="color:var(--ok); font-weight:600; display:block; margin-top:1px;">จาก ${fmtMoneyExact(it.fullAmt)} • จ่ายแล้ว ${fmtMoneyExact(it.paidAmt)}</small>` : '';
             return `<div class="mini-tx-wrap ${showNotifyBtn ? '' : 'single-act'}">
               <button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
-                <span class="mini-tx-left"><span class="mini-tx-ic">${cat.icon}</span><span class="mini-tx-title"><span class="mini-tx-title-main">${esc(it.tx.title)}</span><small><span>${esc(chName)}</span><span class="mini-tx-due">• ${dTxt}</span></small></span></span>
+                <span class="mini-tx-left"><span class="mini-tx-ic">${cat.icon}</span><span class="mini-tx-title"><span class="mini-tx-title-main">${esc(it.tx.title)}</span><small><span>${esc(chName)}</span><span class="mini-tx-due">• ${dTxt}</span>${lenderNote}</small>${partialNote}</span></span>
                 <span class="mini-tx-amt" style="color:${col};">${it.dir}${fmtMoneyExact(it.amt)}</span>
               </button>
               <div class="debt-item-acts">
@@ -8301,6 +8310,7 @@
     }
         renderHomeDuePrepCard();
         renderHomeCashPendingCard();
+    renderHomeMyDueCard();
 
     document.getElementById('homeCardsStrip').innerHTML = state.cards.length ? state.cards.map(c => {
       const b = getCardVisual(c);
@@ -8984,18 +8994,27 @@
           : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null));
       const dueDate = getTxActualDueDate(tx, card);
       const dueYM = dueDate ? dueDate.slice(0, 7) : curYM;
+      const _isSingle = !isTxSplit(tx);
+      const _txPrepaid = _isSingle ? getTxPrepaid(tx) : 0;
       getTxShares(tx).forEach(sp => {
-        const amt = parseNum(sp.amount);
-        if (amt <= 0.009) return;
+        const fullAmt = parseNum(sp.amount);
+        if (fullAmt <= 0.009) return;
         let dir = '';
         if (!lenderId && sp.ownerId === personId) dir = '+';
         else if (lenderId === personId && sp.ownerId === 'me') dir = '-';
+        else if (lenderId && lenderId !== personId && sp.ownerId === personId) dir = '+';
         if (!dir) return;
+        const paidAmt = (!sp.reimbursed && _isSingle) ? Math.min(fullAmt, _txPrepaid) : 0;
+        const amt = sp.reimbursed ? fullAmt : Math.max(0, fullAmt - paidAmt);
+        if (!sp.reimbursed && amt <= 0.009) return;
         const entry = {
           tx,
           card,
           sp,
           amt,
+          fullAmt,
+          paidAmt,
+          lenderId,
           dir,
           dueDate,
           dueYM,
@@ -9749,6 +9768,136 @@
       });
     });
     return out.sort((a, b) => b.ageDays - a.ageDays);
+  }
+
+
+  function renderHomeMyDueCard() {
+    const cardEl = document.getElementById('homeMyDueCard');
+    const bodyEl = document.getElementById('homeMyDueBody');
+    if (!cardEl || !bodyEl) return;
+    if (!(ui.openMyDueGroups instanceof Set)) ui.openMyDueGroups = new Set();
+    bodyEl.querySelectorAll('details[data-my-due-gid]').forEach(el => {
+      if (el.open) ui.openMyDueGroups.add(el.dataset.myDueGid);
+      else ui.openMyDueGroups.delete(el.dataset.myDueGid);
+    });
+    const scope = ui.myDueScope || ui.debtScope || 'month';
+    document.querySelectorAll('#myDueScopeSeg button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.myDueScope === scope);
+    });
+    const curYM = nowParts().date.slice(0, 7);
+    const selfIds = new Set(state.people.filter(p => p.isSelf).map(p => p.id));
+    selfIds.add('me');
+
+    const groups = new Map();
+    let grandTotal = 0;
+    let grandCount = 0;
+    let futureTotal = 0;
+    let futureCount = 0;
+
+    (state.transactions || []).forEach(tx => {
+      const card = tx.cardId ? state.cards.find(x => x.id === tx.cardId) : null;
+      const isCashTx = tx.channel === 'cash' || tx.cardId === 'cash' || (card && isCash(card));
+      const isInst = !isCashTx && tx.payType === 'installment' && Number(tx.months) > 1;
+      const _isSingle = !isTxSplit(tx);
+      const _txPrepaid = (!isInst && _isSingle) ? getTxPrepaid(tx) : 0;
+      const dueDate = getTxActualDueDate(tx, card);
+      const dueYM = dueDate ? dueDate.slice(0, 7) : curYM;
+
+      getTxShares(tx).forEach(sp => {
+        if (!selfIds.has(sp.ownerId)) return;
+        let amt = 0;
+        let fullAmt = parseNum(sp.amount);
+        let paidAmt = 0;
+        if (isInst) {
+          if (tx.reimbursed || isInstallmentMonthPaid(tx, curYM)) return;
+          const sh = getShareForOwner(tx, sp.ownerId, 'month', curYM);
+          if (!sh || sh.periodAmount <= 0.009) return;
+          amt = sh.periodAmount;
+          fullAmt = amt;
+        } else {
+          if (sp.reimbursed) return;
+          paidAmt = _isSingle ? Math.min(fullAmt, _txPrepaid) : 0;
+          amt = Math.max(0, fullAmt - paidAmt);
+          if (amt <= 0.009) return;
+          if (scope === 'month' && dueYM > curYM) {
+            futureTotal += amt;
+            futureCount += 1;
+            return;
+          }
+        }
+        const gid = isCashTx ? 'cash' : (card ? card.id : 'other');
+        const gLabel = isCashTx ? '💵 เงินสด/โอน' : (card ? getCardChipLabel(card) : 'อื่นๆ');
+        if (!groups.has(gid)) {
+          groups.set(gid, { gid, gLabel, total: 0, earliestDue: '', items: [], isCash: isCashTx });
+        }
+        const g = groups.get(gid);
+        g.total += amt;
+        if (dueDate && (!g.earliestDue || dueDate < g.earliestDue)) g.earliestDue = dueDate;
+        g.items.push({ tx, card, sp, amt, fullAmt, paidAmt, dueDate, isCashTx });
+        grandTotal += amt;
+        grandCount += 1;
+      });
+    });
+
+    if (grandCount === 0 && futureCount === 0) {
+      cardEl.style.display = 'none';
+      return;
+    }
+    cardEl.style.display = 'block';
+    const gList = Array.from(groups.values()).sort((a, b) => (a.earliestDue || '9999').localeCompare(b.earliestDue || '9999'));
+    const topBar = `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:10px; background:var(--surface-2); margin-bottom:8px; font-size:12.5px;">
+      <span style="font-weight:700; color:var(--text-soft);">รวมส่วนตัวที่รอจ่าย (${grandCount} รายการ)</span>
+      <strong style="color:var(--primary); font-size:14px;">${fmtMoneyExact(grandTotal)}</strong>
+    </div>`;
+
+    const foldsHtml = gList.map(g => {
+      const dueMeta = g.earliestDue ? `ภายใน ${formatThaiDate(g.earliestDue)}` : '';
+      const rowsHtml = g.items.sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || '')).map(it => {
+        const cat = getCat(it.tx.category);
+        const lenderId = (it.isCashTx && it.tx.cashPayerId && !selfIds.has(it.tx.cashPayerId)) ? it.tx.cashPayerId : null;
+        const lenderP = lenderId ? getPerson(lenderId) : null;
+        const lenderTag = lenderP ? ` • คืนให้ ${esc(lenderP.name)}` : '';
+        const dTxt = it.dueDate ? `ครบ ${formatThaiDate(it.dueDate)}` : formatThaiDate(it.tx.date);
+        const partialNote = it.paidAmt > 0.009 ? `<small style="color:var(--ok); font-weight:600; display:block; margin-top:1px;">จาก ${fmtMoneyExact(it.fullAmt)} • จ่ายแล้ว ${fmtMoneyExact(it.paidAmt)}</small>` : '';
+        return `<button type="button" class="mini-tx-row" data-open-tx-id="${esc(it.tx.id)}">
+          <span class="mini-tx-left">
+            <span class="mini-tx-ic">${cat.icon}</span>
+            <span class="mini-tx-title">
+              <span class="mini-tx-title-main">${esc(it.tx.title)}</span>
+              <small>${dTxt}${lenderTag}</small>
+              ${partialNote}
+            </span>
+          </span>
+          <span class="mini-tx-amt" style="color:var(--warn);">${fmtMoneyExact(it.amt)} ›</span>
+        </button>`;
+      }).join('');
+      return `<details class="home-fold" data-my-due-gid="${esc(g.gid)}" ${ui.openMyDueGroups.has(g.gid) ? 'open' : ''}>
+        <summary class="home-fold-sum">
+          <span class="home-fold-left" style="flex-direction:column; align-items:flex-start; gap:2px;">
+            <span style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:13.5px; font-weight:700;">${esc(g.gLabel)}</span>
+              <span class="home-fold-meta">${g.items.length} รายการ${dueMeta ? ` • ${dueMeta}` : ''}</span>
+            </span>
+          </span>
+          <span class="home-fold-right">
+            <strong style="color:var(--warn);">${fmtMoneyExact(g.total)}</strong>
+            <span class="home-fold-chev">▾</span>
+          </span>
+        </summary>
+        <div class="home-fold-body">
+          <div class="mini-tx-list">${rowsHtml}</div>
+        </div>
+      </details>`;
+    }).join('');
+
+    const futureNote = (scope === 'month' && futureCount > 0)
+      ? `<div class="debt-future-note" style="margin-top:6px;">รอบถัดไป: ${futureCount} รายการ (${fmtMoneyExact(futureTotal)}) ยังไม่รวมในเดือนนี้</div>`
+      : '';
+
+    bodyEl.innerHTML = topBar + foldsHtml + futureNote;
+    bodyEl.querySelectorAll('[data-open-tx-id]').forEach(btn => {
+      btn.addEventListener('click', () => openTxDetail(btn.dataset.openTxId));
+    });
   }
 
   function renderHomeCashPendingCard() {
@@ -11954,6 +12103,12 @@
 
   // Summary Filters (debounced search for buttery smoothness)
   document.querySelectorAll('#summaryPeriodSeg button').forEach(b => b.addEventListener('click', () => { ui.summaryPeriod = b.dataset.period; renderSummary(); }));
+  document.querySelectorAll('#myDueScopeSeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ui.myDueScope = btn.dataset.myDueScope;
+      renderHomeMyDueCard();
+    });
+  });
   document.querySelectorAll('#debtScopeSeg button').forEach(btn => {
     btn.addEventListener('click', () => {
       ui.debtScope = btn.dataset.debtScope;
