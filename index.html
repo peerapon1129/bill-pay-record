@@ -4539,7 +4539,7 @@
   </g>
 </svg></div>
       <div>
-        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.14</span></h1>
+        <h1>Credit Card Record <span class="topbar-ver" id="topbarVersionBadge">v2.15</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่ายบัตรเครดิต</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5314,7 +5314,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.14</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.15</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -8067,21 +8067,24 @@
       document.querySelectorAll('#debtScopeSeg button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.debtScope === scope);
       });
+      const _debtSelfIds = new Set(state.people.filter(p => p.isSelf).map(p => p.id));
+      _debtSelfIds.add('me');
       const pidSet = new Set();
       state.transactions.forEach(tx => {
         const card = state.cards.find(x => x.id === tx.cardId);
-        const lenderId = (tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
+        const lenderId = (tx.channel === 'cash' && tx.cashPayerId && !_debtSelfIds.has(tx.cashPayerId))
           ? tx.cashPayerId
-          : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null);
+          : ((card && card.cardOwnerId && !_debtSelfIds.has(card.cardOwnerId)) ? card.cardOwnerId : null);
         getTxShares(tx).forEach(sp => {
           if (sp.reimbursed) return;
-          if (!lenderId && sp.ownerId && sp.ownerId !== 'me') pidSet.add(sp.ownerId);
-          else if (lenderId && sp.ownerId === 'me') pidSet.add(lenderId);
-          else if (lenderId && sp.ownerId && sp.ownerId !== 'me' && sp.ownerId !== lenderId) pidSet.add(sp.ownerId);
+          if (!lenderId && sp.ownerId && !_debtSelfIds.has(sp.ownerId)) pidSet.add(sp.ownerId);
+          else if (lenderId && _debtSelfIds.has(sp.ownerId)) pidSet.add(lenderId);
+          else if (lenderId && sp.ownerId && !_debtSelfIds.has(sp.ownerId) && sp.ownerId !== lenderId) pidSet.add(sp.ownerId);
         });
       });
 
-      ui.recentlyPaidPids.forEach(pid => pidSet.add(pid));
+      ui.recentlyPaidPids.forEach(pid => { if (!_debtSelfIds.has(pid)) pidSet.add(pid); });
+      _debtSelfIds.forEach(sid => pidSet.delete(sid));
       const netRows = Array.from(pidSet).map(pid => {
         const { activeItems, futureItems, paidItems } = getPersonDebtItems(pid, scope);
         const owed = activeItems.filter(it => it.dir === '+').reduce((s, it) => s + it.amt, 0);
@@ -8982,16 +8985,19 @@
 
   function getPersonDebtItems(personId, scope = 'all') {
     const curYM = nowParts().date.slice(0, 7);
+    const _selfIds = new Set(state.people.filter(p => p.isSelf).map(p => p.id));
+    _selfIds.add('me');
     const activeItems = [];
     const futureItems = [];
     const paidItems = [];
+    if (_selfIds.has(personId)) return { activeItems, futureItems, paidItems };
     state.transactions.forEach(tx => {
       const card = state.cards.find(x => x.id === tx.cardId);
       const lenderId = (isTxSplit(tx) && tx.splitPayerId)
-        ? (tx.splitPayerId !== 'me' ? tx.splitPayerId : null)
-        : ((tx.channel === 'cash' && tx.cashPayerId && tx.cashPayerId !== 'me')
+        ? (!_selfIds.has(tx.splitPayerId) ? tx.splitPayerId : null)
+        : ((tx.channel === 'cash' && tx.cashPayerId && !_selfIds.has(tx.cashPayerId))
           ? tx.cashPayerId
-          : ((card && card.cardOwnerId && card.cardOwnerId !== 'me') ? card.cardOwnerId : null));
+          : ((card && card.cardOwnerId && !_selfIds.has(card.cardOwnerId)) ? card.cardOwnerId : null));
       const dueDate = getTxActualDueDate(tx, card);
       const dueYM = dueDate ? dueDate.slice(0, 7) : curYM;
       const _isSingle = !isTxSplit(tx);
@@ -9001,7 +9007,7 @@
         if (fullAmt <= 0.009) return;
         let dir = '';
         if (!lenderId && sp.ownerId === personId) dir = '+';
-        else if (lenderId === personId && sp.ownerId === 'me') dir = '-';
+        else if (lenderId === personId && _selfIds.has(sp.ownerId)) dir = '-';
         else if (lenderId && lenderId !== personId && sp.ownerId === personId) dir = '+';
         if (!dir) return;
         const paidAmt = (!sp.reimbursed && _isSingle) ? Math.min(fullAmt, _txPrepaid) : 0;
