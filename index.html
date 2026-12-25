@@ -4592,7 +4592,7 @@
   <path d="M61 66.8l4.4 4.4 8.6-8.8" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
       <div>
-        <h1>Bill & Pay Record <span class="topbar-ver" id="topbarVersionBadge">v2.26</span></h1>
+        <h1>Bill & Pay Record <span class="topbar-ver" id="topbarVersionBadge">v2.27</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่าย • บิล • เคลียร์ยอด</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5367,7 +5367,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.26</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.27</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -5572,8 +5572,21 @@
           <input type="number" class="input" id="cCutoff" inputmode="numeric" pattern="[0-9]*" min="1" max="31" placeholder="15">
         </div>
         <div class="field">
-          <label for="cDue"><span>วันครบกำหนดจ่าย <span class="req">*</span></span></label>
-          <input type="number" class="input" id="cDue" inputmode="numeric" pattern="[0-9]*" min="1" max="31" placeholder="5">
+          <label for="cDue" style="display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap;">
+            <span>วันครบกำหนดจ่าย <span class="req">*</span></span>
+            <span class="debt-scope-seg" id="cDueModeSeg" style="padding:1px; border-radius:999px;">
+              <button type="button" data-due-mode="fixed" class="active" style="font-size:9.5px; padding:2px 6px;">ระบุวัน</button>
+              <button type="button" data-due-mode="offset" style="font-size:9.5px; padding:2px 6px;">+วันตัดรอบ</button>
+            </span>
+          </label>
+          <div id="cDueFixedWrap">
+            <input type="number" class="input" id="cDue" inputmode="numeric" pattern="[0-9]*" min="1" max="31" placeholder="11">
+          </div>
+          <div id="cDueOffsetWrap" style="display:none; align-items:center; gap:6px;">
+            <input type="number" class="input" id="cDueOffset" inputmode="numeric" pattern="[0-9]*" min="1" max="45" placeholder="15" style="flex:1;">
+            <span style="font-size:11.5px; font-weight:700; color:var(--text-soft); white-space:nowrap;">วันหลังตัดรอบ</span>
+          </div>
+          <div id="cDueOffsetHint" style="display:none; font-size:10px; color:var(--primary); font-weight:600; margin-top:3px; line-height:1.3;"></div>
         </div>
       </div>
 
@@ -7781,7 +7794,12 @@
     const cutoff = Number(card.cutoffDay);
     const start = new Date(y, m - 2, cutoff + 1);
     const end = new Date(y, m - 1, cutoff, 23, 59, 59);
-    const dueDate = due <= cutoff ? new Date(y, m, due) : new Date(y, m - 1, due);
+    let dueDate;
+    if (card.dueMode === 'offset' && Number(card.dueOffsetDays) > 0) {
+      dueDate = new Date(y, m - 1, cutoff + Number(card.dueOffsetDays));
+    } else {
+      dueDate = due <= cutoff ? new Date(y, m, due) : new Date(y, m - 1, due);
+    }
     return { start, end, dueDate, startStr: fmtD(start), endStr: fmtD(end), dueStr: fmtD(dueDate), noCutoff: false };
   }
 
@@ -11220,6 +11238,8 @@
       document.getElementById('cHasCutoff').checked = isPayLater(c) ? Boolean(c.cutoffDay && c.hasCutoff !== false) : true;
       document.getElementById('cCutoff').value = c.cutoffDay || '';
       document.getElementById('cDue').value = c.dueDay || '';
+      if (document.getElementById('cDueOffset')) document.getElementById('cDueOffset').value = c.dueOffsetDays || 15;
+      if (typeof setCardDueMode === 'function') setCardDueMode(c.dueMode === 'offset' ? 'offset' : 'fixed');
       document.getElementById('cExpiry').value = c.expiry || '';
       document.getElementById('cNetwork').value = c.network || 'VISA';
       document.getElementById('cNote').value = c.note || '';
@@ -11232,6 +11252,8 @@
       cardFormDrafts = { credit: makeEmptyCardDraft('credit'), paylater: makeEmptyCardDraft('paylater'), cash: makeEmptyCardDraft('cash') };
       document.getElementById('cardForm').reset();
       loadCardDraft('credit');
+      if (document.getElementById('cDueOffset')) document.getElementById('cDueOffset').value = 15;
+      if (typeof setCardDueMode === 'function') setCardDueMode('fixed');
       if (document.getElementById('cApr')) document.getElementById('cApr').value = '';
       if (document.getElementById('cMinPayRate')) document.getElementById('cMinPayRate').value = '';
       if (document.getElementById('cMinPayFloor')) document.getElementById('cMinPayFloor').value = '';
@@ -12349,6 +12371,43 @@
     document.getElementById(id).addEventListener('input', renderCardPreview);
     document.getElementById(id).addEventListener('change', renderCardPreview);
   });
+  // v2.27 Card Due Date Mode (fixed day vs +N days after cutoff)
+  let currentCardDueMode = 'fixed';
+  function updateCardDueOffsetHint() {
+    const hint = document.getElementById('cDueOffsetHint');
+    if (!hint) return;
+    if (currentCardDueMode !== 'offset') { hint.style.display = 'none'; return; }
+    const cut = Number(document.getElementById('cCutoff')?.value || 0);
+    const off = Number(document.getElementById('cDueOffset')?.value || 15);
+    if (!cut || cut < 1 || cut > 31 || !off || off < 1) {
+      hint.style.display = 'block';
+      hint.textContent = 'กรอกวันสรุปยอดด้านซ้ายเพื่อดูตัวอย่างวันจ่าย';
+      return;
+    }
+    const ymNow = nowParts().date.slice(0, 7);
+    const { y, m } = parseYM(ymNow);
+    const cutD = new Date(y, m - 1, Math.min(cut, new Date(y, m, 0).getDate()));
+    const dueD = new Date(cutD.getFullYear(), cutD.getMonth(), cutD.getDate() + off);
+    const fmt = (dt) => `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]} ${String(dt.getFullYear() + 543).slice(-2)}`;
+    hint.style.display = 'block';
+    hint.textContent = `ตัวอย่าง: ตัด ${fmt(cutD)} → จ่าย ${fmt(dueD)}`;
+  }
+  function setCardDueMode(mode) {
+    currentCardDueMode = mode === 'offset' ? 'offset' : 'fixed';
+    document.querySelectorAll('#cDueModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.dueMode === currentCardDueMode));
+    const fw = document.getElementById('cDueFixedWrap');
+    const ow = document.getElementById('cDueOffsetWrap');
+    if (fw) fw.style.display = currentCardDueMode === 'fixed' ? 'block' : 'none';
+    if (ow) ow.style.display = currentCardDueMode === 'offset' ? 'flex' : 'none';
+    updateCardDueOffsetHint();
+  }
+  document.querySelectorAll('#cDueModeSeg button').forEach(b => {
+    b.addEventListener('click', () => setCardDueMode(b.dataset.dueMode));
+  });
+  ['cCutoff', 'cDueOffset'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', updateCardDueOffsetHint);
+  });
+
   document.getElementById('cardForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const form = e.target; clearErrors(form);
@@ -12366,7 +12425,22 @@
       return markError(cutEl, 'กรุณากรอกวันสรุปยอด (1–31)');
     }
     const dueEl = document.getElementById('cDue');
-    if (!cs && (!dueEl.value || Number(dueEl.value) < 1 || Number(dueEl.value) > 31)) return markError(dueEl, 'กรุณากรอกวันครบกำหนดจ่าย (1–31)');
+    const dueOffEl = document.getElementById('cDueOffset');
+    const isOffsetDue = !cs && hasCutoff && currentCardDueMode === 'offset';
+    let finalDueDay = cs ? null : Number(dueEl.value || 0);
+    let finalDueOffset = null;
+    if (isOffsetDue) {
+      const offN = Number(dueOffEl?.value || 0);
+      if (!offN || offN < 1 || offN > 45) return markError(dueOffEl, 'กรุณากรอกจำนวนวันหลังตัดรอบ (1–45)');
+      finalDueOffset = offN;
+      const ymNow = nowParts().date.slice(0, 7);
+      const { y, m } = parseYM(ymNow);
+      const cDay = Math.min(Number(cutEl.value), new Date(y, m, 0).getDate());
+      const dueD = new Date(y, m - 1, cDay + offN);
+      finalDueDay = dueD.getDate();
+    } else if (!cs && (!dueEl.value || Number(dueEl.value) < 1 || Number(dueEl.value) > 31)) {
+      return markError(dueEl, 'กรุณากรอกวันครบกำหนดจ่าย (1–31)');
+    }
     const expEl = document.getElementById('cExpiry');
     let normalizedExp = expEl.value.trim();
     if (!pl && !cs) {
@@ -12389,7 +12463,9 @@
       limit: parseNum(limEl.value || 0),
       hasCutoff,
       cutoffDay: hasCutoff ? Number(cutEl.value) : null,
-      dueDay: cs ? null : Number(dueEl.value),
+      dueDay: finalDueDay,
+      dueMode: isOffsetDue ? 'offset' : 'fixed',
+      dueOffsetDays: isOffsetDue ? finalDueOffset : null,
       expiry: (pl || cs) ? '' : normalizedExp,
       network: cs ? 'Cash' : (pl ? 'PayLater' : document.getElementById('cNetwork').value),
       note: document.getElementById('cNote').value.trim(),
