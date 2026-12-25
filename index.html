@@ -4488,7 +4488,7 @@
   <path d="M61 66.8l4.4 4.4 8.6-8.8" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
       <div>
-        <h1>Bill & Pay Record <span class="topbar-ver" id="topbarVersionBadge">v2.22</span></h1>
+        <h1>Bill & Pay Record <span class="topbar-ver" id="topbarVersionBadge">v2.23</span></h1>
         <div class="brand-th-sub">บันทึกรายจ่าย • บิล • เคลียร์ยอด</div>
         <div class="brand-sub"><span class="status-dot offline" id="topbarSyncDot"></span><span id="topbarSyncText">ในเครื่อง • ยังไม่เชื่อม Google</span></div>
       </div>
@@ -5263,7 +5263,7 @@
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <h2 class="card-title">เวอร์ชันแอป &amp; อัปเดต</h2>
-        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.22</span>
+        <span class="tx-tag ok" id="appVersionChip" style="font-size:11px; padding:2px 8px;">v2.23</span>
       </div>
       <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
         หากอัปโหลด <code>index.html</code> ตัวใหม่ขึ้น GitHub Pages แล้วหน้าจอบน iPhone ยังไม่เปลี่ยน กดปุ่มด้านล่าง (หรือลูกศรวนมุมขวาบน) เพื่อดึงเวอร์ชันล่าสุด (ข้อมูลไม่หาย) • ถ้าปิดเปิดแอปแล้วยังกลับเวอร์ชันเดิม เป็นเพราะแคชของ iPhone Home Screen เอง
@@ -8055,7 +8055,6 @@
       }).filter(r => {
         if (!(r.activeItems.length > 0 || r.futureItems.length > 0 || (ui.recentlyPaidPids.has(r.pid) && r.paidItems.length > 0))) return false;
         const onlyCashToRepay = r.activeItems.length > 0
-          && r.futureItems.length === 0
           && r.activeItems.every(it => (it.tx.channel === 'cash' || it.tx.cardId === 'cash') && it.dir === '-');
         return !onlyCashToRepay;
       });
